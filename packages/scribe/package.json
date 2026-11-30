@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node server/index.js",
-    "test": "SCRIBE_LOG_LEVEL=error node --test test/"
+    "test": "SCRIBE_LOG_LEVEL=error node --test test/*.test.js"
   },
   "engines": {
     "node": ">=22"
