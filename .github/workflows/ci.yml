@@ -1,6 +1,6 @@
 # Checks that need nothing outside the repository: types, unit tests, and the application
 # starting on a headless display and checking itself (without a style, and with every download
-# unreachable). Not run on a real runner yet: adjust the system packages if a step fails there.
+# unreachable).
 name: ci
 on:
   push:
@@ -23,6 +23,11 @@ jobs:
       - run: npm test
       # Skipped, saying so: the list of strings is private and not in the repository.
       - run: npm run check:strings
+      # Ubuntu 24.04 runners block unprivileged user namespaces through AppArmor, so Electron's
+      # Chromium sandbox cannot start and the app exits with SIGTRAP (133). Allow them on the
+      # runner rather than turning the sandbox off in the application.
+      - name: Allow user namespaces for the Electron sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: npm run smoke
       - if: failure()
         uses: actions/upload-artifact@v4
