@@ -114,7 +114,11 @@ test('a timeout is reported as such; a stop is final at once', async () => {
     sleep: async () => {},
     fetch: (url, init) => new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(init.signal.reason))),
   });
-  await assert.rejects(slow.tts({ text: 'x', voiceId: 'v' }), (e) => e.code === 'timeout' && /did not answer a voice line within/.test(e.message));
+  // The request timeout's timer does not hold the event loop open; without a timer that does,
+  // Node 22's test runner sees an empty loop and cancels the test before the abort fires.
+  const keepAlive = setTimeout(() => {}, 5000);
+  await assert.rejects(slow.tts({ text: 'x', voiceId: 'v' }), (e) => e.code === 'timeout' && /did not answer a voice line within/.test(e.message))
+    .finally(() => clearTimeout(keepAlive));
   const ac = new AbortController();
   const stopped = createFish({ readKey: () => KEY, readModel: () => 's2-pro', fetch: (url, init) => new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted')))) });
   const p = stopped.tts({ text: 'x', voiceId: 'v', signal: ac.signal });
