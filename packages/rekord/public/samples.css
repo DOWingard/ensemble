@@ -1,0 +1,65 @@
+/* The Samples sidebar: a tree of folder rows and sample rows in one list. A row is indented 14 px
+   for every folder it lies in (the page sets --depth on it). Lavender marks the sample loaded in
+   the player and the place a drop would land. */
+
+#sample-count { color: var(--en-text-faint); font-weight: 500; }
+.smp-list { list-style: none; margin: 0; padding: 0 var(--en-space-2) var(--en-space-2); overflow-y: auto; flex: 1; min-height: 0; }
+
+/* A sample: its play button, then its name over its length and width. */
+.smp-item {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 8px 6px calc(8px + var(--depth, 0) * 14px);
+  border-radius: var(--en-radius-sm);
+  cursor: grab;
+}
+.smp-item:hover { background: var(--en-hover); }
+.smp-item .pv { width: 28px; padding: 0; font-size: var(--en-fs-xs); }
+.smp-item .body { min-width: 0; }
+.smp-item .name { font-weight: 500; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.smp-item .meta { font-size: var(--en-fs-sm); color: var(--en-text-muted); display: flex; gap: 8px; white-space: nowrap; }
+.smp-item .used { color: var(--en-text-muted); }
+.smp-item.current { background: var(--en-accent-soft); }
+.smp-item .pv.on { background: var(--en-accent-soft); border-color: var(--en-accent); color: var(--en-accent); }
+
+/* A folder: a twisty, its name and how many samples it holds. A click opens or closes it. */
+.smp-folder {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--en-control-h);
+  padding: 0 8px 0 calc(8px + var(--depth, 0) * 14px);
+  border-radius: var(--en-radius-sm);
+  cursor: pointer;
+}
+.smp-folder:hover { background: var(--en-hover); }
+.smp-folder .twisty { flex: none; width: 14px; text-align: center; color: var(--en-text-muted); font-size: var(--en-fs-xs); }
+.smp-folder .name { flex: 1; min-width: 0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.smp-folder .count { flex: none; color: var(--en-text-faint); font-size: var(--en-fs-xs); }
+
+/* A row that has just appeared (a new take, an import, a moved sample) flashes once. */
+.smp-item.new { animation: flash 1.2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .smp-item.new { animation: none; }
+}
+
+/* Where a dragged sample, folder or desktop file would land: a folder's row, or the whole list
+   for the top level. */
+.smp-folder.drop-target { background: var(--en-accent-soft); outline: 1px solid var(--en-accent); outline-offset: -1px; }
+.smp-list.drop-target { outline: 1px solid var(--en-accent); outline-offset: -3px; border-radius: var(--en-radius); }
+
+/* A name being typed: a new folder's, or a rename in place. */
+.smp-item.editing, .smp-folder.editing { cursor: default; }
+.smp-list .smp-name-edit { flex: 1; min-width: 0; width: 100%; height: 22px; padding: 0 4px; border-radius: var(--en-radius-sm); font-weight: 500; }
+/* Not a usable name: the field stays and shakes once. */
+.smp-list .smp-name-edit.shake { animation: smp-shake 0.25s linear; border-color: var(--en-danger); }
+@keyframes smp-shake {
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smp-list .smp-name-edit.shake { animation: none; }
+}

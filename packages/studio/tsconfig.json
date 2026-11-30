@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "allowJs": false,
+    "types": ["node", "vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@stack/*": ["../stack/src/*"],
+      "@story/*": ["../story/src/*"],
+      "@studio/*": ["./runtime/*"]
+    }
+  },
+  "include": ["shared", "server", "client", "runtime", "remotion", "vite.config.ts", "test/*.ts", "../stack/src/channel-style.d.ts"]
+}

@@ -1,0 +1,8 @@
+.env
+CONTEXT/
+node_modules/
+/projects/
+dist/
+*.log
+/library/
+/verse/

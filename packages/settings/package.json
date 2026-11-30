@@ -1,0 +1,13 @@
+{
+  "name": "@ensemble/settings",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Reads settings.json, resolves the workspace and export folders, validates folders",
+  "type": "module",
+  "exports": {
+    ".": {"types": "./src/index.d.ts", "default": "./src/index.js"}
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

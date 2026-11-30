@@ -1,0 +1,95 @@
+/* Comment card: floats next to what was clicked, above everything except toasts. A small dialog:
+   the lifted surface, a strong edge and the shadow of a floating layer. */
+.comment-overlay {
+  position: fixed;
+  z-index: 900;
+  width: 340px;
+  max-width: calc(100vw - 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--en-space-2);
+  padding: var(--en-space-3);
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: var(--en-raised);
+  box-shadow: var(--en-shadow);
+  color: var(--en-text);
+  font: var(--en-fs) / var(--en-leading) var(--en-font);
+  animation: co-in 0.12s ease-out;
+}
+@keyframes co-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comment-overlay { animation: none; }
+}
+
+.co-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+/* What the comment is about: the selection, so the lavender tag. */
+.co-chip {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--en-control-h-sm);
+  padding: 0 var(--en-space-2);
+  border: 1px solid var(--en-accent);
+  border-radius: var(--en-radius-sm);
+  background: var(--en-accent-soft);
+  color: var(--en-accent);
+  font-size: var(--en-fs-sm);
+  font-weight: 500;
+}
+.co-icon { flex: none; display: inline-grid; place-items: center; }
+.co-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.co-close {
+  flex: none;
+  width: var(--en-control-h-sm);
+  height: var(--en-control-h-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--en-radius-sm);
+  background: transparent;
+  color: var(--en-text-muted);
+  font-size: var(--en-fs-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+.co-close:hover { background: var(--en-hover); color: var(--en-text); }
+
+.co-hits { display: flex; flex-wrap: wrap; align-items: center; gap: var(--en-space-1); font-size: var(--en-fs-xs); color: var(--en-text-muted); }
+.co-hits-label { color: var(--en-text-faint); margin-right: 2px; }
+/* Names of components in the scene's code: the mono face. */
+.co-hit {
+  max-width: 100%;
+  padding: 1px 6px;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius-sm);
+  font-family: var(--en-mono);
+  font-size: var(--en-fs-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.co-more { color: var(--en-text-faint); font-family: var(--en-font); }
+
+.co-text {
+  width: 100%;
+  min-height: 52px;
+  resize: none;
+  padding: 6px var(--en-space-2);
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: var(--en-control);
+  color: var(--en-text);
+  font: inherit;
+  transition: border-color var(--en-dur);
+}
+.co-text:hover:not(:focus-visible) { border-color: var(--en-text-faint); }
+.co-text:focus-visible { outline: var(--en-focus-ring); outline-offset: -1px; border-color: var(--en-focus); }
+.co-text::placeholder { color: var(--en-text-faint); opacity: 1; }
+
+.co-foot { display: flex; align-items: center; gap: var(--en-space-2); }
+.co-hint { flex: 1; min-width: 0; font-size: var(--en-fs-xs); color: var(--en-text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

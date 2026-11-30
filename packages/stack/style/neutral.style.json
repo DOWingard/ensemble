@@ -1,0 +1,816 @@
+{
+  "version": "4.0.0",
+  "units": {
+    "length": "pixels in a 1920×1080 frame; other sizes scale proportionally",
+    "time": "seconds",
+    "color": "hex, sRGB"
+  },
+  "meta": {
+    "channel": "",
+    "essence": "A clear, calm explanatory video",
+    "mood": [
+      "calm",
+      "clear",
+      "neutral",
+      "focused"
+    ],
+    "antiReferences": [
+      "cluttered layouts",
+      "decoration that carries no information"
+    ],
+    "signature": "Simple flat shapes and text on a plain dark background",
+    "variation": "One look throughout the video; change it only when asked"
+  },
+  "channel": {
+    "type": "explainer",
+    "guidance": "",
+    "bible": {
+      "cast": "",
+      "places": "",
+      "props": "",
+      "world": ""
+    }
+  },
+  "axes": {
+    "temperature": 5,
+    "material": 5,
+    "energy": 3,
+    "space": 4,
+    "luminance": 8,
+    "dimension": "per-video",
+    "abstraction": "per-video",
+    "ornament": 2,
+    "tone": 5,
+    "finish": 5,
+    "saturation": 5
+  },
+  "canvas": {
+    "formats": {
+      "landscape": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 60
+      },
+      "shorts": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 60
+      }
+    },
+    "safeMargin": {
+      "fraction": 0.05,
+      "landscapePx": {
+        "x": 96,
+        "y": 54
+      },
+      "shortsPx": {
+        "x": 54,
+        "y": 96
+      }
+    },
+    "grid": {
+      "columns": 12,
+      "gutter": 24,
+      "baseline": 8
+    },
+    "focalLimit": {
+      "primary": 1,
+      "supporting": 3
+    },
+    "composition": "per-video",
+    "framing": {
+      "panels": "allowed to group related content",
+      "panelColor": "#1F2228",
+      "panelRadius": 12,
+      "panelBorder": null,
+      "panelShadow": null
+    }
+  },
+  "surface": {
+    "canvas": "#14161A",
+    "canvasTexture": null,
+    "glow": "none",
+    "vignette": null,
+    "variationWithinVideo": "never",
+    "printTexture": null
+  },
+  "color": {
+    "neutrals": {
+      "canvas": "#14161A",
+      "panel": "#1F2228",
+      "rule": "#363A43",
+      "text": "#F3F4F6",
+      "textSecondary": "#B4BAC4"
+    },
+    "families": {
+      "purple": {
+        "role": "structure, baselines and reference values",
+        "primary": "#A391EE",
+        "deep": "#40357F",
+        "tint": "#D0C7F6"
+      },
+      "orange": {
+        "role": "the main subject of the scene",
+        "primary": "#F09A4E",
+        "deep": "#B3541B",
+        "tint": "#F7C9A0"
+      },
+      "green": {
+        "role": "secondary series and comparisons",
+        "primary": "#4DC28C",
+        "deep": "#1E6047",
+        "tint": "#9EE0C0"
+      }
+    },
+    "precedence": [
+      "neutrals",
+      "purple",
+      "orange",
+      "green",
+      "text"
+    ],
+    "usage": {
+      "deepShades": "fills and areas behind content, with text readable on top; of the three, only orange deep is bright enough to also mark values",
+      "rule": "gridlines, dividers and borders; kept low in contrast",
+      "tints": "secondary series, notes and supporting labels"
+    },
+    "categorical": [
+      {
+        "name": "focus",
+        "color": "#F09A4E",
+        "stroke": "bold",
+        "dash": null
+      },
+      {
+        "name": "compare",
+        "color": "#4DC28C",
+        "stroke": "bold",
+        "dash": [
+          12,
+          8
+        ]
+      },
+      {
+        "name": "base",
+        "color": "#A391EE",
+        "stroke": "heavy",
+        "dash": null
+      },
+      {
+        "name": "focus-light",
+        "color": "#F7C9A0",
+        "stroke": "base",
+        "dash": [
+          2,
+          6
+        ]
+      },
+      {
+        "name": "compare-light",
+        "color": "#9EE0C0",
+        "stroke": "base",
+        "dash": [
+          16,
+          6,
+          2,
+          6
+        ]
+      },
+      {
+        "name": "base-light",
+        "color": "#D0C7F6",
+        "stroke": "base",
+        "dash": [
+          6,
+          6
+        ]
+      }
+    ],
+    "sequential": [
+      "#40357F",
+      "#A391EE",
+      "#D0C7F6"
+    ],
+    "diverging": {
+      "negativeExtreme": "#D0C7F6",
+      "negative": "#A391EE",
+      "neutral": "#363A43",
+      "positive": "#F09A4E",
+      "positiveExtreme": "#F7C9A0"
+    },
+    "semantic": {
+      "positive": {
+        "color": "#4DC28C",
+        "glyph": "▲"
+      },
+      "negative": {
+        "color": "#B3541B",
+        "glyph": "▼"
+      },
+      "warning": {
+        "color": "#F7C9A0",
+        "glyph": "!"
+      },
+      "highlight": "#F09A4E"
+    },
+    "annotation": {
+      "rule": "use a tint whose family the scene's data leaves unused; when all three are in use, use textSecondary",
+      "candidates": [
+        "#F7C9A0",
+        "#9EE0C0",
+        "#D0C7F6"
+      ],
+      "fallback": "#B4BAC4"
+    },
+    "interpolation": "oklab",
+    "rules": [
+      "No more than three colour families in one scene, not counting neutrals",
+      "Orange marks the one thing the scene is about",
+      "Once a colour stands for something, it stands for it until the video ends",
+      "Never rely on colour alone to tell things apart"
+    ],
+    "accessibility": {
+      "redundantEncoding": "Series also differ by dash pattern or line weight; semantic colours come with a glyph",
+      "weakPairs": [
+        {
+          "pair": [
+            "#F7C9A0",
+            "#9EE0C0"
+          ],
+          "note": "close under protanopia (ΔE about 13); always add a dash or weight difference"
+        },
+        {
+          "pair": [
+            "#F09A4E",
+            "#4DC28C"
+          ],
+          "note": "close under protanopia (ΔE about 26); keep the dash difference"
+        },
+        {
+          "pair": [
+            "#4DC28C",
+            "#F7C9A0"
+          ],
+          "note": "nearly identical under protanopia (ΔE about 8); do not place side by side without a dash difference"
+        }
+      ],
+      "minTextContrast": 4.5,
+      "minGraphicContrast": 3
+    }
+  },
+  "typography": {
+    "roles": {
+      "display": {
+        "family": "Manrope",
+        "weight": 700,
+        "opticalSize": "auto",
+        "tracking": -0.01,
+        "lineHeight": 1.1,
+        "case": "sentence"
+      },
+      "body": {
+        "family": "Manrope",
+        "weight": 400,
+        "emphasisWeight": 600,
+        "opticalSize": "auto",
+        "tracking": 0,
+        "lineHeight": 1.4,
+        "case": "sentence"
+      },
+      "label": {
+        "family": "Manrope",
+        "weight": 600,
+        "tracking": 0.01,
+        "lineHeight": 1.2,
+        "case": "sentence",
+        "numerals": "tabular-lining"
+      },
+      "annotation": {
+        "family": "Manrope",
+        "weight": 500,
+        "tracking": 0,
+        "lineHeight": 1.2,
+        "case": "sentence",
+        "usage": "short notes placed beside a visual once it is complete"
+      }
+    },
+    "scale": {
+      "ratio": 1.25,
+      "base": 32,
+      "steps": {
+        "label": 26,
+        "body": 32,
+        "subhead": 40,
+        "head": 50,
+        "title": 63,
+        "display": 78,
+        "hero": 98
+      },
+      "minimum": 26,
+      "shortsMultiplier": 1.25
+    },
+    "numbers": {
+      "thousands": ",",
+      "decimal": ".",
+      "unitSeparator": "thin space",
+      "unitColor": "textSecondary",
+      "unitRequired": true,
+      "heroNumbers": "display role with tabular figures"
+    },
+    "emphasis": "An emphasised word is coloured like the thing it names",
+    "textPolicy": "Keep on-screen text short; it supports the narration rather than repeating it"
+  },
+  "math": {
+    "renderer": "mathjax@4",
+    "font": "mathjax-stix2",
+    "style": "Typeset all notation",
+    "defaultColor": "#F3F4F6",
+    "colorCoding": "A term is coloured like the element it describes; otherwise it uses the default colour",
+    "size": {
+      "inline": 32,
+      "standard": 46,
+      "hero": 63
+    },
+    "placement": "Beside the visual it explains; centred only if the equation itself is the focus",
+    "transform": {
+      "mode": "derivation-stack",
+      "description": "Each new step appears below the last and earlier steps dim; swap a single term in place only when substituting it",
+      "stepDuration": "medium",
+      "dimTo": "textSecondary"
+    },
+    "annotation": {
+      "underbrace": {
+        "strokeColor": "annotation",
+        "label": "annotation role"
+      },
+      "recolor": "the term fades to its element's colour over 'short'"
+    }
+  },
+  "line": {
+    "character": "flat vector strokes",
+    "weights": {
+      "hair": 1.5,
+      "thin": 2,
+      "base": 3,
+      "bold": 4.5,
+      "heavy": 6.5
+    },
+    "caps": "round",
+    "joins": "round",
+    "dashes": {
+      "dashed": [
+        12,
+        8
+      ],
+      "dotted": [
+        2,
+        6
+      ],
+      "dashDot": [
+        16,
+        6,
+        2,
+        6
+      ],
+      "fine": [
+        6,
+        6
+      ]
+    },
+    "arrowhead": {
+      "style": "open",
+      "length": 12,
+      "angle": 40,
+      "use": "connectors and vectors that show direction"
+    },
+    "shape": {
+      "language": "geometric",
+      "cornerRadius": 10,
+      "nodeShape": "rounded rectangle or circle"
+    },
+    "fill": {
+      "style": "flat",
+      "bandOpacity": 0.2,
+      "panelFill": "#1F2228"
+    },
+    "depth": "flat; no shadows or glow"
+  },
+  "illustration": {
+    "style": "simple flat shapes with base-weight outlines and fills from the palette",
+    "icons": {
+      "style": "outline",
+      "stroke": 2,
+      "grid": 48,
+      "corners": "rounded"
+    },
+    "people": "simple figures without facial detail",
+    "metaphors": "per-video",
+    "realMedia": "none; all visuals are drawn"
+  },
+  "diagrams": {
+    "nodes": {
+      "shape": "rounded rectangle or circle",
+      "stroke": "base",
+      "strokeColor": "#A391EE",
+      "fill": "none, or filled with the deep shade while active"
+    },
+    "connectors": {
+      "path": "smooth curves",
+      "stroke": "thin",
+      "color": "textSecondary",
+      "arrowhead": "at the target end",
+      "flow": "moving dashes show flow"
+    },
+    "labels": {
+      "role": "label",
+      "placement": "next to the element, with thin leader lines when space is tight"
+    },
+    "layout": "aligned to the grid; processes read left to right"
+  },
+  "dataviz": {
+    "axes": {
+      "stroke": "thin",
+      "color": "textSecondary",
+      "ticks": "few",
+      "gridlines": "only where readers need exact values; hair weight in the rule colour"
+    },
+    "axisLabels": {
+      "required": true,
+      "position": "centred on the axis",
+      "role": "label",
+      "units": "required"
+    },
+    "legends": "prefer direct labels at the end of each series",
+    "marks": {
+      "line": "bold",
+      "baseline": "heavy",
+      "points": "only on values that matter",
+      "bars": {
+        "cornerRadius": 4,
+        "gap": 0.25
+      }
+    },
+    "entrance": {
+      "lines": "draw from left to right",
+      "bars": "grow from the baseline with a stagger",
+      "points": "fade in one after another"
+    },
+    "counters": "numbers count up to their value over 'medium'",
+    "uncertainty": "shaded band at bandOpacity, coloured like its series"
+  },
+  "threeD": {
+    "renderLook": "simple matte shading with clean edges",
+    "materials": "matte, in palette colours",
+    "lighting": {
+      "key": "soft, from the upper left",
+      "fill": "gentle ambient",
+      "specular": "none",
+      "shadows": "none",
+      "rig": {
+        "key": 2.35,
+        "ambientSky": 1.25,
+        "ambientGround": 0.55,
+        "keyElevation": 52,
+        "keyAzimuth": 40,
+        "shadowRadius": 6
+      }
+    },
+    "camera": {
+      "mode": "locked",
+      "projection": "perspective for objects, orthographic for technical views",
+      "viewChanges": "the object turns while the camera stays still"
+    },
+    "environment": "plain canvas colour, without floor or sky",
+    "mix": {
+      "prop": 0.24,
+      "set": 0.15,
+      "glass": 0.05
+    }
+  },
+  "story": {
+    "medium": "plain flat cards: every piece a clean shape of solid colour with exact outlines and no texture",
+    "swatches": [
+      "#f7f4ee",
+      "#e6e1d8",
+      "#cfc9bf",
+      "#b4bac4",
+      "#8c9099",
+      "#6b707a",
+      "#4a4f58",
+      "#363a43",
+      "#2a2d33",
+      "#1f2228"
+    ],
+    "backdrop": "#1f2228",
+    "fog": {
+      "color": "#c9ccd2",
+      "near": 22,
+      "far": 120
+    },
+    "grain": {
+      "amount": 0,
+      "fine": 9,
+      "coarse": 70
+    },
+    "shadow": {
+      "color": "#14161a",
+      "alpha": 0.25,
+      "blur": 1,
+      "reach": 1,
+      "lift": 0.35,
+      "direction": [
+        0.5,
+        0.866
+      ]
+    },
+    "sun": {
+      "direction": [
+        0.42,
+        -0.78,
+        -0.46
+      ],
+      "tint": "#8c9099",
+      "radius": 3.5
+    },
+    "rim": {
+      "color": "#1f2228",
+      "width": 0.09,
+      "alpha": 0
+    },
+    "edge": {
+      "wobble": 0
+    },
+    "shade": {
+      "dark": "#14161a",
+      "light": "#f7f4ee"
+    },
+    "exposure": {
+      "rate": 30
+    },
+    "jitter": {
+      "position": 0,
+      "rotation": 0
+    },
+    "ink": "#222222",
+    "face": {
+      "ink": "#1f2228",
+      "white": "#f7f4ee",
+      "mouth": "#4a3a3a",
+      "teeth": "#f7f4ee",
+      "tongue": "#c9837f",
+      "blush": "#d9a39b"
+    }
+  },
+  "finish": {
+    "exposure": {
+      "soft": 1,
+      "aces": 1.15,
+      "none": 1
+    },
+    "softTone": {
+      "start": 0.8,
+      "desaturation": 0.15
+    },
+    "bloom": {
+      "intensity": 0.55,
+      "luminanceThreshold": 1,
+      "luminanceSmoothing": 0.2,
+      "radius": 0.6
+    }
+  },
+  "motion": {
+    "personality": "steady and calm",
+    "easing": {
+      "standard": [
+        0.4,
+        0,
+        0.2,
+        1
+      ],
+      "enter": [
+        0,
+        0,
+        0.2,
+        1
+      ],
+      "exit": [
+        0.4,
+        0,
+        1,
+        1
+      ],
+      "linear": "only for constant-speed motion, such as a progress bar"
+    },
+    "springs": false,
+    "durations": {
+      "micro": 0.2,
+      "short": 0.45,
+      "medium": 0.8,
+      "long": 1.4
+    },
+    "stagger": 0.05,
+    "holds": {
+      "minAfterReveal": 0.5,
+      "perWord": 0.25,
+      "note": "minimums; narration timing wins"
+    },
+    "entrances": {
+      "text": "words fade in one by one over 'short'",
+      "annotation": "revealed left to right as if written",
+      "math": "terms fade in one by one over 'short'",
+      "lines": "draw along their path over 'medium'",
+      "shapes": "outline draws first, then the fill fades in",
+      "data": "see dataviz.entrance"
+    },
+    "exits": "everything fades out together over 'short'",
+    "cadence": "continuous at the format's frame rate",
+    "ambient": "none"
+  },
+  "transitions": {
+    "scene": {
+      "type": "fade-through-black",
+      "fadeOut": 0.4,
+      "fadeIn": 0.4,
+      "overlap": false
+    },
+    "chapter": "as scene",
+    "withinAct": "cut",
+    "withinActHandovers": [
+      "cut",
+      "match cut",
+      "camera handover"
+    ],
+    "betweenActs": {
+      "type": "fade-through-black",
+      "fadeOut": 0.4,
+      "fadeIn": 0.4,
+      "overlap": false
+    },
+    "actRule": "Inside an act, scenes continue one setting and hand over with a plain cut, a match cut, or by continuing the camera move across the cut; a fade through black separates acts."
+  },
+  "camera": {
+    "mode": "locked",
+    "moves": false,
+    "effects": false
+  },
+  "registers": {
+    "rule": "Each scene belongs to one register; anything not overridden in this section holds for both registers.",
+    "mathematical": {
+      "essence": "Charts, equations, numbers and diagrams, optionally supported by figures and props.",
+      "camera": "locked",
+      "ambient": "none"
+    },
+    "graphic": {
+      "essence": "Illustrated scenes with simple figures, props and settings, in 2D or 3D.",
+      "overrides": {
+        "illustration": "Figures, props and settings may show place and situation, as long as they serve the scene.",
+        "rules.never": "The camera rule in rules.never covers mathematical scenes only.",
+        "motion.ambient": "Figures may move slightly while idle; everything else stays still.",
+        "threeD.camera": "The camera may move in graphic scenes (see registers.graphic.camera)."
+      },
+      "camera": {
+        "allowed": true,
+        "moves": [
+          "pan",
+          "push-in",
+          "pull-back"
+        ],
+        "easing": [
+          0.65,
+          0,
+          0.35,
+          1
+        ],
+        "minMoveDuration": 1,
+        "maxZoom": 2.5,
+        "minZoom": 0.7,
+        "effects": false
+      },
+      "parallax": {
+        "bg": 0.35,
+        "mid": 0.7,
+        "fg": 1.2
+      },
+      "ambient": {
+        "appliesTo": "figures only",
+        "amplitude": 2,
+        "period": 4
+      },
+      "figure": {
+        "height": 320,
+        "gap": 3,
+        "farMix": 0.16,
+        "gapTone": 0.3,
+        "poseTransition": 0.6,
+        "walkSpeed": 0.7,
+        "stepLength": 0.34,
+        "anticipation": 0.18
+      },
+      "look": "silhouette",
+      "looks": {
+        "silhouette": {
+          "description": "Light figures on the dark canvas; props and settings drawn as outlines with dark fills.",
+          "backdrop": null,
+          "figure": "#F3F4F6",
+          "ink": "#B4BAC4",
+          "fill": "#1F2228",
+          "depthMix": {
+            "bg": 0.12,
+            "mid": 0.24
+          }
+        },
+        "lit": {
+          "description": "Dark figures in front of a light backdrop panel.",
+          "backdrop": "#B4BAC4",
+          "figure": "#14161A",
+          "ink": "#14161A",
+          "fill": "#B4BAC4",
+          "depthMix": {
+            "bg": 0.25,
+            "mid": 0.45
+          }
+        }
+      }
+    }
+  },
+  "emphasis": {
+    "devices": {
+      "scribbleCircle": {
+        "color": "annotation",
+        "stroke": "base",
+        "draw": 0.6,
+        "loops": 1.1,
+        "wobble": "slight"
+      },
+      "glowFlash": {
+        "count": 1,
+        "duration": 0.8,
+        "rise": 0.25,
+        "decay": 0.55,
+        "color": "the element's colour"
+      }
+    },
+    "focusDim": {
+      "opacity": 0.4,
+      "duration": "short"
+    },
+    "pointers": false,
+    "callouts": "ring the element, then add a brief note beside it using the annotation role"
+  },
+  "sound": {
+    "voice": "clear and natural, recorded close to the microphone",
+    "music": "deferred",
+    "sfx": "deferred",
+    "captions": {
+      "landscape": "not burned in; the platform shows captions",
+      "shorts": "burned-in captions, word by word, set with the label role"
+    }
+  },
+  "brand": {
+    "logo": "deferred",
+    "intro": "deferred",
+    "outro": "deferred",
+    "watermark": "deferred",
+    "chapterCards": "none",
+    "lowerThirds": "none",
+    "citations": "none",
+    "thumbnails": "made outside this file"
+  },
+  "shorts": {
+    "source": "rebuilt from the long-form scenes in the shorts format",
+    "layout": "one column inside the safe margins",
+    "typeMultiplier": 1.25,
+    "captions": "see sound.captions.shorts"
+  },
+  "rules": {
+    "always": [
+      "Every number carries its unit",
+      "Every chart axis is labelled",
+      "Everything on screen helps explain the idea"
+    ],
+    "never": [
+      "Overlapping scenes during a transition",
+      "Camera moves in mathematical scenes",
+      "Decoration that carries no information"
+    ],
+    "accessibility": [
+      "At most three flashes in any second",
+      "Colour alone never carries meaning",
+      "No text smaller than typography.scale.minimum"
+    ]
+  },
+  "perVideo": [
+    "axes.dimension",
+    "axes.abstraction",
+    "canvas.composition",
+    "illustration.metaphors"
+  ],
+  "deferred": [
+    "sound.music",
+    "sound.sfx",
+    "brand.logo",
+    "brand.intro",
+    "brand.outro",
+    "brand.watermark"
+  ]
+}

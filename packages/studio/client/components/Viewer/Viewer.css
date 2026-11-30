@@ -1,0 +1,229 @@
+/* Viewer: scene header, letterboxed stage (16:9 box sized with container units), transport bar.
+   Everything here is the frame around the video. The picture inside `.viewer-box` is drawn by
+   the project's own style and is not touched; the plain black of the box, of the media layer and
+   of the fades is the video's black, not a colour of the theme. */
+.viewer { display: flex; flex-direction: column; background: var(--en-bg); }
+
+/* ----- header ----- */
+.viewer-head {
+  flex: none;
+  height: var(--en-bar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--en-space-2);
+  padding: 0 var(--en-space-3);
+  border-bottom: 1px solid var(--en-line);
+  font-size: var(--en-fs-sm);
+  color: var(--en-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+/* The id of a scene's or an asset's file. */
+.vh-id { font-family: var(--en-mono); font-size: var(--en-fs-xs); color: var(--en-text-muted); }
+.vh-title { color: var(--en-text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.vh-dim { color: var(--en-text-faint); }
+.vh-title.vh-dim { color: var(--en-text-muted); }
+.vh-spacer { flex: 1; }
+.vh-hint { font-size: var(--en-fs-sm); color: var(--en-text-muted); overflow: hidden; text-overflow: ellipsis; }
+.vh-hint.vh-dim { color: var(--en-text-faint); }
+/* What is happening to the scene at the playhead: lavender with the hourglass while it is edited
+   or rendered, white with the red disc when its last check or render failed (marks: theme.css). */
+.vh-status { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border: 1px solid; border-radius: var(--en-radius-sm); font-size: var(--en-fs-xs); font-weight: 500; font-variant-numeric: tabular-nums; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+.vh-status.is-busy { border-color: var(--en-accent); background: var(--en-accent-soft); color: var(--en-agent); }
+.vh-status.is-error { border-color: var(--en-danger); color: var(--en-text); }
+
+/* ----- stage ----- */
+.viewer-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--en-space-3);
+  background: var(--en-bg);
+  container-type: size;
+}
+.viewer.is-fullscreen .viewer-stage { padding: 0; }
+.viewer-box { position: relative; max-width: 100%; max-height: 100%; background: #000; outline: 1px solid var(--en-line); }
+.viewer.is-fullscreen .viewer-box { outline: none; }
+/* Media engine layer: covers the Player while a rendered clip plays. Kept in layout (opacity, not
+   display) so the element never has to re-attach when it is shown. */
+.viewer-media,
+.viewer-fade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.viewer-media { object-fit: fill; background: #000; }
+.viewer-media.is-shown { opacity: 1; }
+.viewer-fade { background: #000; }
+.viewer-fade:not(.is-shown) { opacity: 0 !important; }
+/* V1 fade of the whole video (start of the first scene, end of the last), over live code and clips. */
+.viewer-vfade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+/* Waiting for media: a small ring that turns in the corner; the picture stays as it is. */
+.viewer-box.is-buffering::after {
+  content: '';
+  position: absolute;
+  right: var(--en-space-3);
+  bottom: var(--en-space-3);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--en-line-strong);
+  border-top-color: var(--en-text);
+  animation: en-spin 0.9s linear infinite;
+  pointer-events: none;
+}
+.viewer-hit { position: absolute; inset: 0; cursor: default; }
+.viewer-lasso {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  touch-action: none;
+}
+.viewer-lasso.is-active { pointer-events: auto; cursor: crosshair; }
+
+/* The selection loop and the comment pin lie over the picture but belong to the editor: lavender,
+   on a black line of their own so they read on any picture. */
+.lasso-fill { fill: color-mix(in srgb, var(--en-accent) 8%, transparent); }
+.lasso-halo { fill: none; stroke: var(--en-bg); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.lasso-stroke { fill: none; stroke: var(--en-accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.lasso-stroke.is-final { fill: color-mix(in srgb, var(--en-accent) 6%, transparent); }
+.lasso-closing { stroke: var(--en-accent); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: 0.8; }
+.lasso-dim { fill: color-mix(in srgb, var(--en-bg) 45%, transparent); pointer-events: none; }
+
+.viewer-pin .pin-halo { fill: none; stroke: var(--en-bg); stroke-width: 5; }
+.viewer-pin .pin-ring { fill: none; stroke: var(--en-accent); stroke-width: 2.5; }
+.viewer-pin .pin-cross { stroke: var(--en-accent); stroke-width: 2; }
+.viewer-pin .pin-dot { fill: var(--en-accent); }
+.viewer-pin .pin-pulse {
+  fill: color-mix(in srgb, var(--en-accent) 18%, transparent);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-pulse 1.6s ease-out infinite;
+}
+@keyframes pin-pulse {
+  from { transform: scale(0.5); opacity: 0.9; }
+  to { transform: scale(1.25); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer-pin .pin-pulse { animation: none; }
+  .viewer-box.is-buffering::after { animation-duration: 3s; }
+}
+
+/* Nothing to play: a title and one line. */
+.viewer-empty { display: flex; flex-direction: column; align-items: center; gap: var(--en-space-1); text-align: center; padding: var(--en-space-5); max-width: 420px; }
+.viewer-empty .en-btn { margin-top: var(--en-space-2); }
+.ve-title { font-size: var(--en-fs-lg); font-weight: 600; color: var(--en-text); }
+.ve-detail { color: var(--en-text-muted); }
+
+/* The preview stopped working: said by the editor, in place of the picture. */
+.viewer-crash {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--en-space-2);
+  padding: var(--en-space-5);
+  color: var(--en-text-muted);
+  background: var(--en-bg);
+  font: var(--en-fs) / 1.4 var(--en-font);
+  text-align: center;
+}
+.viewer-crash strong { color: var(--en-text); font-size: var(--en-fs-lg); font-weight: 600; }
+
+/* ----- transport ----- */
+.viewer-controls {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--en-space-1);
+  padding: var(--en-space-1) var(--en-space-3) var(--en-space-2);
+  border-top: 1px solid var(--en-line);
+  background: var(--en-bg);
+  container-type: inline-size;
+}
+.vc-scrub { position: relative; height: 18px; cursor: pointer; touch-action: none; user-select: none; }
+.vc-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  background: var(--en-line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.vc-scrub:hover .vc-track { height: 6px; }
+/* The scenes along the scrub bar, parted by the black; the selected one is a stronger grey. */
+.vc-seg { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--en-bg); }
+.vc-seg.is-empty { background: var(--en-bg); }
+.vc-seg.is-selected { background: var(--en-line-strong); }
+/* What has played is white; where the playhead is, cream. */
+.vc-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--en-text); }
+.vc-thumb {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--en-bg);
+  border-radius: 50%;
+  background: var(--en-playhead);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.vc-hover {
+  position: absolute;
+  bottom: 100%;
+  transform: translateX(-50%);
+  padding: 2px var(--en-space-2);
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius-sm);
+  background: var(--en-hover);
+  box-shadow: var(--en-shadow);
+  color: var(--en-text);
+  font-size: var(--en-fs-sm);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 5;
+}
+.vc-row { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.vc-spacer { flex: 1; }
+.vc-play { margin: 0 2px; }
+.vc-time {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-left: var(--en-space-2);
+  font-size: var(--en-fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--en-text);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.vc-scene { font-family: var(--en-mono); font-size: var(--en-fs-xs); color: var(--en-text-muted); }
+.vc-dim, .vc-sep { color: var(--en-text-faint); }
+.vc-segmented { margin-right: var(--en-space-2); }
+@container (max-width: 520px) {
+  .vc-time .vc-dim, .vc-sep { display: none; }
+}
+
+/* Cast sheet of an auto build, shown until there is a scene to play: a picture of the video's
+   own style in a hairline frame. */
+.viewer-cast { margin: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--en-space-2); padding: var(--en-space-3); }
+.viewer-cast img { max-width: 100%; max-height: calc(100% - 36px); object-fit: contain; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius); background: var(--en-bg); }
+.viewer-cast figcaption { display: flex; align-items: center; gap: var(--en-space-2); font-size: var(--en-fs-sm); color: var(--en-text-muted); }
+.viewer-cast strong { color: var(--en-text); font-weight: 600; }
+.viewer-cast-step { width: var(--en-control-h-sm); height: var(--en-control-h-sm); padding: 0; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius); background: var(--en-control); color: var(--en-text); font-size: var(--en-fs-lg); line-height: 1; cursor: pointer; transition: background-color var(--en-dur), border-color var(--en-dur); }
+.viewer-cast-step:hover { background: var(--en-hover); border-color: var(--en-text-faint); }

@@ -1,0 +1,21 @@
+{
+  "name": "@ensemble/shell",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The Ensemble window: tab bar, Home, preflight, and the supervisor of the Rekord and Studio servers",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@ensemble/bridge": "0.1.0",
+    "@ensemble/deps": "0.1.0",
+    "@ensemble/lock": "0.1.0",
+    "@ensemble/settings": "0.1.0",
+    "channel-stack": "0.1.0",
+    "channel-story": "0.1.0",
+    "electron-updater": "6.8.11"
+  }
+}

@@ -1,0 +1,105 @@
+.sidebar { display: flex; flex-direction: column; }
+.side-head {
+  display: flex;
+  align-items: center;
+  gap: var(--en-space-2);
+  height: var(--en-bar-h);
+  padding: 0 var(--en-space-3);
+  border-bottom: 1px solid var(--en-line);
+  flex: none;
+}
+.side-head-title { font-size: var(--en-fs-sm); font-weight: 600; color: var(--en-text-muted); }
+/* A count beside a name: a tag with figures that keep their width. */
+.side-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius-sm);
+  color: var(--en-text-muted);
+  font-size: var(--en-fs-xs);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.side-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--en-space-2) var(--en-space-2) var(--en-space-4); }
+.side-empty { margin: var(--en-space-4) var(--en-space-2); color: var(--en-text-faint); }
+.side-group + .side-group { margin-top: var(--en-space-3); }
+.side-group-title {
+  display: flex;
+  align-items: center;
+  gap: var(--en-space-2);
+  margin: var(--en-space-2) var(--en-space-1);
+  font-size: var(--en-fs-sm);
+  font-weight: 600;
+  color: var(--en-text-muted);
+}
+.side-list { display: flex; flex-direction: column; gap: 2px; }
+
+/* A scene: a box with its thumbnail. Selected is the soft lavender fill and a lavender edge. */
+.side-item {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--en-space-2);
+  padding: 6px;
+  border-radius: var(--en-radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--en-dur), border-color var(--en-dur);
+}
+.side-item:hover { background: var(--en-hover); }
+.side-item:focus-visible { outline: var(--en-focus-ring); outline-offset: -2px; }
+.side-item.selected { background: var(--en-accent-soft); border-color: var(--en-accent); }
+.side-item:active { cursor: grabbing; }
+
+/* The frame around a scene's picture. The picture itself is the video's, never the theme's. */
+.thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--en-line);
+  border-radius: var(--en-radius-sm);
+  overflow: hidden;
+  background: var(--en-bg);
+  flex: none;
+}
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb-ph { position: absolute; inset: 0; display: grid; place-items: center; background: var(--en-bg); }
+.thumb-ph-id { font: var(--en-fs-xs) / 1 var(--en-mono); color: var(--en-text-faint); }
+/* The last check or render failed: the red disc with a black "!". */
+.err-badge {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--en-danger);
+  color: var(--en-ink);
+  font: 800 var(--en-fs-xs) / 1 var(--en-font);
+  outline: 2px solid var(--en-bg);
+  cursor: help;
+  z-index: 2;
+}
+
+.side-meta { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.side-title { font-weight: 500; color: var(--en-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-sub { color: var(--en-text-muted); font-size: var(--en-fs-sm); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-id { color: var(--en-text-faint); font: var(--en-fs-xs) / 1.4 var(--en-mono); }
+.side-item.status-error .side-sub { color: var(--en-text); }
+.side-pending { cursor: default; opacity: 0.85; }
+.side-pending:hover { background: transparent; }
+.side-pending:active { cursor: default; }
+
+/* The tools row above the scene list, and the Folders section: its heading takes drops too. */
+.side-tools { display: flex; align-items: center; gap: var(--en-space-1); padding: var(--en-space-1) var(--en-space-2); border-bottom: 1px solid var(--en-line); flex: none; }
+.side-tool { display: inline-flex; align-items: center; gap: 6px; }
+.side-folders-title { border-radius: var(--en-radius-sm); }
+.side-folders-title.is-drop { outline: 1px dashed var(--en-accent); outline-offset: 2px; background: var(--en-accent-soft); }

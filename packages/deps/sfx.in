@@ -1,0 +1,9 @@
+# The inputs of sfx.lock.txt, the Python environment the sound effects are synthesised in. To
+# regenerate (a read-only resolution; it needs the network):
+#   uv pip compile sfx.in --generate-hashes --python-version 3.14 \
+#     --python-platform x86_64-unknown-linux-gnu --no-header -o sfx.lock.txt
+# pedalboard is GPL-3.0 and is downloaded from PyPI only when the user installs the engine; it is
+# never shipped with Ensemble.
+numpy==2.5.5
+scipy==1.18.1
+pedalboard==0.9.26

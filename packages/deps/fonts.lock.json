@@ -1,0 +1,183 @@
+{
+  "note": "Font files fetched at install and verified by checksum. theme: the application's own typefaces (packages/theme/fonts). families: the typefaces available to scenes (packages/stack/src/fonts/files), rebuilt by `node packages/deps/scripts/fonts.mjs --update`.",
+  "theme": [
+    {
+      "file": "inter-normal-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcviYwY.woff2",
+      "sha256": "2c295d99e26dcf357d4d01bcf270fd6924b600c9a13dd8c363ef114f4c6976fa",
+      "bytes": 72920
+    },
+    {
+      "file": "jetbrainsmono-normal-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbV2o-flEEny0FZhsfKu5WU4xD7OwE.woff2",
+      "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+      "bytes": 40404
+    }
+  ],
+  "families": {
+    "Newsreader": {
+      "fontFamily": "Newsreader",
+      "version": "v26",
+      "faces": [
+        {
+          "file": "newsreader-italic-latin-baf9a106.woff2",
+          "url": "https://fonts.gstatic.com/s/newsreader/v26/cY9XfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLFYYzbA.woff2",
+          "sha256": "48bc8861b9b2ca9300747cad4fd6a3b4ac3028d364df00bd1b72097baa75e509",
+          "bytes": 64520,
+          "style": "italic",
+          "subset": "latin",
+          "weights": [
+            "200",
+            "300",
+            "400",
+            "500",
+            "600",
+            "700",
+            "800"
+          ],
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "file": "newsreader-normal-latin-2cbd4935.woff2",
+          "url": "https://fonts.gstatic.com/s/newsreader/v26/cY9VfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBAbNJYQ.woff2",
+          "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757",
+          "bytes": 58084,
+          "style": "normal",
+          "subset": "latin",
+          "weights": [
+            "200",
+            "300",
+            "400",
+            "500",
+            "600",
+            "700",
+            "800"
+          ],
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    "Manrope": {
+      "fontFamily": "Manrope",
+      "version": "v23",
+      "faces": [
+        {
+          "file": "manrope-normal-latin-1a551706.woff2",
+          "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+          "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e",
+          "bytes": 24532,
+          "style": "normal",
+          "subset": "latin",
+          "weights": [
+            "200",
+            "300",
+            "400",
+            "500",
+            "600",
+            "700",
+            "800"
+          ],
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    "Caveat": {
+      "fontFamily": "Caveat",
+      "version": "v23",
+      "faces": [
+        {
+          "file": "caveat-normal-latin-947ed158.woff2",
+          "url": "https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYY.woff2",
+          "sha256": "891951df5e8b5b0f0bc760d31375405e795c666b5add70437de12d4a6482b33f",
+          "bytes": 74932,
+          "style": "normal",
+          "subset": "latin",
+          "weights": [
+            "400",
+            "500",
+            "600",
+            "700"
+          ],
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    "Anton": {
+      "fontFamily": "Anton",
+      "version": "v27",
+      "faces": [
+        {
+          "file": "anton-normal-latin-8c9e8219.woff2",
+          "url": "https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2",
+          "sha256": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
+          "bytes": 18612,
+          "style": "normal",
+          "subset": "latin",
+          "weights": [
+            "400"
+          ],
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    "BebasNeue": {
+      "fontFamily": "Bebas Neue",
+      "version": "v16",
+      "faces": [
+        {
+          "file": "bebasneue-normal-latin-f68f7fa9.woff2",
+          "url": "https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXoo9Wlhyw.woff2",
+          "sha256": "a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412",
+          "bytes": 13768,
+          "style": "normal",
+          "subset": "latin",
+          "weights": [
+            "400"
+          ],
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    "ArchivoBlack": {
+      "fontFamily": "Archivo Black",
+      "version": "v23",
+      "faces": [
+        {
+          "file": "archivoblack-normal-latin-36b2c420.woff2",
+          "url": "https://fonts.gstatic.com/s/archivoblack/v23/HTxqL289NzCGg4MzN6KJ7eW6CYyF_g.woff2",
+          "sha256": "25f33e61cf995abd6be62931cf03bf427286259177b43618cc410ee0157cfd30",
+          "bytes": 18604,
+          "style": "normal",
+          "subset": "latin",
+          "weights": [
+            "400"
+          ],
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    "Oswald": {
+      "fontFamily": "Oswald",
+      "version": "v57",
+      "faces": [
+        {
+          "file": "oswald-normal-latin-02dc9790.woff2",
+          "url": "https://fonts.gstatic.com/s/oswald/v57/TK3iWkUHHAIjg752GT8G.woff2",
+          "sha256": "bd73278ee0c50041b91b4c03d1229e35b501637f46b6409e7da2d3a758446ea5",
+          "bytes": 28488,
+          "style": "normal",
+          "subset": "latin",
+          "weights": [
+            "200",
+            "300",
+            "400",
+            "500",
+            "600",
+            "700"
+          ],
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    }
+  }
+}

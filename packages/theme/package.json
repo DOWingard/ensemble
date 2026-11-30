@@ -1,0 +1,13 @@
+{
+  "name": "@ensemble/theme",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The application's colours, type and shared interface parts, used by the shell, Rekord and Studio. Not the style of the videos.",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./tokens.css"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

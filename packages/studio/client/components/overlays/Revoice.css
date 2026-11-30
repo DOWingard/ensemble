@@ -1,0 +1,39 @@
+/* The voiceover replacement's dialog: the analysis stages, the changed scenes with their old and
+   new words, the failure and the question before leaving; and the status pill of the rebuild. */
+
+.rv-card { width: min(640px, 100%); max-height: calc(100vh - 2 * var(--en-space-5)); display: flex; flex-direction: column; }
+
+.rv-stages { display: flex; flex-direction: column; gap: var(--en-space-2); margin: 0; padding: 0; list-style: none; }
+.rv-stage { display: flex; flex-direction: column; gap: var(--en-space-1); padding-left: var(--en-space-4); position: relative; color: var(--en-text-faint); font-size: var(--en-fs-sm); }
+.rv-stage::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 8px; height: 8px; border-radius: 50%; background: var(--en-line-strong); }
+.rv-stage.done { color: var(--en-text-muted); }
+.rv-stage.done::before { background: var(--en-text-faint); }
+.rv-stage.active { color: var(--en-text); }
+.rv-stage.active::before { background: var(--en-agent); }
+
+.rv-rows { display: flex; flex-direction: column; gap: var(--en-space-3); margin: 0; padding: 0 var(--en-space-1) 0 0; list-style: none; overflow-y: auto; min-height: 0; }
+.rv-row { display: flex; flex-direction: column; gap: var(--en-space-1); padding: var(--en-space-2) var(--en-space-3); border: 1px solid var(--en-line); border-radius: var(--en-radius); background: var(--en-raised); }
+.rv-row.rv-kept { opacity: 0.7; }
+.rv-row-head { display: flex; align-items: center; gap: var(--en-space-2); }
+.rv-row-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--en-text); font-weight: 600; }
+.rv-unsure { flex: none; color: var(--en-warn); font-size: var(--en-fs-xs); }
+.rv-pick { flex: none; display: inline-flex; align-items: center; gap: var(--en-space-1); color: var(--en-text-muted); font-size: var(--en-fs-sm); cursor: pointer; }
+.rv-more { color: var(--en-text-muted); font-size: var(--en-fs-sm); }
+
+.rv-words { display: flex; flex-direction: column; gap: 2px; font-size: var(--en-fs-sm); line-height: var(--en-leading); }
+.rv-words p { display: flex; flex-wrap: wrap; column-gap: 0.3em; margin: 0; color: var(--en-text-muted); }
+.rv-tag { flex: none; width: 4.5em; color: var(--en-text-faint); font-size: var(--en-fs-xs); text-transform: uppercase; letter-spacing: 0.04em; line-height: inherit; }
+.rv-words del { color: var(--en-text); text-decoration: line-through; background: var(--en-danger-soft); border-radius: var(--en-radius-sm); padding: 0 2px; }
+.rv-words ins { color: var(--en-text); text-decoration: none; background: var(--en-accent-soft); border-radius: var(--en-radius-sm); padding: 0 2px; }
+
+.rv-notes { display: flex; flex-direction: column; gap: var(--en-space-1); color: var(--en-text-muted); font-size: var(--en-fs-sm); }
+.rv-notes p { margin: 0; }
+.rv-error { color: var(--en-danger); font-family: var(--en-mono); font-size: var(--en-fs-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.rv-pill { cursor: pointer; border: 0; font: inherit; }
+.rv-pill:focus-visible { outline: none; box-shadow: var(--en-focus-ring); }
+
+@media (max-width: 720px) {
+  .rv-row-head { flex-wrap: wrap; }
+  .rv-tag { width: auto; }
+}

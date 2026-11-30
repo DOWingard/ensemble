@@ -1,0 +1,99 @@
+/* The hourglass, flat: the glass and the caps are grey outlines and the sand is the colour of agent
+   and job activity. One cycle: 1.2 s of draining (77.4 %) then a 0.35 s flip. */
+.hg {
+  --hg-cycle: 1.55s;
+  --hg-sand: var(--en-agent);
+  --hg-frame: var(--en-line-strong);
+  --hg-cap: var(--en-text-faint);
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+  vertical-align: middle;
+}
+/* A glass that has stopped (a failed build) has grey sand. */
+.hg-muted { --hg-sand: var(--en-text-faint); }
+.hg svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.hg-flip { transform-box: view-box; transform-origin: 32px 48px; animation: hg-flip var(--hg-cycle) infinite; }
+.hg-sand { fill: var(--hg-sand); }
+.hg-sand-top { transform-box: fill-box; transform-origin: 50% 100%; animation: hg-drain var(--hg-cycle) linear infinite; }
+.hg-sand-bot { transform-box: fill-box; transform-origin: 50% 100%; animation: hg-fill var(--hg-cycle) linear infinite; }
+.hg-settle { animation: hg-settle var(--hg-cycle) infinite; }
+.hg-stream {
+  stroke: var(--hg-sand);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 2.2 2.2;
+  animation: hg-stream var(--hg-cycle) linear infinite, hg-fall 0.3s linear infinite;
+}
+.hg-glass { fill: none; stroke: var(--hg-cap); stroke-width: 1.8; stroke-linejoin: round; }
+.hg-post { fill: var(--hg-frame); }
+.hg-cap { fill: var(--hg-cap); }
+
+@keyframes hg-flip {
+  0% { transform: rotate(0deg); }
+  77.4% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.55, 0, 0.3, 1); }
+  100% { transform: rotate(180deg); }
+}
+@keyframes hg-drain {
+  0% { transform: scaleY(1); }
+  77.4%, 100% { transform: scaleY(0); }
+}
+@keyframes hg-fill {
+  0% { transform: scaleY(0.04); }
+  77.4%, 100% { transform: scaleY(1); }
+}
+/* Right after a flip the load sits against the old floor; it drops onto the neck. */
+@keyframes hg-settle {
+  0% { transform: translateY(-4px); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  7%, 100% { transform: translateY(0); }
+}
+@keyframes hg-stream {
+  0% { opacity: 0; }
+  5%, 73% { opacity: 1; }
+  77%, 100% { opacity: 0; }
+}
+@keyframes hg-fall {
+  from { stroke-dashoffset: 4.4; }
+  to { stroke-dashoffset: 0; }
+}
+
+.hg-paused .hg-flip,
+.hg-paused .hg-sand-top,
+.hg-paused .hg-sand-bot,
+.hg-paused .hg-settle,
+.hg-paused .hg-stream { animation: none; }
+.hg-paused .hg-sand-top { transform: scaleY(0.35); }
+.hg-paused .hg-sand-bot { transform: scaleY(0.75); }
+.hg-paused .hg-stream { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hg-flip, .hg-sand-top, .hg-sand-bot, .hg-settle, .hg-stream { animation: none; }
+  .hg-sand-top { transform: scaleY(0.5); }
+  .hg-sand-bot { transform: scaleY(0.55); }
+  .hg-stream { opacity: 0.8; }
+  .hg:not(.hg-paused) svg { animation: hg-pulse 2.4s ease-in-out infinite; }
+}
+@keyframes hg-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Busy badge over a scene's picture (sidebar and scenes channel): the picture is dimmed by the
+   editor while the scene is edited or rendered, and the hourglass says so. */
+.scene-busy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--en-scrim);
+  color: var(--en-agent);
+  font-size: var(--en-fs-xs);
+  font-weight: 500;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.scene-busy-text { white-space: nowrap; }
+.scene-busy-compact { gap: 0; }

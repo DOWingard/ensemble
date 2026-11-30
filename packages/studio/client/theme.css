@@ -1,0 +1,171 @@
+/* The states Studio never tells by colour alone, in one place: an error is white words with a red
+   disc holding a black "!" (on maroon with a red edge when it is a block), a warning is cream with
+   a "!", done is a tick in the colour of the text, and agent or job activity is lavender with the
+   hourglass. Colours, faces and measures are the theme's tokens (see styles.css); this sheet is
+   loaded after the component sheets so that these marks hold everywhere.
+   The video canvas, scene previews and thumbnails are never styled from here. */
+
+/* ---- errors ---- */
+/* In a line of text: the disc in front, the words stay white. */
+.panel-error h3::before,
+.viewer-crash strong::before,
+.vh-status.is-error::before,
+.ov-front-stopped .ov-front-title::before,
+.ov-empty-error::before,
+.chat-row-system.is-error .chat-system::before,
+.rv-field-problems .rv-prob-error::before,
+.rv-when.bad::before,
+.rv-count-error::before,
+.aud-a2 li.missing::before,
+.asset-chip-error::before {
+  content: '!';
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: var(--en-danger);
+  color: var(--en-ink);
+  font-size: 0.82em;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: 0.06em;
+}
+/* As a block the page shows by itself: maroon ground, red edge, the disc at its start. */
+.ov-form-error, .rv-missing, .asset-job-failed, .asset-error-bar {
+  position: relative;
+  padding: var(--en-space-2) var(--en-space-3) var(--en-space-2) 36px;
+  border: 1px solid var(--en-danger);
+  border-radius: var(--en-radius);
+  background: var(--en-danger-soft);
+  color: var(--en-text);
+  line-height: var(--en-leading);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.ov-form-error::before, .rv-missing::before, .asset-job-failed::before, .asset-error-bar::before {
+  content: '!';
+  position: absolute;
+  left: var(--en-space-3);
+  top: 9px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--en-danger);
+  border-radius: 50%;
+  background: var(--en-danger);
+  color: var(--en-ink);
+  font: 700 10.5px / 1 var(--en-font);
+}
+/* Output of a program that failed: the mono face, white on maroon. */
+.ov-front-error, .chat-clip.is-error pre { border: 1px solid var(--en-danger); background: var(--en-danger-soft); color: var(--en-text); }
+
+/* ---- warnings: cream, always with a "!" ---- */
+/* As a block: the lifted surface with a cream edge, and a cream ring where an error has its disc. */
+.ov-warn {
+  position: relative;
+  margin: 0;
+  padding: var(--en-space-2) var(--en-space-3) var(--en-space-2) 36px;
+  border: 1px solid var(--en-primary-active);
+  border-radius: var(--en-radius);
+  background: var(--en-raised);
+  color: var(--en-text);
+}
+.ov-warn::before {
+  content: '!';
+  position: absolute;
+  left: var(--en-space-3);
+  top: 9px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--en-warn);
+  border-radius: 50%;
+  color: var(--en-warn);
+  font: 700 10.5px / 1 var(--en-font);
+}
+.rv-missing.rv-draft { border-color: var(--en-primary-active); background: var(--en-raised); }
+.rv-missing.rv-draft::before { border-color: var(--en-warn); background: none; color: var(--en-warn); }
+.rv-count-warning::before, .rv-field-problems .rv-prob-warning::before, .rv-changed::before { content: '!'; font-weight: 800; margin-right: 0.35em; color: var(--en-warn); }
+
+/* ---- agent and job activity: lavender, always with the hourglass ---- */
+/* The small hourglass of the theme, for parts that are not an `en-agent` themselves. */
+.chat-hint.is-busy > span:first-child::before,
+.chat-todo.is-active .chat-todo-box::before,
+.vh-status.is-busy::before {
+  content: '';
+  flex: none;
+  display: inline-block;
+  width: 0.62em;
+  height: 0.86em;
+  margin-right: 0.45em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 12%, 58% 50%, 100% 88%, 100% 100%, 0 100%, 0 88%, 42% 50%, 0 12%);
+  animation: en-hourglass 1.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-hint.is-busy > span:first-child::before, .chat-todo.is-active .chat-todo-box::before, .vh-status.is-busy::before { animation-duration: 6s; }
+}
+/* In a to-do's box the hourglass stands alone. */
+.chat-todo.is-active .chat-todo-box::before { margin: 0; font-size: 10px; }
+/* The drawn hourglass: on a filled button it takes the colour of the button's text. */
+.en-btn-primary .hg { --hg-sand: var(--en-ink); --hg-frame: var(--en-ink); --hg-cap: var(--en-ink); }
+
+/* ---- scene registers of auto projects: a letter in a square, filled for the graphic register
+   and outlined for the mathematical one ---- */
+.rv-reg {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--en-text-muted);
+  border-radius: var(--en-radius-sm);
+  font: 600 var(--en-fs-xs) / 1 var(--en-font);
+  font-style: normal;
+}
+.rv-reg.small { width: 16px; height: 16px; }
+.rv-reg-graphic { background: var(--en-text-muted); color: var(--en-ink); }
+.rv-reg-mathematical { background: transparent; color: var(--en-text); }
+
+/* ---- the stack of a scene, where a channel has more than one: a letter in a rounded square with
+   a doubled edge, so it is told from a register badge by shape, not by colour ---- */
+.rv-stack {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--en-text-muted);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--en-bg), inset 0 0 0 3px var(--en-line-strong);
+  background: transparent;
+  color: var(--en-text);
+  font: 600 var(--en-fs-xs) / 1 var(--en-font);
+  font-style: normal;
+}
+.rv-stack.small { width: 16px; height: 16px; box-shadow: none; }
+.rv-stack-story { background: var(--en-text); color: var(--en-ink); border-color: var(--en-text); }
+
+/* A set piece: a small cream star (emphasis, not a warning). */
+.rv-star {
+  flex: none;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: var(--en-space-1);
+  background: var(--en-primary);
+  clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 77%, 20% 100%, 30% 60%, 0 38%, 38% 35%);
+}
+
+/* A design with problems, on its row or its block: the red disc for errors, a cream ring for
+   warnings, each with its "!". */
+.rv-dot { flex: none; display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; font: 800 10px / 1 var(--en-font); }
+.rv-dot::before { content: '!'; }
+.rv-dot-error { background: var(--en-danger); color: var(--en-ink); }
+.rv-dot-warning { border: 1.5px solid var(--en-warn); color: var(--en-warn); }

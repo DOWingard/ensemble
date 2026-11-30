@@ -1,0 +1,23 @@
+# The same clean machine as Dockerfile.debian on a distribution with a different library layout
+# (lib64, other package names): what any Electron window needs, the system audio tools, a sound
+# server and a display. No Node, git, ffmpeg or Claude Code. Fedora's desktop libraries depend on
+# a system Python, as on any Fedora desktop; the application must not use it.
+FROM fedora:43
+
+RUN dnf install -y --setopt=install_weak_deps=False \
+      gtk3 nss alsa-lib mesa-libgbm libXScrnSaver libnotify libXtst libdrm libxshmfence at-spi2-core libsecret \
+      pulseaudio pulseaudio-utils \
+      xorg-x11-server-Xvfb xorg-x11-xauth \
+      espeak-ng \
+    && dnf clean all
+
+RUN mkdir -p /fixtures \
+    && espeak-ng -v en-us -s 140 -w /fixtures/speech.wav "The quick brown fox jumps over the lazy dog. Ensemble records a voice and builds its video." \
+    && dnf remove -y espeak-ng && dnf clean all
+
+# The same user id as whoever runs the test, so the report folder it is given can be written.
+ARG UID=1000
+RUN useradd --create-home --shell /bin/sh --uid $UID tester
+USER tester
+WORKDIR /home/tester
+ENTRYPOINT ["/bin/sh", "/repo/packages/shell/test/clean/entry.sh"]

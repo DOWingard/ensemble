@@ -1,0 +1,25 @@
+.env
+CONTEXT/
+# Local agent setup: the code graph is rebuilt by graphify, and CLAUDE.md and .claude/ hold
+# machine-specific paths.
+graphify-out/
+CLAUDE.md
+.claude/
+node_modules/
+dist/
+*.log
+
+# Font files are fetched at install and verified against packages/deps/fonts.lock.json; the
+# stack's per-family modules are generated from the same lock.
+packages/theme/fonts/*.woff2
+packages/stack/src/fonts/files/*.woff2
+packages/stack/src/fonts/families.json
+packages/stack/src/fonts/*.ts
+!packages/stack/src/fonts/local.ts
+
+# Golden frames are recorded as hashes in a manifest; the images are rendered when needed.
+packages/stack/golden/**/*.png
+packages/story/golden/**/*.png
+
+# The Taste Lab keeps its bundler cache beside itself.
+packages/stack/lab/.cache/

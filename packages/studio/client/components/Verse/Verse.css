@@ -1,0 +1,92 @@
+/* Channelverse tab: the profile's shared characters, props and sets as cards, the job that fills
+   them, and one entry opened; and its episodes, as cards and one opened. Colours, faces and
+   measures are the theme's; the pictures inside the stills, the page and the videos are the
+   channel's. The tab's place in the grid is set with the other tabs. */
+
+.verse { height: 100%; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+.verse-head { flex: none; }
+.verse-filters { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--en-space-2); padding: var(--en-space-2) var(--en-space-3); border-bottom: 1px solid var(--en-line); }
+.verse-filter .en-seg-opt { text-transform: capitalize; }
+.verse-mine { display: inline-flex; align-items: center; gap: 6px; font-size: var(--en-fs-sm); color: var(--en-text-muted); }
+.verse-mine input { accent-color: var(--en-accent); }
+.verse-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.verse-body > .viewer-empty { margin: auto; }
+
+/* ----- the build job ----- */
+.verse-build { flex: none; display: flex; align-items: center; gap: var(--en-space-2); padding: var(--en-space-2) var(--en-space-3); border-bottom: 1px solid var(--en-line); font-size: var(--en-fs-sm); }
+.verse-build-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.verse-build-text { color: var(--en-text); overflow-wrap: anywhere; }
+.verse-build-activity { color: var(--en-text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.verse-build.is-failed .verse-build-text { color: var(--en-danger); }
+
+/* ----- cards ----- */
+.verse-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: var(--en-space-3); padding: var(--en-space-3); align-content: start; }
+.verse-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--en-space-2);
+  border: 1px solid var(--en-line);
+  border-radius: var(--en-radius);
+  background: transparent;
+  color: var(--en-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--en-dur), border-color var(--en-dur);
+}
+.verse-card:hover:not(:disabled) { background: var(--en-hover); border-color: var(--en-line-strong); }
+.verse-card:focus-visible { outline: var(--en-focus-ring); outline-offset: 1px; }
+.verse-card:disabled { cursor: default; }
+.verse-card.is-out .verse-still, .verse-card.is-missing .verse-still { opacity: 0.45; }
+/* The frame around an entry's still; the picture is the channel's own. */
+.verse-still { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--en-line); border-radius: var(--en-radius-sm); background: var(--en-bg); }
+.verse-still img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.verse-still-none { font: var(--en-fs-xs) var(--en-mono); color: var(--en-text-faint); }
+.verse-card.is-failed .verse-still-none { color: var(--en-danger); }
+.verse-still-busy { position: absolute; inset: 0; display: grid; place-items: center; background: var(--en-scrim); }
+.verse-card-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.verse-card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.verse-tag-out { border-color: var(--en-primary-active); }
+.verse-card-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--en-space-2); font-size: var(--en-fs-sm); color: var(--en-text-muted); }
+.verse-origin { color: var(--en-text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ----- one entry, opened ----- */
+.verse-banner { flex: none; margin: var(--en-space-2) var(--en-space-3) 0; font-size: var(--en-fs-sm); white-space: pre-wrap; max-height: 96px; overflow: auto; }
+.verse-member-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+.verse-stage { min-width: 0; min-height: 0; }
+.verse-error-text { max-width: 640px; font-family: var(--en-mono); font-size: var(--en-fs-sm); white-space: pre-wrap; text-align: left; color: var(--en-text); user-select: text; }
+.verse-fallback-still { max-width: 320px; margin-top: var(--en-space-3); border: 1px solid var(--en-line); border-radius: var(--en-radius-sm); }
+.verse-details { display: flex; flex-direction: column; gap: var(--en-space-3); padding: var(--en-space-3); border-left: 1px solid var(--en-line); overflow-y: auto; }
+.verse-field { display: flex; flex-direction: column; gap: var(--en-space-1); }
+.verse-field textarea { resize: vertical; min-height: 44px; }
+.verse-field .en-seg { align-self: flex-start; }
+.verse-fact { font-size: var(--en-fs-sm); color: var(--en-text-muted); }
+.verse-files { overflow-wrap: anywhere; font-family: var(--en-mono); font-size: var(--en-fs-xs); }
+.verse-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; font-size: var(--en-fs-sm); }
+.verse-versions li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--en-space-2); color: var(--en-text-muted); }
+.verse-versions li.is-current { color: var(--en-text); }
+.verse-when { grid-column: 2; font-size: var(--en-fs-xs); color: var(--en-text-faint); }
+/* ----- episodes ----- */
+.verse-episode-length { position: absolute; right: 4px; bottom: 4px; padding: 1px 5px; border-radius: var(--en-radius-sm); background: var(--en-scrim); color: var(--en-text); font: var(--en-fs-xs) var(--en-mono); font-variant-numeric: tabular-nums; }
+.verse-episode-video { width: 100%; height: 100%; display: block; background: #000; }
+.verse-episode-links { gap: var(--en-space-1); }
+.verse-episode-link.is-gone { display: flex; flex-direction: column; padding: 4px 6px; border: 1px dashed var(--en-line); border-radius: var(--en-radius-sm); color: var(--en-text-muted); }
+.verse-episode-link.is-gone .verse-episode-link-name { text-decoration: line-through; }
+.verse-episode-link-open { width: 100%; display: flex; align-items: center; gap: var(--en-space-2); padding: 4px 6px; border: 1px solid var(--en-line); border-radius: var(--en-radius-sm); background: transparent; color: var(--en-text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--en-dur), border-color var(--en-dur); }
+.verse-episode-link-open:hover:not(:disabled) { background: var(--en-hover); border-color: var(--en-line-strong); }
+.verse-episode-link-open:focus-visible { outline: var(--en-focus-ring); outline-offset: 1px; }
+.verse-episode-link-open:disabled { cursor: default; color: var(--en-text-muted); }
+.verse-episode-link-still { flex: none; width: 64px; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--en-line); border-radius: var(--en-radius-sm); background: var(--en-bg); }
+.verse-episode-link-still img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.verse-episode-link-text { min-width: 0; display: flex; flex-direction: column; }
+.verse-episode-link-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.verse-episode-script { margin: 0; max-height: 320px; overflow: auto; padding: var(--en-space-2); border: 1px solid var(--en-line); border-radius: var(--en-radius-sm); background: var(--en-bg); color: var(--en-text); font: var(--en-fs-sm) / 1.5 var(--en-mono); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.verse-episode-script:focus-visible { outline: var(--en-focus-ring); outline-offset: 1px; }
+.verse-episode-reveal { align-self: flex-start; }
+.verse-episode-file { user-select: text; }
+
+@media (max-width: 1180px) {
+  .verse-member-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 40%); }
+  .verse-details { border-left: 0; border-top: 1px solid var(--en-line); }
+}

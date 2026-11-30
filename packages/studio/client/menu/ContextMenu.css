@@ -1,0 +1,17 @@
+/* The right-click menu: the theme's menu, fixed to the window above every panel and dialog. */
+.cm { position: fixed; z-index: 1200; min-width: 200px; max-width: min(360px, calc(100vw - 16px)); overflow-y: auto; outline: none; animation: cm-in 90ms ease-out; }
+.cm:focus-visible { outline: none; }
+.cm-item { min-width: 0; }
+.cm-item.is-disabled { color: var(--en-text-faint); cursor: default; }
+.cm-item.is-disabled:hover { background: transparent; }
+.cm-item.is-danger:not(.is-disabled) { color: var(--en-danger); }
+.cm-item.is-open { background: var(--en-hover); }
+.cm-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cm-hint { flex: none; margin-left: var(--en-space-4); font-size: var(--en-fs-sm); color: var(--en-text-faint); }
+.cm-arrow { flex: none; margin-left: var(--en-space-2); color: var(--en-text-faint); }
+/* A switched-on item carries a tick in front of its name. */
+.cm-check { flex: none; width: 10px; height: 10px; }
+.cm-item[aria-checked='true'] .cm-check { background: currentColor; clip-path: polygon(8% 52%, 22% 38%, 40% 56%, 78% 14%, 92% 28%, 40% 86%); }
+
+@keyframes cm-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cm { animation: none; } }

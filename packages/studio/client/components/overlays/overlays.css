@@ -1,0 +1,250 @@
+/* Dialogs over the editor: a scrim, and on it a lifted card with a strong edge, 10px corners and
+   the shadow of a floating layer. */
+.ov-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: grid;
+  place-items: center;
+  padding: var(--en-space-5);
+  overflow: auto;
+  background: var(--en-scrim);
+  animation: ov-fade 140ms ease-out;
+}
+@keyframes ov-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.ov-card {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius-lg);
+  background: var(--en-raised);
+  box-shadow: var(--en-shadow);
+  overflow: hidden;
+  animation: ov-rise 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes ov-rise {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+.ov-head { display: flex; align-items: flex-start; gap: var(--en-space-3); padding: 20px 20px var(--en-space-4); border-bottom: 1px solid var(--en-line); }
+.ov-head-text { flex: 1; min-width: 0; }
+.ov-head h1 { margin: 0; font-size: var(--en-fs-lg); line-height: 1.3; }
+.ov-head p { margin: var(--en-space-1) 0 0; color: var(--en-text-muted); max-width: 72ch; }
+.ov-head p + p { margin-top: var(--en-space-2); }
+/* A folder or the short form of a style's hash: the mono face. */
+.ov-head code { font-family: var(--en-mono); font-size: var(--en-fs-sm); color: var(--en-text); overflow-wrap: anywhere; user-select: text; }
+.ov-close { font-size: var(--en-fs-xl); margin: -4px -6px 0 0; }
+.ov-section-title { margin: 0 0 var(--en-space-2); font-size: var(--en-fs-sm); font-weight: 600; color: var(--en-text-muted); }
+
+/* ---- welcome ---- */
+.ov-welcome { width: min(820px, 100%); }
+.ov-welcome-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr); gap: 0; min-height: 0; flex: 1; }
+.ov-projects { padding: var(--en-space-4) var(--en-space-3) var(--en-space-4) 20px; border-right: 1px solid var(--en-line); min-height: 0; display: flex; flex-direction: column; }
+.ov-project-list { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; max-height: min(52vh, 440px); margin: 0 calc(-1 * var(--en-space-2)); padding: 0 var(--en-space-2); }
+.ov-project {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--en-space-3);
+  width: 100%;
+  padding: var(--en-space-2);
+  border: 0;
+  border-radius: var(--en-radius-sm);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--en-dur);
+}
+.ov-project:hover { background: var(--en-hover); }
+.ov-project:focus-visible { outline: var(--en-focus-ring); outline-offset: -2px; }
+/* The project that is open: the selected row. */
+.ov-project.current { background: var(--en-accent-soft); box-shadow: inset 2px 0 0 var(--en-accent); }
+.ov-project-icon { width: 32px; height: 32px; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius); background: var(--en-control); color: var(--en-text-muted); display: grid; place-items: center; flex: none; }
+.ov-project-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ov-project-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-project-meta { color: var(--en-text-muted); font-size: var(--en-fs-sm); font-variant-numeric: tabular-nums; }
+.ov-empty { color: var(--en-text-faint); padding: var(--en-space-4) 2px; }
+.ov-empty-error { color: var(--en-text); user-select: text; }
+.ov-empty-error .en-btn { display: flex; margin-top: var(--en-space-2); }
+.ov-new-cta { padding: var(--en-space-4) 20px var(--en-space-4) var(--en-space-4); display: flex; }
+/* Starting a project is this view's main action: a panel that is one button, its icon on cream. */
+.ov-new-button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--en-space-1);
+  min-height: 200px;
+  padding: var(--en-space-4);
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: var(--en-control);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--en-dur), background-color var(--en-dur);
+}
+.ov-new-button:hover { background: var(--en-hover); border-color: var(--en-text-faint); }
+.ov-new-button:focus-visible { outline: var(--en-focus-ring); outline-offset: 2px; }
+.ov-new-icon { width: 44px; height: 44px; border-radius: var(--en-radius); background: var(--en-primary); color: var(--en-ink); display: grid; place-items: center; margin-bottom: auto; }
+.ov-new-title { font-size: var(--en-fs-md); font-weight: 600; }
+.ov-new-sub { color: var(--en-text-muted); }
+
+/* ---- new project / building ---- */
+.ov-stage { position: relative; width: min(680px, 100%); display: grid; place-items: center; }
+.ov-new { width: 100%; }
+.ov-fieldset { border: 0; margin: 0; padding: var(--en-space-4) 20px 20px; min-width: 0; display: flex; flex-direction: column; gap: var(--en-space-4); overflow-y: auto; }
+/* The notice and the actions stay outside the fields, so they keep working while the fields are off. */
+.ov-new .ov-fieldset { padding-bottom: var(--en-space-4); }
+.ov-foot { flex: none; display: flex; flex-direction: column; gap: var(--en-space-4); padding: 0 20px 20px; }
+/* While a build runs, or while the profile has no style, the form is not available: its fields
+   step back like every disabled part. The notice that says why keeps its full strength, and the
+   buttons carry their own disabled look. */
+.ov-new.locked .ov-fieldset > * { opacity: 0.45; transition: opacity 200ms ease; }
+.ov-field { display: flex; flex-direction: column; gap: 6px; }
+.ov-field .en-input { width: 100%; }
+.ov-notes { resize: vertical; min-height: 96px; }
+.ov-label { font-size: var(--en-fs-sm); font-weight: 500; color: var(--en-text-muted); }
+.dropzone {
+  position: relative;
+  border: 1px dashed var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: var(--en-bg);
+  padding: var(--en-space-4);
+  cursor: pointer;
+  transition: border-color var(--en-dur), background-color var(--en-dur);
+}
+.dropzone:hover:not(.disabled) { border-color: var(--en-text-faint); }
+.dropzone:focus-visible { outline: var(--en-focus-ring); outline-offset: -1px; }
+/* A file held over it, which it takes: a white edge and a faint white fill. */
+.dropzone.over { border-color: var(--en-text); background: color-mix(in srgb, var(--en-text) 8%, transparent); }
+.dropzone.has-file { border-style: solid; padding: var(--en-space-3) var(--en-space-4); }
+.dropzone.disabled { cursor: default; }
+.dz-empty { display: flex; flex-direction: column; align-items: center; gap: var(--en-space-1); text-align: center; padding: var(--en-space-2) 0; }
+.dz-icon { color: var(--en-text-muted); margin-bottom: var(--en-space-1); }
+.dz-title { font-weight: 500; }
+.dz-sub { color: var(--en-text-faint); font-size: var(--en-fs-sm); }
+.dz-file { display: flex; align-items: center; gap: var(--en-space-3); min-width: 0; }
+.dz-file-icon { width: 36px; height: 36px; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius); background: var(--en-control); color: var(--en-text-muted); display: grid; place-items: center; flex: none; }
+.dz-file-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.dz-file-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dz-file-meta { color: var(--en-text-muted); font-size: var(--en-fs-sm); font-variant-numeric: tabular-nums; }
+.dz-replace { color: var(--en-text); font-size: var(--en-fs-sm); text-decoration: underline; text-decoration-color: var(--en-text-faint); text-underline-offset: 2px; }
+.dz-preview { width: 100%; height: 32px; margin-top: 6px; }
+.ov-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: var(--en-space-2); padding-top: var(--en-space-1); }
+
+/* Front layer: the hourglass and build status stand in front of the locked card. */
+.ov-front {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--en-space-4);
+  pointer-events: none;
+}
+.ov-hourglass { animation: ov-pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+@keyframes ov-pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+.ov-front-panel {
+  pointer-events: auto;
+  width: min(460px, calc(100% - 32px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--en-space-2);
+  padding: var(--en-space-4);
+  text-align: center;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: var(--en-raised);
+  box-shadow: var(--en-shadow);
+  outline: none;
+}
+.ov-front-title { font-size: var(--en-fs-md); font-weight: 600; }
+.ov-front-detail { color: var(--en-text-muted); overflow-wrap: anywhere; }
+.ov-front-meta { display: flex; gap: var(--en-space-3); color: var(--en-text-faint); font-size: var(--en-fs-sm); font-variant-numeric: tabular-nums; }
+.ov-front-hint { color: var(--en-text-faint); font-size: var(--en-fs-sm); }
+/* What the build printed when it stopped. The maroon and its edge are in theme.css. */
+.ov-front-error {
+  width: 100%;
+  max-height: 160px;
+  overflow: auto;
+  margin: 0;
+  padding: var(--en-space-2) var(--en-space-3);
+  text-align: left;
+  font: var(--en-fs-sm) / 1.5 var(--en-mono);
+  border-radius: var(--en-radius-sm);
+  white-space: pre-wrap;
+  user-select: text;
+}
+.ov-front-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--en-space-2); padding-top: 2px; }
+/* How far the build is: the agent's measure, lavender on a hairline track. */
+.ov-progress { width: 100%; height: 4px; border-radius: 2px; background: var(--en-line); overflow: hidden; }
+.ov-progress-fill { height: 100%; border-radius: inherit; background: var(--en-agent); transition: width 300ms ease; }
+.ov-progress.indeterminate .ov-progress-fill { width: 35%; animation: ov-indet 1.3s ease-in-out infinite; }
+@keyframes ov-indet {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(290%); }
+}
+/* The stages of a build: done ones are grey, the one running is lavender and taller, a failed
+   one is red and taller. */
+.ov-steps { display: flex; align-items: center; gap: var(--en-space-1); width: 100%; height: 8px; margin: 2px 0 0; padding: 0; list-style: none; }
+.ov-step { flex: 1; height: 4px; border-radius: 2px; background: var(--en-line); }
+.ov-step.done { background: var(--en-text-faint); }
+.ov-step.active { height: 8px; background: var(--en-agent); }
+.ov-step.failed { height: 8px; background: var(--en-danger); }
+
+@media (max-width: 720px) {
+  .ov-welcome-body { grid-template-columns: 1fr; }
+  .ov-projects { border-right: 0; border-bottom: 1px solid var(--en-line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ov-backdrop, .ov-card, .ov-hourglass { animation: none; }
+  .ov-progress.indeterminate .ov-progress-fill { animation: none; width: 100%; opacity: 0.5; }
+}
+
+/* Mode checkbox on the new-project form. */
+.ov-check { display: flex; align-items: flex-start; gap: var(--en-space-2); cursor: pointer; }
+.ov-check input { flex: none; width: 15px; height: 15px; margin: 2px 0 0; accent-color: var(--en-accent); cursor: inherit; }
+.ov-check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ov-check-label { font-size: var(--en-fs-sm); font-weight: 500; color: var(--en-text-muted); }
+.ov-check-help { font-size: var(--en-fs-sm); color: var(--en-text-faint); }
+.ov-fieldset:disabled .ov-check { cursor: default; }
+/* A choice the profile's channel does not offer: shown, greyed, with the reason as its help. */
+.ov-check.off { opacity: 0.45; cursor: default; }
+/* The profile's kind of channel and its stacks, read-only above the options it decides. */
+.ov-channel { display: flex; flex-direction: column; gap: 2px; }
+.ov-channel-value { font-size: var(--en-fs-sm); color: var(--en-text); }
+.ov-visuals { display: flex; flex-direction: column; gap: 6px; }
+.ov-visuals.off { opacity: 0.45; }
+/* The kinds of visuals, side by side; each option is a label around its radio button. */
+.ov-seg { align-self: flex-start; }
+.ov-seg-opt { position: relative; display: inline-flex; align-items: center; user-select: none; }
+.ov-seg-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.ov-seg-opt:has(input:focus-visible) { outline: var(--en-focus-ring); outline-offset: 1px; }
+.ov-visuals.off .ov-seg-opt, .ov-fieldset:disabled .ov-seg-opt { cursor: default; }
+.ov-saveas { width: min(520px, 100%); }
+
+/* The cost estimate above the Build button: informative, not an alert. */
+.ov-estimate { margin: 0; color: var(--en-text-muted); }
+.ov-estimate strong { color: var(--en-text); font-weight: 600; }
+
+/* No project open: the welcome dialog leaves the top bar uncovered, so the tab switch stays in reach. */
+.ov-backdrop.ov-below-top { top: var(--topbar-h); }
+
+/* The yes/no question of askConfirm: a narrow card, the answers at its foot. */
+.ov-confirm { width: min(480px, 100%); }
+.ov-confirm .ov-head { border-bottom: 0; padding-bottom: var(--en-space-2); }
+.ov-confirm #confirm-body { white-space: pre-line; }
+.ov-confirm-actions { padding: var(--en-space-2) 20px 20px; }

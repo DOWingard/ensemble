@@ -1,0 +1,155 @@
+/* The app grid and the parts every panel shares. Component styles live next to their components. */
+/* Every colour, face and measure comes from Ensemble's theme (packages/theme): one black for every
+   background, white text, cream for the primary action and warnings, lavender for selection, focus
+   and agent activity, red on maroon for errors. Buttons, inputs, tabs, tags, menus and banners are
+   the theme's `en-` classes, named in the markup; the sheets here place them and draw what only
+   Studio has. None of it reaches the video canvas, a scene preview or a thumbnail. */
+@import '@ensemble/theme/tokens.css';
+
+:root {
+  --topbar-h: var(--en-tabbar-h);
+  --sidebar-w: 248px;
+  --chat-w: 420px;
+  --timeline-h: 248px;
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { background: var(--en-bg); color: var(--en-text); font: 400 var(--en-fs) / var(--en-leading) var(--en-font); overflow: hidden; }
+button, input, textarea, select { font: inherit; color: inherit; }
+h1, h2, h3 { font-weight: 600; }
+
+::selection { background: var(--en-accent); color: var(--en-ink); }
+::-webkit-scrollbar { width: var(--en-scrollbar); height: var(--en-scrollbar); }
+::-webkit-scrollbar-thumb { background: var(--en-line-strong); background-clip: padding-box; border: 2px solid transparent; border-radius: var(--en-scrollbar); }
+::-webkit-scrollbar-thumb:hover { background-color: var(--en-text-faint); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+:focus-visible { outline: var(--en-focus-ring); outline-offset: 1px; }
+
+/* Layout: top bar; sidebar on the left (full height); video + agent chat; arrangement below both.
+   The panels are regions of one black page; the 1px gaps between them are its hairlines. */
+.app {
+  position: relative;
+  display: grid;
+  gap: 1px;
+  height: 100vh;
+  background: var(--en-line);
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--chat-w);
+  grid-template-rows: var(--topbar-h) minmax(0, 1fr) var(--timeline-h);
+  grid-template-areas:
+    'top top top'
+    'side viewer chat'
+    'side timeline timeline';
+}
+.area-top { grid-area: top; }
+.area-side { grid-area: side; }
+.area-viewer { grid-area: viewer; }
+.area-chat { grid-area: chat; }
+.area-timeline { grid-area: timeline; }
+.panel { background: var(--en-bg); min-width: 0; min-height: 0; overflow: hidden; }
+
+/* Resize handles sit on the 1px gaps between panels: nothing at rest, a stronger line under the
+   pointer, lavender while dragged. */
+.splitter { position: absolute; z-index: 40; background: transparent; touch-action: none; }
+.splitter::after { content: ''; position: absolute; background: transparent; transition: background-color var(--en-dur); }
+.splitter:hover::after { background: var(--en-line-strong); }
+.splitter:focus-visible::after, .splitter.dragging::after { background: var(--en-accent); }
+.splitter:focus-visible { outline: none; }
+.splitter-v { width: 7px; cursor: col-resize; }
+.splitter-v::after { top: 0; bottom: 0; left: 3px; width: 1px; }
+.splitter-h { height: 7px; cursor: row-resize; }
+.splitter-h::after { left: 0; right: 0; top: 3px; height: 1px; }
+.splitter-side { top: var(--topbar-h); bottom: 0; left: calc(var(--sidebar-w) - 3px); }
+.splitter-chat { top: var(--topbar-h); bottom: calc(var(--timeline-h) + 1px); right: calc(var(--chat-w) - 3px); }
+.splitter-timeline { left: var(--sidebar-w); right: 0; bottom: calc(var(--timeline-h) - 3px); }
+/* ---------- the four tabs ----------
+   Every per-tab layout rule lives here. Studio is the grid above. Assets swaps in its own sidebar
+   and viewer and has no arrangement view. Mastering gives the audio channels the page, with the
+   chat column beside them unless it is folded away. The Channelverse page takes the sidebar's and
+   the viewer's place. Panels are hidden, never unmounted, by a switch. */
+.area-mastering { grid-area: mastering; min-width: 0; min-height: 0; }
+.area-verse { grid-area: verse; min-width: 0; min-height: 0; }
+.app.tab-assets { grid-template-rows: var(--topbar-h) minmax(0, 1fr) 0; grid-template-areas: 'top top top' 'side viewer chat' 'side viewer chat'; }
+.app.tab-mastering { grid-template-rows: var(--topbar-h) minmax(0, 1fr) 0; grid-template-areas: 'top top top' 'mastering mastering chat' 'mastering mastering chat'; }
+.app.tab-mastering.chat-hidden { grid-template-areas: 'top top top' 'mastering mastering mastering' 'mastering mastering mastering'; }
+.app.tab-verse { grid-template-rows: var(--topbar-h) minmax(0, 1fr) 0; grid-template-areas: 'top top top' 'verse verse chat' 'verse verse chat'; }
+
+.app:not(.tab-mastering) > .area-mastering,
+.app:not(.tab-assets) > .asset-viewer,
+.app:not(.tab-assets) > .project-asset-view { display: none; }
+.app.tab-assets > .area-timeline,
+.app.tab-assets > .splitter-timeline,
+.app.tab-assets > .longform-viewer { display: none; }
+.app.tab-mastering > .area-side,
+.app.tab-mastering > .area-timeline,
+.app.tab-mastering > .splitter-side,
+.app.tab-mastering > .splitter-timeline,
+.app.tab-mastering.chat-hidden > .area-chat,
+.app.tab-mastering.chat-hidden > .splitter-chat { display: none; }
+.app.tab-verse > .area-side,
+.app.tab-verse > .area-viewer,
+.app.tab-verse > .area-timeline,
+.app.tab-verse > .splitter-side,
+.app.tab-verse > .splitter-timeline { display: none; }
+.app.tab-assets > .splitter-chat,
+.app.tab-mastering > .splitter-chat,
+.app.tab-verse > .splitter-chat { bottom: 0; }
+/* The player keeps a real size while the mix is mastered, so playback and its audio graph carry on. */
+.app.tab-mastering > .longform-viewer { position: fixed; left: -200vw; top: 0; width: 640px; height: 360px; visibility: hidden; pointer-events: none; }
+
+/* Stand-ins shown in the Mastering and Channelverse mounts until their pages are there. */
+.mastering-placeholder, .verse-placeholder { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--en-space-1); padding: var(--en-space-5); text-align: center; }
+.mastering-placeholder h2, .verse-placeholder h2 { margin: 0; font-size: var(--en-fs-lg); }
+.mastering-placeholder p, .verse-placeholder p { margin: 0; }
+body.resizing-col, body.resizing-col * { cursor: col-resize !important; user-select: none !important; }
+body.resizing-row, body.resizing-row * { cursor: row-resize !important; user-select: none !important; }
+
+/* Fallbacks shown when a panel (or the whole app) crashes. */
+.panel-error { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--en-space-2); padding: var(--en-space-5); color: var(--en-text-muted); }
+.panel-error h3 { margin: 0; font-size: var(--en-fs-md); color: var(--en-text); }
+.panel-error pre, .app-crash-card pre {
+  margin: 0;
+  max-width: 100%;
+  overflow: auto;
+  padding: var(--en-space-2) var(--en-space-3);
+  border: 1px solid var(--en-line);
+  border-radius: var(--en-radius);
+  background: var(--en-bg);
+  color: var(--en-text-muted);
+  font: var(--en-fs-sm) / 1.5 var(--en-mono);
+  white-space: pre-wrap;
+  user-select: text;
+}
+.panel-error pre { max-height: 40%; }
+.app-crash { position: fixed; inset: 0; display: grid; place-items: center; background: var(--en-bg); padding: var(--en-space-5); }
+.app-crash-card {
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--en-space-3);
+  padding: 20px;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius-lg);
+  background: var(--en-raised);
+  box-shadow: var(--en-shadow);
+}
+.app-crash-card h2 { margin: 0; font-size: var(--en-fs-lg); line-height: 1.3; }
+.app-crash-card p { margin: 0; color: var(--en-text-muted); }
+.app-crash-card pre { max-height: 220px; }
+
+/* ---------- shared parts (used across panels) ---------- */
+/* A link drawn as a button keeps the button's look. */
+a.en-btn { text-decoration: none; }
+/* The second, quieter part of a tag ("+2 queued", "40%"). */
+.chip-sub { margin-left: 6px; font-weight: 400; opacity: 0.8; }
+/* A tag that reports a failure: white words, the red disc in front, a red edge. */
+.chip-error { border-color: var(--en-danger); color: var(--en-text); }
+.muted { color: var(--en-text-faint); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* What a comment points at, drawn small in the colour of the text: a scene (a frame), a Short
+   (an upright frame), a thumbnail (a wide frame), a point (a ring) or a region (a dashed frame). */
+.ref-ic { flex: none; display: inline-block; width: 12px; height: 9px; border: 1.5px solid currentColor; border-radius: 2px; }
+.ref-ic-short { width: 7px; height: 11px; }
+.ref-ic-thumbnail { width: 13px; height: 8px; }
+.ref-ic-point { width: 10px; height: 10px; border-radius: 50%; }
+.ref-ic-region { width: 11px; height: 10px; border-style: dashed; border-radius: 4px; }

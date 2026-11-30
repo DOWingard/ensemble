@@ -1,0 +1,33 @@
+:root { color-scheme: dark; --bg: #101114; --panel: #191b20; --line: #2c2f37; --text: #eceef2; --muted: #9aa1ad; --accent: #e8b23a; --ok: #58c08c; --warn: #f0935a; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 80px; }
+h1 { margin: 0 0 4px; font-size: 26px; }
+code, .token { font-family: ui-monospace, monospace; font-size: 12.5px; color: var(--muted); }
+.where { color: var(--muted); margin: 0 0 20px; overflow-wrap: anywhere; }
+.coverage-bar { display: flex; height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.coverage-bar .locked { background: var(--ok); }
+.coverage-bar .inherited { background: var(--accent); }
+.coverage p { margin: 6px 0 24px; color: var(--muted); font-size: 13px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-bottom: 20px; }
+.card[data-state='locked'] { border-color: var(--ok); }
+.card header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.card h2 { margin: 0; font-size: 18px; }
+.card .state { margin-left: auto; font-size: 13px; color: var(--muted); }
+.question { color: var(--muted); margin: 6px 0 14px; }
+.blocked { color: var(--warn); }
+.tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+button { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--muted); }
+button:disabled { opacity: 0.5; cursor: default; }
+button[aria-selected='true'], button[aria-checked='true'] { border-color: var(--accent); color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #1a1403; font-weight: 600; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.controls { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.ab, .slider, .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.blind { color: var(--muted); font-size: 13px; }
+.slider input[type='range'] { flex: 1; min-width: 240px; accent-color: var(--accent); }
+input[type='number'], .note { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+input[type='number'] { width: 80px; }
+.status { margin: 0; font-size: 13px; }
+.status.ok { color: var(--ok); }
+.status.error { color: var(--warn); }

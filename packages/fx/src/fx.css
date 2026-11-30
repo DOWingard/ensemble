@@ -1,0 +1,205 @@
+/* Effect devices: a lifted body with a hairline edge, a title bar on the same surface, black
+   displays. The roles below map the devices' colours onto the application's tokens; the
+   device canvases read them through palette() in ui-kit.js, so this is the one place a display
+   colour is decided. Content (curves, levels, spectra) is white or grey; lavender is what is
+   selected or switched on; cream is a setting dragged on a display (a threshold); red is a level
+   over the top. */
+:root {
+  --fx-bg: var(--en-raised);
+  --fx-head: var(--en-raised);
+  --fx-screen: var(--en-bg);
+  --fx-grid: var(--en-line);
+  --fx-grid-strong: var(--en-line-strong);
+  --fx-text: var(--en-text);
+  --fx-text-dim: var(--en-text-muted);
+  --fx-text-faint: var(--en-text-faint);
+  --fx-ink: var(--en-ink);
+  --fx-accent: var(--en-accent);
+  --fx-accent-soft: var(--en-accent-soft);
+  --fx-curve: var(--en-text);
+  --fx-threshold: var(--en-warn);
+  /* Level zones: white up to -12 dB, cream to -3 dB, red above. */
+  --fx-meter: var(--en-text);
+  --fx-meter-hot: var(--en-warn);
+  --fx-over: var(--en-record);
+  --fx-ctl: var(--en-control);
+  --fx-ctl-hover: var(--en-hover);
+  --fx-font: 500 11px/1.25 var(--en-font);
+}
+
+.fx-device { background: var(--fx-bg); color: var(--fx-text); font: var(--fx-font); border: 1px solid var(--en-line); border-radius: var(--en-radius); display: flex; flex-direction: column; flex: none; }
+.fx-device.off .fx-body { opacity: 0.45; }
+.fx-head { height: var(--en-control-h-sm); display: flex; align-items: center; gap: 6px; padding: 0 6px; background: var(--fx-head); border-bottom: 1px solid var(--en-line); border-radius: var(--en-radius) var(--en-radius) 0 0; color: var(--fx-text); font: 600 var(--en-fs-sm) / 1 var(--en-font); }
+/* Power: an open ring when off, a lavender disc when on. */
+.fx-head .fx-power, .fx-group-head .fx-power { flex: none; width: 12px; height: 12px; padding: 0; border: 1px solid var(--en-line-strong); border-radius: 50%; background: transparent; cursor: pointer; }
+.fx-head .fx-power.on, .fx-group-head .fx-power.on { background: var(--fx-accent); border-color: var(--fx-accent); }
+.fx-head .fx-power:hover:not(.on), .fx-group-head .fx-power:hover:not(.on) { background: var(--fx-ctl-hover); border-color: var(--en-text-faint); }
+.fx-head .grow { flex: 1; }
+.fx-head .fx-mini, .fx-group-head .fx-mini { width: 18px; height: 18px; padding: 0; border: 0; border-radius: var(--en-radius-sm); background: transparent; color: var(--fx-text-dim); font-size: var(--en-fs-xs); font-weight: 400; cursor: pointer; }
+.fx-head .fx-mini:hover, .fx-group-head .fx-mini:hover { color: var(--fx-text); background: var(--fx-ctl-hover); }
+.fx-body { height: 200px; padding: 6px; display: flex; gap: 8px; position: relative; overflow: hidden; }
+
+/* Folded: the title bar stood on end, as tall as an open device, the name reading upwards. */
+.fx-device.collapsed { width: var(--en-control-h-sm); }
+.fx-device.collapsed .fx-body { display: none; }
+.fx-device.collapsed .fx-head { flex-direction: column; height: calc(var(--en-control-h-sm) + 200px); padding: 6px 0; border-bottom: 0; border-radius: var(--en-radius); }
+.fx-device.collapsed .fx-title { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 0; }
+.fx-device.collapsed.off .fx-title { color: var(--fx-text-dim); }
+
+.fx-label { font-size: var(--en-fs-xs); color: var(--fx-text-dim); text-align: center; white-space: nowrap; }
+.fx-knob { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 56px; }
+.fx-knob svg { cursor: ns-resize; touch-action: none; }
+.fx-knob .track { fill: none; stroke: var(--fx-grid-strong); stroke-width: 3; stroke-linecap: round; }
+.fx-knob .fill { fill: none; stroke: var(--fx-text); stroke-width: 3; stroke-linecap: round; }
+.fx-knob .ptr { stroke: var(--fx-text); stroke-width: 2; stroke-linecap: round; }
+.fx-value { font-size: var(--en-fs-xs); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--fx-text); background: var(--fx-screen); padding: 1px 3px; border-radius: 3px; min-width: 48px; text-align: center; }
+.fx-value:focus-visible { outline: var(--en-focus-ring); outline-offset: 1px; }
+
+/* Small segmented choices and latching toggles: lavender edge and text when on. */
+.fx-chooser { display: flex; flex-direction: column; gap: 2px; }
+.fx-seg { display: flex; gap: 2px; }
+.fx-chooser.vertical .fx-seg { flex-direction: column; }
+.fx-seg button, .fx-toggle {
+  height: 18px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: var(--fx-ctl);
+  color: var(--fx-text);
+  font: var(--fx-font);
+  cursor: pointer;
+}
+.fx-seg button.on, .fx-toggle.on { background: var(--fx-accent-soft); border-color: var(--fx-accent); color: var(--fx-accent); }
+.fx-seg button:hover:not(.on), .fx-toggle:hover:not(.on) { background: var(--fx-ctl-hover); border-color: transparent; }
+.fx-seg button:focus-visible, .fx-toggle:focus-visible { outline: var(--en-focus-ring); outline-offset: 1px; }
+.fx-dropdown { display: flex; flex-direction: column; gap: 2px; }
+.fx-dropdown select {
+  height: 18px;
+  padding: 0 16px 0 4px;
+  border: 1px solid var(--en-line-strong);
+  border-radius: 3px;
+  background-color: var(--fx-ctl);
+  background-position: right 9px center, right 5px center;
+  background-size: 4px 4px;
+  color: var(--fx-text);
+  font: var(--fx-font);
+}
+/* Displays: the black with a hairline edge drawn inside the canvas's own box. */
+.fx-screen { display: block; background: var(--fx-screen); border-radius: 3px; outline: 1px solid var(--en-line); outline-offset: -1px; }
+.fx-col { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.fx-row { display: flex; gap: 6px; align-items: flex-start; }
+
+/* ---- devices: each device's own layout inside its body ---- */
+/* EQ 8 */
+.fx-eq8 { display: flex; gap: 8px; width: 100%; height: 100%; }
+.fx-eq8 canvas.fx-screen { cursor: default; touch-action: none; }
+.fx-eq8 .eq-side { width: 180px; display: flex; flex-direction: column; gap: 4px; }
+.fx-eq8 .eq-bands { display: grid; grid-template-columns: repeat(8, 20px); column-gap: 2px; row-gap: 2px; }
+.fx-eq8 .eq-pwr { height: 9px; padding: 0; border: 0; border-radius: 2px; background: var(--fx-ctl); cursor: pointer; }
+.fx-eq8 .eq-pwr:hover:not(.on) { background: var(--fx-ctl-hover); }
+.fx-eq8 .eq-pwr.on { background: var(--fx-accent); }
+.fx-eq8 .eq-num { height: 18px; padding: 0; border: 1px solid transparent; border-radius: 2px; background: var(--fx-ctl); color: var(--fx-text-dim); font: var(--fx-font); font-weight: 600; cursor: pointer; }
+.fx-eq8 .eq-num.on { color: var(--fx-text); }
+.fx-eq8 .eq-num.sel { border-color: var(--fx-accent); color: var(--fx-accent); background: var(--fx-accent-soft); }
+.fx-eq8 .eq-num:hover:not(.sel) { background: var(--fx-ctl-hover); }
+.fx-eq8 .eq-types .fx-seg { gap: 2px; }
+.fx-eq8 .eq-types .fx-seg button { width: 20px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.fx-eq8 .eq-types svg { width: 16px; height: 12px; }
+.fx-eq8 .eq-types path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.fx-eq8 .eq-knobs { display: flex; justify-content: space-between; align-items: flex-start; }
+.fx-eq8 .eq-knobs .fx-knob { width: 58px; }
+.fx-eq8 .eq-knobs .fx-knob.disabled { opacity: 0.35; pointer-events: none; }
+.fx-eq8 .eq-last { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; width: 58px; height: 100%; }
+.fx-eq8 .eq-last .fx-toggle { width: 56px; }
+/* Gate */
+.fx-gate { display: flex; gap: 8px; height: 100%; }
+.fx-gate canvas { flex: none; touch-action: none; }
+.fx-gate .gt-disp { cursor: default; }
+.fx-gate .gt-ctl { width: 178px; display: flex; flex-direction: column; gap: 4px; }
+.fx-gate .gt-knobs { display: grid; grid-template-columns: repeat(3, 56px); column-gap: 5px; row-gap: 2px; }
+.fx-gate .gt-row { display: flex; align-items: center; gap: 4px; }
+.fx-gate .gt-row .fx-label { text-align: left; flex: none; }
+.fx-gate .gt-row .fx-chooser { flex-direction: row; align-items: center; gap: 4px; flex: 1; }
+.fx-gate .gt-row .fx-chooser .fx-label { width: 58px; }
+.fx-gate .gt-row .fx-seg { flex: 1; }
+.fx-gate .gt-row .fx-seg button { flex: 1; padding: 0; min-width: 0; font-variant-numeric: tabular-nums; }
+.fx-gate .gt-row .fx-dropdown { flex-direction: row; align-items: center; gap: 4px; flex: 1; }
+.fx-gate .gt-row .fx-dropdown .fx-label { width: 58px; }
+.fx-gate .gt-row .fx-dropdown select { flex: 1; min-width: 0; }
+.fx-gate .gt-row .fx-toggle { width: 52px; }
+/* Glue Comp */
+.fx-glue { display: flex; gap: 8px; height: 100%; }
+.fx-glue .g-left { width: 204px; display: flex; flex-direction: column; gap: 4px; }
+.fx-glue .g-sel { display: flex; flex-direction: row; align-items: center; gap: 4px; }
+.fx-glue .g-sel .fx-label { width: 38px; text-align: left; flex: none; }
+.fx-glue .g-sel .fx-seg { flex: 1; }
+.fx-glue .g-sel .fx-seg button { flex: 1; padding: 0; min-width: 0; font-variant-numeric: tabular-nums; }
+.fx-glue .g-knobs { display: grid; grid-template-columns: 56px 56px; row-gap: 2px; column-gap: 4px; align-content: start; }
+.fx-glue .g-cell { display: flex; flex-direction: column; gap: 5px; align-items: center; padding-top: 2px; }
+.fx-glue .g-cell select { width: 56px; }
+.fx-glue .g-cell .fx-toggle { width: 56px; }
+.fx-glue canvas { flex: none; }
+/* Saturator */
+.fx-saturator { align-items: stretch; }
+.fx-saturator .sat-mid { display: flex; flex-direction: column; gap: 4px; width: 150px; }
+.fx-saturator .sat-mid .fx-dropdown .fx-label { display: none; }
+.fx-saturator .sat-mid .fx-dropdown select { width: 100%; }
+.fx-saturator .sat-tg { display: flex; gap: 4px; }
+.fx-saturator .sat-tg .fx-toggle { flex: 1; }
+.fx-saturator .sat-col { display: flex; flex-direction: column; justify-content: space-between; align-items: center; width: 56px; }
+.fx-saturator .sat-screen { cursor: ns-resize; touch-action: none; }
+/* Limiter */
+.fx-limiter { display: flex; gap: 8px; height: 100%; }
+.fx-limiter .lim-ctl { display: grid; grid-template-columns: 56px 56px; column-gap: 4px; row-gap: 6px; align-content: start; }
+.fx-limiter .lim-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fx-limiter .lim-cell .fx-seg button { width: 44px; font-variant-numeric: tabular-nums; }
+.fx-limiter canvas { flex: none; }
+
+/* A device whose audio could not start: a red mark in its title bar, the sound passes it unchanged. */
+.fx-error-mark { flex: none; display: inline-grid; place-items: center; width: 12px; height: 12px; border-radius: 50%; background: var(--en-danger); color: var(--en-ink); font-size: 9px; font-weight: 700; line-height: 1; cursor: help; }
+.fx-error-mark[hidden] { display: none; }
+.fx-device.collapsed .fx-error-mark { order: -1; }
+/* A device whose controls are missing: a line of text in its body. */
+.fx-missing { padding: 6px; color: var(--fx-text-dim); font-size: var(--en-fs-sm); white-space: normal; }
+
+/* ---- rack: one per chain, any number per page ---- */
+.fx-rackpanel { display: flex; flex-direction: column; min-width: 0; background: var(--en-bg); }
+.fx-rackhead { display: flex; align-items: center; gap: var(--en-space-3); min-height: var(--en-bar-h); padding: 0 var(--en-space-3); border-bottom: 1px solid var(--en-line); white-space: nowrap; overflow: hidden; }
+.fx-racktitle { flex: none; color: var(--en-text-muted); font-size: var(--en-fs-sm); font-weight: 600; }
+.fx-grow { flex: 1; }
+.fx-rackadd { flex: none; height: var(--en-control-h-sm); font-size: var(--en-fs-sm); }
+.fx-rackpanel.fx-disabled .fx-rack { pointer-events: none; opacity: 0.6; }
+.fx-rack { position: relative; display: flex; gap: var(--en-space-2); padding: var(--en-space-2) var(--en-space-3); overflow-x: auto; min-height: 262px; align-items: flex-start; }
+.fx-head, .fx-group-head { cursor: grab; }
+body.fx-dragging, body.fx-dragging * { cursor: grabbing !important; }
+.fx-device.selected { border-color: var(--en-accent); }
+.fx-device.dragging, .fx-group.dragging { opacity: 0.4; }
+/* Where the dragged devices will land: a lavender bar, since it shows where a selection goes. */
+.fx-drop-ind { position: absolute; display: none; width: 2px; background: var(--en-accent); border-radius: 1px; pointer-events: none; z-index: 5; }
+/* A group: a hairline box with a quiet left edge that turns lavender when the group is selected. */
+.fx-group { flex: none; display: flex; flex-direction: column; background: var(--en-bg); border: 1px solid var(--en-line); border-left: 2px solid var(--en-line-strong); border-radius: var(--en-radius); }
+.fx-group.selected { border-left-color: var(--en-accent); }
+.fx-group.off .fx-group-body { opacity: 0.45; }
+.fx-group-head { height: var(--en-control-h-sm); display: flex; align-items: center; gap: 6px; padding: 0 6px; border-bottom: 1px solid var(--en-line); color: var(--en-text); font: 600 var(--en-fs-sm) / 1 var(--en-font); }
+.fx-group-head .grow { flex: 1; }
+.fx-group-count { font-weight: 400; color: var(--en-text-faint); font-size: var(--en-fs-xs); }
+.fx-group-rename { height: 18px; width: 120px; padding: 0 4px; border-radius: var(--en-radius-sm); font: 600 var(--en-fs-sm) / 1 var(--en-font); }
+.fx-group-body { display: flex; gap: 6px; padding: 6px; }
+/* Folded: the group's title bar stood on end, as tall as an open group, the name reading upwards. */
+.fx-group.collapsed .fx-group-body { display: none; }
+.fx-group.collapsed .fx-group-head { flex-direction: column; width: var(--en-control-h-sm); height: calc(var(--en-control-h-sm) + 238px); padding: 6px 0; border-bottom: 0; }
+.fx-group.collapsed .fx-group-name { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 0; }
+.fx-group.collapsed .fx-group-count { display: none; }
+.fx-group.collapsed.off .fx-group-name { color: var(--en-text-faint); }
+.fx-empty { color: var(--en-text-muted); padding: var(--en-space-3) var(--en-space-1); }
+/* An empty rack takes a line, not the height of a device. */
+.fx-rack:has(> .fx-empty) { min-height: 0; }
+
+/* ---- the rack's context menu, on the page body while open ---- */
+.fx-menu { position: fixed; z-index: 20; min-width: 200px; padding: 4px; background: var(--en-control); border: 1px solid var(--en-line-strong); border-radius: var(--en-radius); box-shadow: var(--en-shadow); }
+.fx-menu:focus { outline: none; }
+.fx-menu button { display: flex; justify-content: space-between; gap: 24px; width: 100%; height: var(--en-control-h); padding: 0 8px; border: 0; border-radius: var(--en-radius-sm); background: transparent; color: var(--en-text); font-weight: 400; text-align: left; }
+.fx-menu button:hover:not(:disabled), .fx-menu button:focus-visible { background: var(--en-hover); outline: none; }
+.fx-menu button:disabled { opacity: 1; color: var(--en-text-faint); }
+.fx-menu .kbd { color: var(--en-text-faint); font-size: var(--en-fs-sm); }
+.fx-menu hr { height: 1px; margin: 4px 0; border: 0; background: var(--en-line); }

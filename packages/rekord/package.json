@@ -1,0 +1,20 @@
+{
+  "name": "rekord",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local multitrack WAV recorder, sampler and clip arranger",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@ensemble/bridge": "0.1.0",
+    "@ensemble/fx": "0.1.0",
+    "@ensemble/lock": "0.1.0",
+    "@ensemble/settings": "0.1.0"
+  }
+}

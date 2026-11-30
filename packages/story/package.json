@@ -1,0 +1,27 @@
+{
+  "name": "channel-story",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The story stack: a frame-pure engine of cards in a lit 3D world, cast, sets and a camera, whose look (cut paper, flat vector, painted cards) comes from the channel style, hosted as Remotion scenes",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "tsx --test test/*.test.ts",
+    "verify": "node scripts/golden.mjs"
+  },
+  "dependencies": {
+    "@types/react": "19.2.2",
+    "@types/three": "0.187.0",
+    "react": "19.2.0",
+    "remotion": "4.0.543",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "4.0.543",
+    "@remotion/renderer": "4.0.543",
+    "@types/node": "24.19.2",
+    "channel-stack": "0.1.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

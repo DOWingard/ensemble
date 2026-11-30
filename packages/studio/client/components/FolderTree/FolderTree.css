@@ -1,0 +1,62 @@
+/* The folder tree: folder rows, the wrappers of the items filed in them, the name field of a
+   folder being renamed and the marks of a drag. An item's own look belongs to whoever draws it. */
+.ft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  /* The strip below the last row is part of the top level, so there is always somewhere to drop
+     a thing that should leave its folder. */
+  padding-bottom: var(--en-space-2);
+  border-radius: var(--en-radius);
+}
+.ft.is-drop { outline: 1px dashed var(--en-accent); outline-offset: -1px; background: var(--en-accent-soft); }
+
+.ft-folder {
+  display: flex;
+  align-items: center;
+  gap: var(--en-space-1);
+  min-height: var(--en-control-h-sm);
+  padding-right: var(--en-space-1);
+  border: 1px solid transparent;
+  border-radius: var(--en-radius);
+  color: var(--en-text);
+  font-size: var(--en-fs-sm);
+  cursor: pointer;
+  user-select: none;
+}
+.ft-folder:hover { background: var(--en-hover); }
+.ft-folder:focus-visible { outline: var(--en-focus-ring); outline-offset: -2px; }
+.ft-folder.is-drop { background: var(--en-accent-soft); border-color: var(--en-accent); }
+.ft-folder.is-renaming { cursor: default; }
+.ft-folder.is-renaming:hover { background: transparent; }
+
+.ft-chev { flex: none; color: var(--en-text-faint); transition: transform var(--en-dur); }
+.ft-folder.is-open > .ft-chev { transform: rotate(90deg); }
+
+.ft-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ft-count { flex: none; min-width: 20px; padding: 0 var(--en-space-1); color: var(--en-text-faint); font-size: var(--en-fs-xs); text-align: right; font-variant-numeric: tabular-nums; }
+
+.ft-rename {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--en-control-h-sm) - 4px);
+  padding: 0 var(--en-space-1);
+  border: 1px solid var(--en-accent);
+  border-radius: var(--en-radius-sm);
+  background: var(--en-bg);
+  color: var(--en-text);
+  font: inherit;
+  font-weight: 600;
+}
+.ft-rename:focus { outline: none; }
+.ft-rename[aria-invalid='true'] { border-color: var(--en-danger); }
+.ft-error { padding-right: var(--en-space-1); color: var(--en-danger); font-size: var(--en-fs-xs); }
+
+.ft-item { min-width: 0; }
+.ft-empty { padding-block: var(--en-space-1); color: var(--en-text-faint); font-size: var(--en-fs-xs); }
+
+.ft.is-disabled .ft-folder { cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-chev { transition: none; }
+}

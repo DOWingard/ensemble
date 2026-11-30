@@ -1,0 +1,677 @@
+{
+ "format": "ensemble-stageplay",
+ "version": 1,
+ "title": "The Last Pivot",
+ "subtitle": "A Play in One Act",
+ "by": "Ensemble",
+ "place": "A converted garage in an unnamed city.",
+ "time": "The present, three weeks before the money runs out.",
+ "cast": [
+  {
+   "name": "Ada",
+   "key": "ada",
+   "description": "Founder, early thirties. Quick and dry, sleeps too little. Talks fast and stops dead when she means it.",
+   "lines": 10
+  },
+  {
+   "name": "Theo",
+   "key": "theo",
+   "description": "Her co-founder and only engineer, late twenties. Gentle and literal; hums while he thinks.",
+   "lines": 6
+  },
+  {
+   "name": "Investor",
+   "key": "investor",
+   "description": "Their lead investor, heard only on the phone. Warm until the numbers come up.",
+   "lines": 3
+  }
+ ],
+ "acts": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "act": null,
+   "label": "1",
+   "title": "The whiteboard",
+   "setting": "A narrow garage turned office. Upstage, a whiteboard covered edge to edge in a growth curve that rises, flattens, then falls. Down left, two folding desks pushed together under a single hanging bulb. Down right, a door to the street. Cold light; the bulb buzzes.",
+   "atRise": "+@Ada stands at the whiteboard, marker in hand, staring at the curve. +@Theo sits at the desks with his back to her, typing.",
+   "time": null,
+   "onStageAtRise": [
+    "Ada",
+    "Theo"
+   ],
+   "start": 0,
+   "end": 47.913,
+   "events": [
+    {
+     "kind": "speech",
+     "id": "sp1",
+     "character": "Ada",
+     "key": "ada",
+     "wryly": null,
+     "refs": [],
+     "group": null,
+     "start": 3,
+     "end": 4.655,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l1",
+       "text": "It flattens in March.",
+       "voice": "[flatly] It flattens in March.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 3,
+       "end": 4.655
+      }
+     ]
+    },
+    {
+     "kind": "speech",
+     "id": "sp2",
+     "character": "Theo",
+     "key": "theo",
+     "wryly": "without turning",
+     "refs": [],
+     "group": null,
+     "start": 5.055,
+     "end": 6.71,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l2",
+       "text": "Everything flattens in March.",
+       "voice": "Everything flattens in March.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 5.055,
+       "end": 6.71
+      }
+     ]
+    },
+    {
+     "kind": "direction",
+     "id": "d1",
+     "category": null,
+     "text": "beat",
+     "timing": "beat",
+     "duration": 1,
+     "enters": [],
+     "exits": [],
+     "refs": [],
+     "start": 6.71,
+     "end": 7.71
+    },
+    {
+     "kind": "speech",
+     "id": "sp3",
+     "character": "Ada",
+     "key": "ada",
+     "wryly": null,
+     "refs": [],
+     "group": null,
+     "start": 7.71,
+     "end": 13.676,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l3",
+       "text": "That's not a law of nature, Theo.",
+       "voice": "That's not a law of nature, Theo.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 7.71,
+       "end": 10.607
+      },
+      {
+       "kind": "direction",
+       "id": "d2",
+       "category": null,
+       "text": "She caps the marker.",
+       "timing": null,
+       "duration": 1,
+       "enters": [],
+       "exits": [],
+       "refs": [],
+       "start": 10.607,
+       "end": 11.607
+      },
+      {
+       "kind": "line",
+       "id": "l4",
+       "text": "It's a law of us.",
+       "voice": "It's a law of us.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 11.607,
+       "end": 13.676
+      }
+     ]
+    },
+    {
+     "kind": "direction",
+     "id": "d3",
+     "category": "sound",
+     "text": "a phone buzzes on the desk, twice",
+     "timing": null,
+     "duration": 1.5,
+     "enters": [],
+     "exits": [],
+     "refs": [],
+     "start": 13.676,
+     "end": 15.176
+    },
+    {
+     "kind": "speech",
+     "id": "sp4",
+     "character": "Theo",
+     "key": "theo",
+     "wryly": null,
+     "refs": [],
+     "group": null,
+     "start": 15.176,
+     "end": 16.003,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l5",
+       "text": "It's him.",
+       "voice": "It's him.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 15.176,
+       "end": 16.003
+      }
+     ]
+    },
+    {
+     "kind": "speech",
+     "id": "sp5",
+     "character": "Ada",
+     "key": "ada",
+     "wryly": null,
+     "refs": [],
+     "group": null,
+     "start": 16.403,
+     "end": 18.059,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l6",
+       "text": "Put him on speaker.",
+       "voice": "[sighing] Put him on speaker.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 16.403,
+       "end": 18.059
+      }
+     ]
+    },
+    {
+     "kind": "direction",
+     "id": "d4",
+     "category": null,
+     "text": "@Theo taps the phone and slides it to the middle of the desk.",
+     "timing": null,
+     "duration": 2,
+     "enters": [],
+     "exits": [],
+     "refs": [
+      "Theo"
+     ],
+     "start": 18.059,
+     "end": 20.059
+    },
+    {
+     "kind": "speech",
+     "id": "sp6",
+     "character": "Investor",
+     "key": "investor",
+     "wryly": "off",
+     "refs": [],
+     "group": null,
+     "start": 20.059,
+     "end": 22.541,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l7",
+       "text": "Ada! Theo! How's my favourite garage?",
+       "voice": "[warm] Ada! Theo! How's my favourite garage?",
+       "cut": false,
+       "overlapAt": null,
+       "start": 20.059,
+       "end": 22.541
+      }
+     ]
+    },
+    {
+     "kind": "speech",
+     "id": "sp7",
+     "character": "Ada",
+     "key": "ada",
+     "wryly": null,
+     "refs": [],
+     "group": null,
+     "start": 22.941,
+     "end": 25.01,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l8",
+       "text": "Cold. Come to the point.",
+       "voice": "Cold. Come to the point.",
+       "cut": false,
+       "overlapAt": 0.208,
+       "start": 22.941,
+       "end": 25.01
+      }
+     ]
+    },
+    {
+     "kind": "speech",
+     "id": "sp8",
+     "character": "Investor",
+     "key": "investor",
+     "wryly": "off",
+     "refs": [],
+     "group": null,
+     "start": 23.372,
+     "end": 27.096,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l9",
+       "text": "I always do. The partners met this morning, and --",
+       "voice": "I always do. The partners met this morning, and—",
+       "cut": true,
+       "overlapAt": null,
+       "start": 23.372,
+       "end": 27.096
+      }
+     ]
+    },
+    {
+     "kind": "speech",
+     "id": "sp9",
+     "character": "Theo",
+     "key": "theo",
+     "wryly": null,
+     "refs": [],
+     "group": null,
+     "start": 27.096,
+     "end": 29.579,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l10",
+       "text": "We know what the partners said.",
+       "voice": "We know what the partners said.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 27.096,
+       "end": 29.579
+      }
+     ]
+    },
+    {
+     "kind": "speech",
+     "id": "sp10",
+     "character": "Ada",
+     "key": "ada",
+     "wryly": "to @Theo",
+     "refs": [
+      "Theo"
+     ],
+     "group": null,
+     "start": 29.979,
+     "end": 31.22,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l11",
+       "text": "Let him finish.",
+       "voice": "[very quietly] Let him finish.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 29.979,
+       "end": 31.22
+      }
+     ]
+    },
+    {
+     "kind": "direction",
+     "id": "d5",
+     "category": null,
+     "text": "long pause",
+     "timing": "long pause",
+     "duration": 4,
+     "enters": [],
+     "exits": [],
+     "refs": [],
+     "start": 31.22,
+     "end": 35.22
+    },
+    {
+     "kind": "speech",
+     "id": "sp11",
+     "character": "Investor",
+     "key": "investor",
+     "wryly": "off",
+     "refs": [],
+     "group": null,
+     "start": 35.22,
+     "end": 38.944,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l12",
+       "text": "They want a pivot. Something with agents in it.",
+       "voice": "[slightly embarrassed] They want a pivot. Something with agents in it.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 35.22,
+       "end": 38.944
+      }
+     ]
+    },
+    {
+     "kind": "speech",
+     "id": "sp12",
+     "character": "Ada",
+     "key": "ada",
+     "wryly": null,
+     "refs": [],
+     "group": "g1",
+     "start": 39.344,
+     "end": 39.844,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l13",
+       "text": "Agents.",
+       "voice": "Agents.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 39.344,
+       "end": 39.844
+      }
+     ]
+    },
+    {
+     "kind": "speech",
+     "id": "sp13",
+     "character": "Theo",
+     "key": "theo",
+     "wryly": null,
+     "refs": [],
+     "group": "g1",
+     "start": 39.344,
+     "end": 39.844,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l14",
+       "text": "Agents?",
+       "voice": "Agents?",
+       "cut": false,
+       "overlapAt": null,
+       "start": 39.344,
+       "end": 39.844
+      }
+     ]
+    },
+    {
+     "kind": "direction",
+     "id": "d6",
+     "category": "lights",
+     "text": "the bulb flickers once and steadies",
+     "timing": null,
+     "duration": null,
+     "enters": [],
+     "exits": [],
+     "refs": [],
+     "start": 39.844,
+     "end": 39.844
+    },
+    {
+     "kind": "direction",
+     "id": "d7",
+     "category": "projection",
+     "text": "the curve on the whiteboard redraws itself, rising this time",
+     "timing": null,
+     "duration": 2,
+     "enters": [],
+     "exits": [],
+     "refs": [],
+     "start": 39.844,
+     "end": 41.844
+    },
+    {
+     "kind": "speech",
+     "id": "sp14",
+     "character": "Ada",
+     "key": "ada",
+     "wryly": null,
+     "refs": [],
+     "group": null,
+     "start": 41.844,
+     "end": 44.086,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l15",
+       "text": "Fine. We pivot.",
+       "voice": "[determined] Fine. We pivot.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 41.844,
+       "end": 43.086
+      },
+      {
+       "kind": "direction",
+       "id": "d8",
+       "category": null,
+       "text": "-@Ada exits to the street. The door bangs behind her.",
+       "timing": null,
+       "duration": 1,
+       "enters": [],
+       "exits": [
+        "Ada"
+       ],
+       "refs": [],
+       "start": 43.086,
+       "end": 44.086
+      }
+     ]
+    },
+    {
+     "kind": "speech",
+     "id": "sp15",
+     "character": "Theo",
+     "key": "theo",
+     "wryly": null,
+     "refs": [],
+     "group": null,
+     "start": 44.086,
+     "end": 44.913,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l16",
+       "text": "We pivot.",
+       "voice": "[to himself, soft tone] We pivot.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 44.086,
+       "end": 44.913
+      }
+     ]
+    },
+    {
+     "kind": "direction",
+     "id": "d9",
+     "category": "music",
+     "text": "a single low synth note, held",
+     "timing": null,
+     "duration": null,
+     "enters": [],
+     "exits": [],
+     "refs": [],
+     "start": 44.913,
+     "end": 44.913
+    },
+    {
+     "kind": "transition",
+     "id": "t1",
+     "name": "LIGHTS FADE",
+     "duration": 3,
+     "start": 44.913,
+     "end": 47.913
+    },
+    {
+     "kind": "transition",
+     "id": "t2",
+     "name": "END OF SCENE",
+     "duration": 0,
+     "start": 47.913,
+     "end": 47.913
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "act": null,
+   "label": "2",
+   "title": "The street",
+   "setting": "The pavement outside the garage. A streetlight down right throws a hard cone of light; everything else is the dark of the city.",
+   "atRise": "+@Ada stands in the cone of light, phone to her ear, breathing hard.",
+   "time": "A minute later.",
+   "onStageAtRise": [
+    "Ada"
+   ],
+   "start": 47.913,
+   "end": 56.61,
+   "events": [
+    {
+     "kind": "speech",
+     "id": "sp16",
+     "character": "Ada",
+     "key": "ada",
+     "wryly": "into phone",
+     "refs": [],
+     "group": null,
+     "start": 48.913,
+     "end": 50.982,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l17",
+       "text": "Theo. Don't build it yet.",
+       "voice": "[whispering] Theo. Don't build it yet.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 48.913,
+       "end": 50.982
+      }
+     ]
+    },
+    {
+     "kind": "speech",
+     "id": "sp17",
+     "character": "Theo",
+     "key": "theo",
+     "wryly": "off",
+     "refs": [],
+     "group": null,
+     "start": 51.382,
+     "end": 52.21,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l18",
+       "text": "Build what?",
+       "voice": "[confused] Build what?",
+       "cut": false,
+       "overlapAt": null,
+       "start": 51.382,
+       "end": 52.21
+      }
+     ]
+    },
+    {
+     "kind": "speech",
+     "id": "sp18",
+     "character": "Ada",
+     "key": "ada",
+     "wryly": null,
+     "refs": [],
+     "group": null,
+     "start": 52.61,
+     "end": 53.11,
+     "parts": [
+      {
+       "kind": "line",
+       "id": "l19",
+       "text": "Exactly.",
+       "voice": "[resigned] Exactly.",
+       "cut": false,
+       "overlapAt": null,
+       "start": 52.61,
+       "end": 53.11
+      }
+     ]
+    },
+    {
+     "kind": "direction",
+     "id": "d10",
+     "category": null,
+     "text": "@Ada lowers the phone and looks up at the streetlight.",
+     "timing": null,
+     "duration": 2,
+     "enters": [],
+     "exits": [],
+     "refs": [
+      "Ada"
+     ],
+     "start": 53.11,
+     "end": 55.11
+    },
+    {
+     "kind": "transition",
+     "id": "t3",
+     "name": "BLACKOUT",
+     "duration": 1.5,
+     "start": 55.11,
+     "end": 56.61
+    },
+    {
+     "kind": "transition",
+     "id": "t4",
+     "name": "END OF PLAY",
+     "duration": 0,
+     "start": 56.61,
+     "end": 56.61
+    }
+   ]
+  }
+ ],
+ "duration": 56.61,
+ "voices": {
+  "ada": {
+   "provider": "fish",
+   "id": "voice-ada",
+   "title": "Ada (warm)"
+  },
+  "theo": {
+   "provider": "fish",
+   "id": "voice-theo",
+   "title": "Theo"
+  },
+  "investor": {
+   "provider": "fish",
+   "id": "voice-inv",
+   "title": "Investor"
+  }
+ }
+}

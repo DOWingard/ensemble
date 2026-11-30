@@ -1,0 +1,8 @@
+.env
+CONTEXT/
+node_modules/
+projects/
+# pre-projects layout, moved into projects/ on first start
+recordings/
+exports/
+project.json

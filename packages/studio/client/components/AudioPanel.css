@@ -1,0 +1,47 @@
+/* ---------- sidebar tabs (Scenes / Audio) ---------- */
+.side-tabs { padding: 0 var(--en-space-1); border-bottom: 1px solid var(--en-line); flex: none; }
+/* The line under the open tab lies on the bar's own lower edge. */
+.side-tab[aria-selected='true']::after { bottom: -1px; }
+/* Files dragged over the sidebar, which takes them: a white edge and a faint white fill. */
+.sidebar.drop-files { outline: 1px solid var(--en-text); outline-offset: -1px; }
+.sidebar.drop-files .side-scroll { background: color-mix(in srgb, var(--en-text) 8%, transparent); }
+
+/* ---------- audio panel ---------- */
+.aud-panel { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.aud-top { display: flex; align-items: center; gap: var(--en-space-2); padding: var(--en-space-2) var(--en-space-3); border-bottom: 1px solid var(--en-line); flex: none; }
+.aud-upload { flex: 1; }
+.aud-scroll { flex: 1; min-height: 0; }
+.aud-drop-hint { margin: var(--en-space-2) var(--en-space-2); padding: var(--en-space-4) var(--en-space-3); border: 1px dashed var(--en-line-strong); border-radius: var(--en-radius); color: var(--en-text-faint); font-size: var(--en-fs-sm); text-align: center; }
+/* The library section takes desktop files itself: the same white edge as the sidebar. */
+.aud-library.drop-files { outline: 1px solid var(--en-text); outline-offset: -1px; background: color-mix(in srgb, var(--en-text) 8%, transparent); }
+
+.aud-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--en-space-2);
+  min-height: var(--en-row-h);
+  padding: var(--en-space-1) var(--en-space-1) var(--en-space-1) var(--en-space-2);
+  border-radius: var(--en-radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+.aud-item.aud-lib { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+.aud-item:hover { background: var(--en-hover); }
+.aud-item:focus-visible { outline: var(--en-focus-ring); outline-offset: -2px; }
+.aud-item.picked { background: var(--en-accent-soft); box-shadow: inset 2px 0 0 var(--en-accent); }
+.aud-meta { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.aud-name { font-weight: 500; color: var(--en-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aud-sub { display: flex; align-items: center; gap: 6px; color: var(--en-text-faint); font-size: var(--en-fs-sm); font-variant-numeric: tabular-nums; }
+/* Added since the last save: a dot in the accent colour. */
+.aud-unsaved { width: 6px; height: 6px; border-radius: 50%; background: var(--en-accent); }
+/* A sample whose file is gone: struck through, its clips are silent. */
+.aud-sample.missing .aud-name { color: var(--en-text-muted); text-decoration: line-through; text-decoration-color: var(--en-text-faint); }
+.aud-rename { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.aud-rename-input { height: var(--en-control-h-sm); font-size: var(--en-fs-sm); min-width: 0; }
+.aud-rename-error { color: var(--en-danger); font-size: var(--en-fs-xs); }
+.aud-btn { height: var(--en-control-h-sm); }
+.aud-btn.on { background: var(--en-accent-soft); border-color: var(--en-accent); color: var(--en-accent); }
+.aud-del { font-size: var(--en-fs-lg); opacity: 0; }
+.aud-item:hover .aud-del, .aud-item:focus-within .aud-del { opacity: 1; }
+.aud-del:hover:not(:disabled) { background: var(--en-danger-soft); color: var(--en-text); }

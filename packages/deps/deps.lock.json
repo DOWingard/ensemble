@@ -1,0 +1,153 @@
+{
+  "about": "Versions and checksums of every program Ensemble needs besides its own code. The checker compares what is installed against this file; the installer downloads exactly these.",
+  "node": {
+    "version": "24.22.3",
+    "minimumMajor": 22,
+    "linux-x64": {
+      "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.gz",
+      "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2"
+    },
+    "linux-arm64": {
+      "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-arm64.tar.gz",
+      "sha256": "261af2af250dfd7e9f25cf151d1b2713a0adf8f10a9ad116c4947f68627affe8"
+    }
+  },
+  "ffmpeg": {
+    "package": "ffmpeg-static",
+    "packageVersion": "5.3.0",
+    "release": "b6.1.1",
+    "darwin-arm64": {
+      "sha256": "a90e3db6a3fd35f6074b013f948b1aa45b31c6375489d39e572bea3f18336584"
+    },
+    "darwin-x64": {
+      "sha256": "ebdddc936f61e14049a2d4b549a412b8a40deeff6540e58a9f2a2da9e6b18894"
+    },
+    "linux-arm": {
+      "sha256": "0afba4a11110e6e402053e0fc14c33a7eb207d7a588688ae87dba471a0f06c71"
+    },
+    "linux-arm64": {
+      "sha256": "6bb182d0d75d23028db82e9e4f723ca69b853d055698486e6984ddb2c06fb8ce"
+    },
+    "linux-ia32": {
+      "sha256": "c6472eb993612db72ca50893a34137ba11173e60a1a4c028d4660a3f755d2490"
+    },
+    "linux-x64": {
+      "sha256": "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99",
+      "version": "7.0.2"
+    },
+    "win32-x64": {
+      "sha256": "04e1307997530f9cf2fe35cba2ca7e8875ca91da02f89d6c7243df819c94ad00"
+    }
+  },
+  "ffprobe": {
+    "package": "ffprobe-static",
+    "packageVersion": "3.1.0",
+    "darwin-arm64": {
+      "sha256": "5b592e56f87ff754d94dadf99f38b4d0fb7d463eb780b50e0ca061d668d0e3f7"
+    },
+    "darwin-x64": {
+      "sha256": "90fddf93d25a520bbda09e02f1f53a91f04acd1ef9b79e6dc602dc4dc6951f67"
+    },
+    "linux-ia32": {
+      "sha256": "e5f6517a0d951f1a5e53f23f0cc7953dabf5659577a8cf25bbcce407e19f54ee"
+    },
+    "linux-x64": {
+      "sha256": "e3624d8ff953c7e2f1f3e3ee24bfa64399bcb3bd5c302b2216d3f794b31bbbf6",
+      "version": "4.0.2"
+    },
+    "win32-ia32": {
+      "sha256": "cc7a6d6b868178c65810c9dd3b7c9b977a978fade4372e7319a2d9cd8d2a19d6"
+    },
+    "win32-x64": {
+      "sha256": "4303ec85855340689b1f8aa5d9c1dc06ef3e3090682de3034edc3fca2b0798d5"
+    }
+  },
+  "chrome": {
+    "via": "@remotion/renderer",
+    "version": "158.0.8127.2-remotion-v3"
+  },
+  "uv": {
+    "version": "0.9.18",
+    "linux-x64": {
+      "url": "https://github.com/astral-sh/uv/releases/download/0.9.18/uv-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "c2def3db178ade63933fa15ffc96e882c196ce53e06173dcee05b36c5f6f68f5"
+    },
+    "linux-arm64": {
+      "url": "https://github.com/astral-sh/uv/releases/download/0.9.18/uv-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "f8e23ec786b18660ade6b033b6191b7e9c283c872eeb8c4531d56a873decf160"
+    }
+  },
+  "python": {
+    "version": "3.14.2"
+  },
+  "whisper": {
+    "package": "openai-whisper",
+    "version": "20250625",
+    "torch": "2.10.0+cpu",
+    "requirements": "whisper.lock.txt",
+    "downloadMB": 330,
+    "installedMB": 1100
+  },
+  "whisperModels": {
+    "tiny": {
+      "file": "tiny.pt",
+      "mb": 75,
+      "sha256": "65147644a518d12f04e32d6f3b26facc3f8dd46e5390956a9424a650c0ce22b9"
+    },
+    "base": {
+      "file": "base.pt",
+      "mb": 145,
+      "sha256": "ed3a0b6b1c0edf879ad9b11b1af5a0e6ab5db9205f891f668f8b0e6c6326e34e"
+    },
+    "small": {
+      "file": "small.pt",
+      "mb": 484,
+      "sha256": "9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794"
+    },
+    "medium": {
+      "file": "medium.pt",
+      "mb": 1528,
+      "sha256": "345ae4da62f9b3d59415adc60127b97c714f32e89e936602e85993674d08dcb1"
+    },
+    "large-v3": {
+      "file": "large-v3.pt",
+      "mb": 3087,
+      "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb"
+    },
+    "large": {
+      "file": "large-v3.pt",
+      "mb": 3087,
+      "sha256": "e5b1a55b89c1367dacf97e3e19bfd829a01529dbfdeefa8caeb59b3f1b81dadb"
+    },
+    "turbo": {
+      "file": "large-v3-turbo.pt",
+      "mb": 1617,
+      "sha256": "aff26ae408abcba5fbf8813c21e62b0941638c5f6eebfb145be0c9839262a19a"
+    }
+  },
+  "claude": {
+    "tested": "2.1.328",
+    "minimum": "2.1.0",
+    "installer": "https://claude.ai/install.sh"
+  },
+  "sfx": {
+    "package": "numpy, scipy, pedalboard",
+    "version": "1",
+    "requirements": "sfx.lock.txt",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pedalboard": "0.9.26"
+    },
+    "downloadMB": 60,
+    "installedMB": 230
+  },
+  "csound": {
+    "package": "@csound/browser",
+    "version": "7.0.0",
+    "url": "https://registry.npmjs.org/@csound/browser/-/browser-7.0.0.tgz",
+    "integrity": "sha512-dACLiNXLaFXsWkIa5kQHE821cNK3kD4E1JazGIJ3QLTBs4hBXfDUg7bvg+9E4EjE20XZNWzHhsoXew5GQTGh6g==",
+    "mb": 7.4
+  },
+  "whisperModelsUrl": "https://openaipublic.azureedge.net/main/whisper/models"
+}

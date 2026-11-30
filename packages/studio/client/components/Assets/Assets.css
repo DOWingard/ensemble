@@ -1,0 +1,108 @@
+/* Assets tab: the project's own assets, Shorts and thumbnails (sidebar list + viewer). */
+
+/* ----- sidebar ----- */
+.assets-side { display: flex; flex-direction: column; overflow-y: auto; }
+.asset-section { display: flex; flex-direction: column; gap: var(--en-space-2); padding: var(--en-space-3); border-bottom: 1px solid var(--en-line); }
+.asset-section-head { display: flex; align-items: baseline; gap: var(--en-space-2); }
+.asset-section-head h3 { margin: 0; font-size: var(--en-fs-sm); font-weight: 600; color: var(--en-text-muted); }
+.asset-count { font-size: var(--en-fs-xs); font-variant-numeric: tabular-nums; color: var(--en-text-faint); }
+.asset-gen, .asset-notes { width: 100%; }
+.asset-empty { padding: 6px 2px; font-size: var(--en-fs-sm); color: var(--en-text-faint); }
+
+/* An agent at work on an asset: the hourglass on the soft lavender. A job that failed is the
+   error block of theme.css. */
+.asset-job { display: flex; align-items: center; gap: var(--en-space-2); padding: var(--en-space-1) var(--en-space-1) var(--en-space-1) var(--en-space-2); border: 1px solid var(--en-accent); border-radius: var(--en-radius); background: var(--en-accent-soft); color: var(--en-agent); font-size: var(--en-fs-sm); }
+.asset-job-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asset-job-detail { color: var(--en-text-muted); }
+.asset-job-failed .asset-job-text { white-space: normal; }
+
+.asset-list { display: flex; flex-direction: column; gap: 2px; }
+.asset-item {
+  position: relative;
+  display: flex;
+  gap: var(--en-space-2);
+  align-items: center;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--en-radius);
+  cursor: pointer;
+  transition: background-color var(--en-dur), border-color var(--en-dur);
+}
+.asset-item:hover { background: var(--en-hover); }
+.asset-item:focus-visible { outline: var(--en-focus-ring); outline-offset: -2px; }
+.asset-item.is-selected { background: var(--en-accent-soft); border-color: var(--en-accent); }
+/* The frame around an asset's picture; the picture is the video's own. */
+.asset-thumb { position: relative; flex: none; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--en-line); border-radius: var(--en-radius-sm); background: var(--en-bg); }
+.asset-item-short .asset-thumb { width: 36px; height: 64px; }
+.asset-item-thumbnail .asset-thumb { width: 96px; height: 54px; }
+.asset-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.asset-thumb-none { font: var(--en-fs-xs) var(--en-mono); color: var(--en-text-faint); }
+.asset-thumb-busy { position: absolute; inset: 0; display: grid; place-items: center; background: var(--en-scrim); }
+.asset-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.asset-name { position: relative; display: flex; align-items: center; gap: 6px; }
+.asset-name .err-badge { position: static; outline: none; }
+.asset-id { font: var(--en-fs-xs) var(--en-mono); color: var(--en-text-faint); }
+.asset-title { font-weight: 500; color: var(--en-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asset-sub { font-size: var(--en-fs-sm); font-variant-numeric: tabular-nums; color: var(--en-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asset-del {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  height: 20px;
+  min-width: 20px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: var(--en-radius-sm);
+  background: transparent;
+  color: var(--en-text-muted);
+  font-size: var(--en-fs-md);
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+}
+.asset-item:hover .asset-del, .asset-item:focus-within .asset-del, .asset-del.is-armed { opacity: 1; }
+.asset-del:hover:not(:disabled) { background: var(--en-danger-soft); color: var(--en-text); }
+/* Asked once more before deleting: red, with black words. */
+.asset-del.is-armed, .asset-del.is-armed:hover:not(:disabled) { background: var(--en-danger); color: var(--en-ink); font-size: var(--en-fs-xs); font-weight: 600; }
+.asset-del:disabled { display: none; }
+
+/* ----- viewer ----- */
+.asset-actions { display: flex; align-items: center; gap: 6px; }
+.asset-chip-error { border-color: var(--en-danger); color: var(--en-text); }
+/* What the render or the check printed when it failed: a bar across the viewer (the block and its
+   mark are in theme.css; here it only loses its corners and side edges). */
+.asset-error-bar { flex: none; max-height: 96px; overflow: auto; border-width: 0 0 1px; border-radius: 0; font: var(--en-fs-sm) / 1.5 var(--en-mono); white-space: pre-wrap; }
+.asset-error-text { max-width: 640px; font-family: var(--en-mono); font-size: var(--en-fs-sm); white-space: pre-wrap; text-align: left; color: var(--en-text); user-select: text; }
+/* How big the thumbnail shows in a feed: the picture itself in a hairline frame. */
+.asset-feed { position: absolute; right: var(--en-space-3); bottom: var(--en-space-3); margin: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; pointer-events: none; }
+.asset-feed img { width: 168px; height: 94px; object-fit: cover; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius); }
+.asset-feed figcaption { font-size: var(--en-fs-xs); color: var(--en-text-faint); }
+.asset-controls { flex: none; display: flex; align-items: center; gap: var(--en-space-2); height: 40px; padding: 0 var(--en-space-3); border-top: 1px solid var(--en-line); }
+.asset-scrub { flex: 1; accent-color: var(--en-accent); }
+.asset-time { font-size: var(--en-fs-sm); font-variant-numeric: tabular-nums; color: var(--en-text-muted); white-space: nowrap; }
+
+
+/* ----- project assets: category sections, rows and their view ----- */
+.pa-item .asset-thumb { width: 64px; height: 64px; }
+.pa-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pa-item .asset-title { font-family: var(--en-mono); font-size: var(--en-fs-sm); }
+.pa-item .asset-sub { display: flex; align-items: center; gap: 6px; }
+/* What an asset is to the Channelverse, in words; a blocked one stays in the project. */
+.pa-state { flex: none; display: inline-flex; align-items: center; height: 16px; padding: 0 5px; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius-sm); font-size: var(--en-fs-xs); color: var(--en-text-muted); }
+.pa-state.is-pending { border-color: var(--en-accent); color: var(--en-text); }
+.pa-state.is-ahead { border-color: var(--en-accent); background: var(--en-accent-soft); color: var(--en-text); }
+.pa-state.is-blocked { border-style: dashed; }
+.pa-failed { display: flex; align-items: center; gap: var(--en-space-2); font-size: var(--en-fs-sm); }
+.pa-failed span { flex: 1; min-width: 0; }
+
+/* The Shorts and thumbnails viewer waits behind a selected project asset. */
+.asset-viewer.is-behind { display: none; }
+.pav-stage { flex-direction: column; }
+.pav-still { max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid var(--en-line); border-radius: var(--en-radius); background: var(--en-bg); }
+span.pav-still { display: grid; place-items: center; width: min(320px, 60cqw); aspect-ratio: 1; font: var(--en-fs-sm) var(--en-mono); color: var(--en-text-faint); }
+.pav-info { flex: none; display: flex; flex-direction: column; gap: var(--en-space-1); max-height: 30%; overflow-y: auto; padding: var(--en-space-2) var(--en-space-3); border-top: 1px solid var(--en-line); font-size: var(--en-fs-sm); }
+.pav-info p { margin: 0; }
+.pav-state { color: var(--en-text-muted); }
+.pav-desc { color: var(--en-text); white-space: pre-wrap; user-select: text; }
+.pav-desc.is-empty, .pav-scenes.is-empty { color: var(--en-text-faint); }
+.pav-scenes { color: var(--en-text-muted); font-variant-numeric: tabular-nums; }

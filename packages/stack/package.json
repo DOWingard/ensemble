@@ -1,0 +1,42 @@
+{
+  "name": "channel-stack",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "node scripts/render.mjs",
+    "typecheck": "tsc --noEmit",
+    "golden": "node scripts/golden.mjs",
+    "style:generate": "node scripts/style-types.mjs style/neutral.style.json && node scripts/style-schema.mjs style/neutral.style.json",
+    "verify": "tsc --noEmit && node scripts/golden.mjs --style style/neutral.style.json --dir golden/neutral --check",
+    "lab": "node lab/server.mjs"
+  },
+  "dependencies": {
+    "@mathjax/mathjax-newcm-font": "4.1.3",
+    "@mathjax/mathjax-stix2-font": "4.1.3",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@remotion/bundler": "4.0.543",
+    "@remotion/cli": "4.0.543",
+    "@remotion/google-fonts": "4.0.543",
+    "@remotion/renderer": "4.0.543",
+    "@remotion/three": "4.0.543",
+    "ajv": "8.20.0",
+    "mathjax": "4.1.3",
+    "postprocessing": "6.39.6",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.543",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@remotion/player": "4.0.543",
+    "@types/react": "19.2.2",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "sharp": "0.34.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

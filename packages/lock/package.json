@@ -1,0 +1,13 @@
+{
+  "name": "@ensemble/lock",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Locks a loopback HTTP server to the application: host, origin and per-launch token checks",
+  "type": "module",
+  "exports": {
+    ".": {"types": "./src/index.d.ts", "default": "./src/index.js"}
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

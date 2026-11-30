@@ -1,0 +1,4 @@
+/* The application's theme: its tokens, its two fonts and the shared `en-` classes. Rekord's own
+   sheets (style.css, fx/fx.css) are written against these tokens, and the canvases read them at
+   draw time, so this import is what gives the page its colours. */
+@import url('theme/tokens.css');

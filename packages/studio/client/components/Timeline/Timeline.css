@@ -1,0 +1,350 @@
+/* The arrangement: a ruler and three lanes on the black, parted by hairlines. Content has no hue:
+   clips and waves are white and grey, the selection is lavender, the playhead cream. The colours
+   the canvases draw with are the variables below (read by draw.ts), each a token of the theme. */
+.timeline {
+  --tl-ruler-text: var(--en-text-muted);
+  --tl-ruler-tick: var(--en-line-strong);
+  --tl-ruler-tick-minor: var(--en-line);
+  --tl-ruler-selected: var(--en-accent-soft);
+  --tl-beat-mark: var(--en-line-strong);
+  /* The voiceover is the lighter grey, the background audio the fainter one; inside the selected
+     scene each steps up once. */
+  --tl-wave: var(--en-text-muted);
+  --tl-wave-selected: var(--en-text);
+  --tl-wave2: var(--en-text-faint);
+  --tl-wave2-selected: var(--en-text-muted);
+  display: flex;
+  flex-direction: column;
+}
+/* Audio clips on the lanes: a grey body with a stronger edge, the accent when selected; their
+   waves are the lighter grey, white when selected. A clip whose sample is gone is hatched. */
+.timeline {
+  --tl-clip-body: color-mix(in srgb, var(--en-control) 70%, transparent);
+  --tl-clip-border: var(--en-line-strong);
+  --tl-clip-selected: var(--en-accent);
+  --tl-clip-missing: var(--en-danger);
+  --tl-clip-missing-soft: var(--en-danger-soft);
+  --tl-clip-wave: var(--en-text-muted);
+  --tl-clip-wave-selected: var(--en-text);
+  --tl-clip-drop: var(--en-text);
+  --tl-clip-drop-soft: color-mix(in srgb, var(--en-text) 6%, transparent);
+}
+.tl-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--en-space-3);
+  height: var(--en-bar-h);
+  padding: 0 var(--en-space-2) 0 var(--en-space-3);
+  border-bottom: 1px solid var(--en-line);
+  flex: none;
+  min-width: 0;
+}
+.tl-bar-title { font-size: var(--en-fs-sm); font-weight: 600; color: var(--en-text-muted); }
+.tl-time { font-size: var(--en-fs-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tl-timecode { color: var(--en-text); }
+.tl-bar-meta { font-size: var(--en-fs-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Where a dragged scene will go. */
+.tl-bar-hint { color: var(--en-accent); font-size: var(--en-fs-sm); font-weight: 500; white-space: nowrap; }
+.tl-zoom { display: flex; align-items: center; gap: var(--en-space-1); margin-left: auto; }
+.tl-zoom .en-btn { height: var(--en-control-h-sm); }
+.tl-zoom .en-btn-icon { font-size: var(--en-fs-lg); line-height: 1; }
+.tl-zoom-slider { width: 120px; accent-color: var(--en-accent); }
+
+.tl-scroll { position: relative; flex: 1; min-height: 0; overflow-x: auto; overflow-y: auto; }
+/* Many channels scroll vertically inside the panel: the grid fills it and grows past it. */
+.tl-scroll > .tl-grid { height: auto; min-height: 100%; }
+/* The ruler row stays on top while the lanes scroll under it (below the playhead). */
+.tl-scroll .tl-head-ruler { top: 0; z-index: 5; }
+.tl-scroll .tl-ruler { position: sticky; top: 0; z-index: 2; }
+.tl-grid {
+  position: relative;
+  display: grid;
+  grid-template-rows: 24px minmax(40px, 1.5fr);
+  grid-auto-rows: minmax(44px, 1fr);
+  height: 100%;
+  min-width: 100%;
+}
+.tl-head {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--en-space-2);
+  padding: 0 var(--en-space-2) 0 var(--en-space-3);
+  background: var(--en-bg);
+  border-right: 1px solid var(--en-line);
+  border-bottom: 1px solid var(--en-line);
+  min-width: 0;
+}
+.tl-head-name { font-weight: 500; color: var(--en-text); font-size: var(--en-fs-sm); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The channel's short name (V1, A1, A2): a tag; the channels are told by name and position. */
+.tl-tag { font-variant-numeric: tabular-nums; }
+
+/* audio track headers: name on the left, three faders on the right */
+.tl-head-audio { justify-content: space-between; gap: var(--en-space-1); padding: var(--en-space-1) var(--en-space-1) 3px var(--en-space-3); }
+.tl-head-id { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.tl-faders { display: flex; align-items: stretch; gap: 3px; height: 100%; flex: none; }
+/* V1 has no volume: its two faders line up under the audio In/Out faders. */
+.tl-faders-video { max-height: 48px; align-self: center; }
+.fader { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--en-space-1); width: 22px; height: 100%; min-height: 0; }
+.fader-hit { position: relative; flex: 1; width: 100%; min-height: 14px; display: flex; justify-content: center; border-radius: var(--en-radius-sm); cursor: ns-resize; touch-action: none; }
+.fader-hit:focus-visible { outline: var(--en-focus-ring); outline-offset: 0; }
+.fader-track { position: relative; width: 4px; height: 100%; border-radius: 2px; background: var(--en-line); }
+.fader-fill { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 2px; background: var(--en-text-faint); }
+.fader-thumb {
+  position: absolute;
+  left: 50%;
+  width: 14px;
+  height: 6px;
+  margin-bottom: -3px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--en-text);
+}
+.fader.dragging .fader-thumb { background: var(--en-accent); }
+.fader-cap { font-size: var(--en-fs-xs); font-weight: 500; line-height: 1; color: var(--en-text-faint); }
+/* The value while a fader is moved: a tooltip beside it. */
+.fader-val {
+  position: absolute;
+  right: calc(100% + 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 6px;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius-sm);
+  background: var(--en-hover);
+  box-shadow: var(--en-shadow);
+  color: var(--en-text);
+  font-size: var(--en-fs-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 6;
+}
+.fader.dragging .fader-val, .fader-hit:focus-visible .fader-val { opacity: 1; }
+.fader.disabled { opacity: 0.45; }
+.fader.disabled .fader-hit { cursor: default; }
+
+/* A1 "Ducking" button beside the tag, and the ducking panel (portalled to the body) */
+.tl-head-tags { display: flex; align-items: center; gap: var(--en-space-1); min-width: 0; }
+/* The track header is narrow and holds three faders, so this one toggle is the size of the tag
+   beside it instead of a 24px control. */
+.tl-duck-btn { height: 18px; padding: 0 5px; border-radius: var(--en-radius-sm); font-size: var(--en-fs-xs); }
+.tl-duck-btn.is-open:not(.is-on) { background: var(--en-hover); border-color: var(--en-text-faint); }
+
+.duck-pop {
+  position: fixed;
+  z-index: 60;
+  width: 360px;
+  padding: var(--en-space-3) var(--en-space-4);
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: var(--en-raised);
+  box-shadow: var(--en-shadow);
+  animation: duck-pop-in 0.12s ease-out;
+}
+@keyframes duck-pop-in { from { opacity: 0; transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .duck-pop { animation: none; }
+}
+.duck-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--en-space-2); }
+.duck-title { font-size: var(--en-fs-md); font-weight: 600; color: var(--en-text); }
+.duck-state { font-size: var(--en-fs-sm); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--en-text-faint); }
+.duck-state.is-on { color: var(--en-text); }
+.duck-sub { margin: 2px 0 var(--en-space-3); color: var(--en-text-muted); font-size: var(--en-fs-sm); }
+.duck-body { display: flex; flex-direction: column; gap: var(--en-space-3); }
+.duck-faders { display: flex; justify-content: space-between; height: 128px; }
+.duck-faders .fader { width: 56px; }
+.duck-faders .fader-val { display: none; }
+.duck-faders .fader-cap { margin-top: 3px; }
+.fader-readout { margin-top: 2px; font-size: var(--en-fs-xs); line-height: 1.2; color: var(--en-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* What the settings do to the other channels around one phrase: a display, so the black with a
+   hairline; the phrase is a faint band and the gain a white line. */
+.duck-curve { display: block; width: 100%; border: 1px solid var(--en-line); border-radius: var(--en-radius); background: var(--en-bg); }
+.duck-curve-voice { fill: var(--en-control); }
+.duck-curve-cap { fill: var(--en-text-faint); font: 500 var(--en-fs-xs) / 1 var(--en-font); }
+.duck-curve-line { fill: none; stroke: var(--en-text); stroke-width: 1.5; stroke-linejoin: round; }
+.duck-curve.is-off .duck-curve-line { stroke: var(--en-text-faint); stroke-dasharray: 3 3; }
+.duck-row { display: flex; align-items: center; gap: var(--en-space-2); margin-top: var(--en-space-3); }
+.duck-label { width: 56px; flex: none; font-size: var(--en-fs-sm); font-weight: 500; color: var(--en-text-muted); }
+.duck-switch { position: relative; flex: none; width: 30px; height: 16px; padding: 0; border: 1px solid var(--en-line-strong); border-radius: 8px; background: var(--en-bg); cursor: pointer; }
+.duck-switch-knob { position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--en-text-faint); transition: transform var(--en-dur), background-color var(--en-dur); }
+.duck-switch.is-on { background: var(--en-accent-soft); border-color: var(--en-accent); }
+.duck-switch.is-on .duck-switch-knob { transform: translateX(14px); background: var(--en-accent); }
+.duck-hint { font-size: var(--en-fs-xs); color: var(--en-text-faint); line-height: 1.3; }
+.duck-note { margin: var(--en-space-3) 0 0; font-size: var(--en-fs-sm); color: var(--en-text-faint); }
+
+.tl-ruler { position: relative; overflow: hidden; background: var(--en-bg); border-bottom: 1px solid var(--en-line); cursor: pointer; }
+.tl-track { position: relative; overflow: hidden; background: var(--en-bg); border-bottom: 1px solid var(--en-line); min-height: 0; }
+.tl-audio { cursor: pointer; }
+.tl-canvas { position: absolute; top: 0; left: 0; display: block; }
+.tl-track-empty {
+  position: absolute;
+  left: var(--en-space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--en-text-faint);
+  font-size: var(--en-fs-sm);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* A scene on the scenes channel: a grey body with a stronger edge. The strip of pictures along it
+   is the scene's own render; the editor only dims it and writes the name on a black band. */
+.tl-clip {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  border-radius: var(--en-radius);
+  background: var(--en-control);
+  border: 1px solid var(--en-line-strong);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--en-dur), background-color var(--en-dur);
+}
+.tl-clip:hover { border-color: var(--en-text-faint); }
+.tl-clip:focus-visible { outline: var(--en-focus-ring); outline-offset: -1px; }
+.tl-clip.selected { border-color: var(--en-accent); background: var(--en-accent-soft); z-index: 1; }
+/* The last check or render failed: maroon with a red edge, and the "!" disc in its corner. */
+.tl-clip.has-error { border-color: var(--en-danger); background: var(--en-danger-soft); }
+.tl-clip.has-error.selected, .tl-story.has-error.selected { border-color: var(--en-accent); }
+.tl-clip-empty { background: transparent; border: 1px dashed var(--en-line-strong); }
+/* A scene held over a slot: one that takes it is white-edged with a faint white fill, one that
+   does not is maroon with a red edge. */
+.tl-clip.drop-ok { border: 1px solid var(--en-text); background: color-mix(in srgb, var(--en-text) 8%, transparent); }
+.tl-clip.drop-no { border: 1px solid var(--en-danger); background: var(--en-danger-soft); cursor: not-allowed; }
+.tl-clip-strip {
+  position: absolute;
+  inset: 0;
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  background-position: left center;
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity var(--en-dur);
+}
+.tl-clip:hover .tl-clip-strip { opacity: 0.7; }
+.tl-clip.selected .tl-clip-strip { opacity: 0.9; }
+.tl-clip-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--en-space-1) var(--en-space-2);
+  background: color-mix(in srgb, var(--en-bg) 80%, transparent);
+  pointer-events: none;
+  min-width: 0;
+}
+.tl-clip-title { font-weight: 500; font-size: var(--en-fs-sm); color: var(--en-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-clip-sub { font-size: var(--en-fs-xs); line-height: 1.3; font-variant-numeric: tabular-nums; color: var(--en-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-clip-empty-label { position: absolute; left: var(--en-space-2); top: 50%; transform: translateY(-50%); color: var(--en-text-faint); font-size: var(--en-fs-sm); white-space: nowrap; pointer-events: none; }
+.tl-drop-hint {
+  position: absolute;
+  right: 6px;
+  bottom: var(--en-space-1);
+  padding: 1px 6px;
+  border-radius: var(--en-radius-sm);
+  background: var(--en-danger);
+  color: var(--en-ink);
+  font-size: var(--en-fs-xs);
+  font-weight: 600;
+  pointer-events: none;
+}
+.tl-clip .err-badge { top: 4px; right: 4px; }
+
+/* The current time: a cream line with a small handle. */
+.tl-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+}
+.tl-playhead::before { content: ''; position: absolute; top: 0; bottom: 0; left: -0.5px; width: 1px; background: var(--en-playhead); }
+.tl-playhead-cap {
+  position: absolute;
+  top: 0;
+  left: -4.5px;
+  width: 9px;
+  height: 11px;
+  background: var(--en-playhead);
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+}
+
+/* ---------- story track (auto projects before the scenes are placed) ---------- */
+/* One block per scene. The register is told by shape and letter, not by colour: a graphic scene
+   is a filled block, a mathematical one an outlined block, and each carries its letter badge. */
+.tl-story {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--en-dur), background-color var(--en-dur);
+}
+.tl-story.reg-graphic { background: var(--en-control); }
+.tl-story.reg-mathematical { background: var(--en-bg); }
+/* A scene of the story stack: a filled block with a dashed edge, like a cut line. */
+.tl-story.stack-story { background: var(--en-control); border-style: dashed; }
+.tl-story:hover { border-color: var(--en-text-faint); }
+.tl-story:focus-visible { outline: var(--en-focus-ring); outline-offset: -1px; }
+.tl-story.selected { border-color: var(--en-accent); background: var(--en-accent-soft); z-index: 1; }
+.tl-story.unpicked { cursor: default; opacity: 0.72; }
+.tl-story.unpicked:hover { border-color: var(--en-line-strong); }
+.tl-story.has-error { border-color: var(--en-danger); background: var(--en-danger-soft); }
+/* On maroon every word is white. */
+.tl-story.has-error .tl-clip-sub { color: var(--en-text); }
+.tl-story-label { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; gap: 2px; padding: var(--en-space-1) 6px; pointer-events: none; min-width: 0; }
+.tl-story-title { display: flex; align-items: center; gap: var(--en-space-1); font-weight: 500; font-size: var(--en-fs-sm); color: var(--en-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-story-star { margin-left: 0; }
+.tl-story-dot { position: absolute; right: 6px; bottom: 6px; }
+
+/* scene boundaries: how the next scene is entered. A fade through black is a black gap with a
+   small arrow over it; a cut one line; a match cut two; a camera handover a dashed line. */
+.tl-bnd { position: absolute; top: 0; bottom: 0; width: 0; z-index: 2; pointer-events: auto; cursor: help; }
+.tl-bnd::before { content: ''; position: absolute; top: 2px; bottom: 2px; }
+.tl-bnd-fade::before { left: -3px; width: 6px; background: var(--en-bg); }
+.tl-bnd-fade::after { content: ''; position: absolute; top: 1px; left: -4px; border: 4px solid transparent; border-top-color: var(--en-text-muted); }
+.tl-bnd-cut::before { left: -1px; width: 2px; background: var(--en-text-muted); }
+.tl-bnd-match::before { left: -2.5px; width: 5px; border-left: 1.5px solid var(--en-text-muted); border-right: 1.5px solid var(--en-text-muted); }
+.tl-bnd-camera::before { left: -1px; width: 0; border-left: 2px dashed var(--en-text-muted); }
+
+/* acts over the waveform: every second one is a faint white band */
+.tl-act { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--en-line-strong); pointer-events: none; }
+.tl-act.odd { background: color-mix(in srgb, var(--en-text) 6%, transparent); }
+.tl-act-label {
+  position: absolute;
+  top: 3px;
+  left: var(--en-space-1);
+  max-width: calc(100% - 8px);
+  padding: 1px var(--en-space-1);
+  border-radius: var(--en-radius-sm);
+  background: var(--en-bg);
+  font-size: var(--en-fs-xs);
+  font-weight: 500;
+  color: var(--en-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* legend */
+.tl-legend { display: flex; align-items: center; gap: var(--en-space-3); min-width: 0; overflow: hidden; font-size: var(--en-fs-xs); color: var(--en-text-faint); white-space: nowrap; }
+.tl-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.tl-legend-bnd { position: relative; display: inline-block; width: 10px; height: 12px; }
+.tl-legend-bnd::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; }
+.tl-legend-bnd.tl-bnd-fade::before { display: none; }
+.tl-legend-bnd.tl-bnd-fade::after { top: 4px; left: 1px; }
+.tl-legend-bnd.tl-bnd-cut::before { width: 2px; margin-left: -1px; background: var(--en-text-muted); }
+.tl-legend-bnd.tl-bnd-match::before { width: 5px; margin-left: -2.5px; border-left: 1.5px solid var(--en-text-muted); border-right: 1.5px solid var(--en-text-muted); }
+.tl-legend-bnd.tl-bnd-camera::before { border-left: 2px dashed var(--en-text-muted); }

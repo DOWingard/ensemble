@@ -1,0 +1,42 @@
+/* Notices at the lower right: the theme's banner, floating. The level is told by the mark at its
+   start (a ring with "i", a cream ring with "!", a red disc with "!"), not by a coloured stripe. */
+.toasts {
+  position: fixed;
+  right: var(--en-space-4);
+  bottom: var(--en-space-4);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--en-space-2);
+  width: min(420px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.toast { pointer-events: auto; width: 100%; padding-right: var(--en-space-2); box-shadow: var(--en-shadow); animation: toast-in 160ms ease-out; }
+.toast-body { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--en-space-1); }
+.toast-text { overflow-wrap: anywhere; white-space: pre-wrap; max-height: 9em; overflow: auto; }
+.toast-close {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -1px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--en-radius-sm);
+  background: transparent;
+  color: var(--en-text-muted);
+  font-size: var(--en-fs-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+.toast-close:hover { background: var(--en-hover); color: var(--en-text); }
+/* On the maroon of an error grey would be too faint: the cross is white, and black on red under the pointer. */
+.toast-error .toast-close { color: var(--en-text); }
+.toast-error .toast-close:hover { background: var(--en-danger); color: var(--en-ink); }
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: none; }
+}

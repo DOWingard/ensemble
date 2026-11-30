@@ -1,0 +1,114 @@
+/* The audio lanes: one row per channel under the scenes channel, then the row that adds one.
+   Clips are grey blocks with the sample's wave drawn behind them on the lane's canvas; the selected
+   one has the accent edge. Colours are theme tokens through the --tl-clip variables. */
+
+/* A channel's header: tag and name over the mute, effects and ducking buttons, faders on the right. */
+.tl-chead { cursor: default; }
+.tl-chead.is-selected { box-shadow: inset 2px 0 0 var(--en-accent); }
+.tl-chead .tl-head-id { justify-content: center; gap: 4px; }
+.tl-chead-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; min-width: 0; }
+.tl-chead-btn {
+  height: 18px;
+  min-width: 18px;
+  padding: 0 4px;
+  border-radius: var(--en-radius-sm);
+  font-size: var(--en-fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+.tl-chead-btn.is-on { background: var(--en-accent-soft); border-color: var(--en-accent); color: var(--en-text); }
+.tl-chead-fx.has-fx { color: var(--en-text); border-color: var(--en-text-faint); }
+
+/* A lane: scrubbing on its empty part, clips on top. */
+.tl-lane { cursor: pointer; }
+.tl-lane.is-drop { box-shadow: inset 0 0 0 1px var(--tl-clip-drop); background: var(--tl-clip-drop-soft); }
+.tl-lane.is-drop-no { box-shadow: inset 0 0 0 1px var(--en-danger); }
+.tl-lane-mark { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--tl-clip-drop); pointer-events: none; z-index: 1; }
+
+.tl-aclip {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  min-width: 2px;
+  border: 1px solid var(--tl-clip-border);
+  border-radius: var(--en-radius-sm);
+  background: var(--tl-clip-body);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+/* Overlapping clips both sound; drawn translucent so both stay visible. */
+.tl-aclip { opacity: 0.92; }
+.tl-aclip:hover { border-color: var(--en-text-faint); }
+.tl-aclip:focus-visible { outline: var(--en-focus-ring); outline-offset: -1px; }
+.tl-aclip.selected { border-color: var(--tl-clip-selected); z-index: 1; }
+.tl-aclip.is-dragging { cursor: grabbing; z-index: 1; }
+.tl-aclip.grip-trim { cursor: ew-resize; }
+.tl-aclip.missing {
+  border-style: dashed;
+  border-color: var(--tl-clip-missing);
+  background: repeating-linear-gradient(-45deg, transparent 0 5px, var(--tl-clip-missing-soft) 5px 10px);
+  cursor: default;
+}
+.tl-aclip-label {
+  position: absolute;
+  top: 1px;
+  left: 4px;
+  right: 4px;
+  font-size: var(--en-fs-xs);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--en-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.tl-aclip.missing .tl-aclip-label { color: var(--en-text-muted); }
+/* The part past the end of the video is cut there: dimmed. */
+.tl-aclip-cut { position: absolute; top: 0; bottom: 0; right: 0; background: color-mix(in srgb, var(--en-bg) 65%, transparent); pointer-events: none; }
+/* Fade handles at the top corners of the selected clip, and the fade lines down to them. */
+.tl-aclip-fade { position: absolute; top: -1px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--tl-clip-selected); pointer-events: none; }
+.tl-aclip-fadeline { position: absolute; top: 3px; bottom: 0; border-top: 1px solid var(--tl-clip-selected); pointer-events: none; opacity: 0.6; }
+
+/* The row that adds a background channel: the whole width, under the last lane; its label stays
+   at the left while the timeline scrolls sideways. */
+.tl-add-row {
+  grid-column: 1 / -1;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--en-line);
+  background: var(--en-bg);
+  color: var(--en-text-muted);
+  font: inherit;
+  font-size: var(--en-fs-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.tl-add-row:hover:not(:disabled) { color: var(--en-text); background: var(--en-hover); }
+.tl-add-row:focus-visible { outline: var(--en-focus-ring); outline-offset: -2px; }
+.tl-add-row:disabled { cursor: default; opacity: 0.5; }
+.tl-add-label { position: sticky; left: 0; padding: 0 var(--en-space-3); }
+.tl-add-row.is-drop { box-shadow: inset 0 0 0 1px var(--tl-clip-drop); background: var(--tl-clip-drop-soft); }
+
+/* The selected clip's fields, in the timeline bar. */
+.tl-clipinsp { display: flex; align-items: center; gap: var(--en-space-2); min-width: 0; font-size: var(--en-fs-sm); color: var(--en-text-muted); white-space: nowrap; }
+.tl-clipinsp-name { max-width: 160px; overflow: hidden; text-overflow: ellipsis; color: var(--en-text); font-weight: 500; }
+.tl-clipinsp label { display: inline-flex; align-items: center; gap: 4px; }
+.tl-clipinsp input[type='text'] {
+  width: 52px;
+  height: var(--en-control-h-sm);
+  padding: 0 4px;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius-sm);
+  background: var(--en-bg);
+  color: var(--en-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.tl-clipinsp input[type='text']:focus-visible { outline: var(--en-focus-ring); outline-offset: 0; }
+.tl-clipinsp .en-btn { height: var(--en-control-h-sm); }

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scribe</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='2' width='10' height='12' rx='1.5' fill='%23CCC3EE'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="theme/tokens.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Scribe</div>
+    <button id="btn-script" class="en-btn script-btn" title="Scripts: new, open, save, save as, discard"><span id="script-name">…</span><span id="script-unsaved" class="unsaved-mark" aria-label="unsaved changes" hidden>●</span><span class="caret" aria-hidden="true">▾</span></button>
+    <span id="popout-title" class="popout-title" hidden><span id="popout-name"></span><span id="popout-unsaved" class="unsaved-mark" aria-label="unsaved changes" hidden>●</span></span>
+    <span id="words" class="words en-num"></span>
+    <button id="btn-problems" class="en-btn en-btn-sm en-btn-ghost problems-btn" aria-haspopup="true" aria-expanded="false" aria-controls="problems" title="The stage play's problems: click for the list" hidden></button>
+    <div class="spacer"></div>
+    <button class="en-btn" id="btn-stageplay" aria-pressed="false" title="Write this script as a stage play: the syntax is coloured and checked, and a Voices tab links each character to a voice. Kept with this script.">Stageplay</button>
+    <div class="en-seg" role="group" aria-label="Text size">
+      <button class="en-seg-opt" id="btn-smaller" title="Smaller text">A−</button>
+      <button class="en-seg-opt" id="btn-larger" title="Larger text">A+</button>
+    </div>
+    <button class="en-btn" id="btn-ontop" aria-pressed="false" title="Keep this window above the others" hidden>Keep on top</button>
+    <button class="en-btn" id="btn-chat" aria-pressed="true" title="Show or hide the script agent">Chat</button>
+    <button class="en-btn" id="btn-configure" title="Instructions every script agent reads first">Configure script agent</button>
+    <button class="en-btn" id="btn-popout" title="Open the script in its own window, to read or edit while you record in Rekord">Pop out</button>
+  </header>
+
+  <main class="main">
+    <section class="editor-wrap">
+      <div id="stage-tabs" class="stage-tabs en-tabs" role="tablist" aria-label="Stage play" hidden>
+        <button class="en-tab" role="tab" id="tab-script" aria-selected="true" aria-controls="editor-box">Script</button>
+        <button class="en-tab" role="tab" id="tab-voices" aria-selected="false" aria-controls="voices-view">Voices</button>
+      </div>
+      <div id="busy-banner" class="busy-banner en-banner" role="status" hidden>
+        <span class="en-spinner" aria-hidden="true"></span>
+        <span class="grow">The script agent is working on the script. It can be edited again when the agent finishes.</span>
+        <button class="en-btn en-btn-sm" id="btn-banner-stop">Stop</button>
+      </div>
+      <div id="editor-box" class="editor-box" role="tabpanel" aria-labelledby="tab-script">
+        <pre id="highlight" class="editor hl" aria-hidden="true" hidden></pre>
+        <textarea id="editor" class="editor" spellcheck="true" aria-label="Script" placeholder="Write the script here. Markdown works: # for headings, **bold**, - for lists.&#10;&#10;Right-click anywhere in the text to ask the script agent about that spot or about the selected words."></textarea>
+      </div>
+      <section id="voices-view" class="voices" role="tabpanel" aria-labelledby="tab-voices" hidden>
+        <div class="voices-inner">
+          <div id="voices-nokey" class="en-banner" data-level="warn" role="alert" hidden>
+            <span class="en-mark" aria-hidden="true">!</span>
+            <span class="grow">No Fish Audio API key set. Add one in Home → Settings → Voices.</span>
+            <button type="button" class="en-btn en-btn-sm" id="btn-open-settings">Open Settings</button>
+          </div>
+          <div id="voices-verse" class="en-banner" role="status" hidden>
+            <span class="en-mark" aria-hidden="true">i</span>
+            <span class="grow" id="voices-verse-text"></span>
+          </div>
+          <div id="voices-load-error" class="en-banner" data-level="error" role="alert" hidden>
+            <span class="en-mark" aria-hidden="true">!</span>
+            <span class="grow" id="voices-load-error-text"></span>
+            <button type="button" class="en-btn en-btn-sm" id="btn-voices-retry">Try again</button>
+          </div>
+          <div class="voices-head">
+            <div class="voices-intro">
+              <h2>Voices</h2>
+              <p>Every character who speaks needs a Fish Audio voice. A character already in the Channelverse keeps its voice there, so the next play starts with it.</p>
+              <p class="dim" id="voices-model"></p>
+            </div>
+            <button type="button" class="en-btn en-btn-primary en-btn-lg" id="btn-generate">Generate voices and export to Rekord</button>
+          </div>
+          <ul id="voices-blockers" class="voices-blockers" aria-label="What is left before the voices can be made" hidden></ul>
+          <div id="voices-job" class="voices-job" role="status" hidden>
+            <div class="voices-job-line">
+              <span id="voices-job-text" class="grow"></span>
+              <button type="button" class="en-btn en-btn-sm" id="btn-voices-stop">Stop</button>
+              <button type="button" class="en-btn en-btn-sm en-btn-ghost" id="btn-voices-dismiss" title="Hide this message">✕</button>
+            </div>
+            <progress id="voices-progress" class="en-progress" max="1"></progress>
+          </div>
+          <ul id="voices-list" class="voices-list" aria-label="Characters"></ul>
+        </div>
+      </section>
+    </section>
+
+    <aside class="chat" id="chat" aria-label="Script agent">
+      <div class="en-panel-head chat-head">
+        <span>Script agent</span>
+        <span class="spacer"></span>
+        <button class="en-btn en-btn-ghost en-btn-sm" id="btn-clear" title="Start a new conversation; the agent forgets this one">Clear chat</button>
+      </div>
+      <ol id="messages" class="messages" aria-live="polite"></ol>
+      <form id="chat-form" class="chat-form">
+        <div id="where" class="where" hidden>
+          <span class="where-text"><span id="where-label" class="where-label"></span><span id="where-excerpt" class="where-excerpt"></span></span>
+          <button type="button" class="en-btn en-btn-ghost en-btn-sm" id="btn-where-clear" title="Send without the place in the script (Esc)">✕</button>
+        </div>
+        <ul id="chat-images" class="chat-images" aria-label="Attached images" hidden></ul>
+        <textarea id="chat-input" class="en-input chat-input" rows="3" placeholder="Ask the script agent to change or check the script. Enter sends, Shift+Enter starts a new line."></textarea>
+        <div class="chat-actions">
+          <span id="chat-status" class="chat-status" role="status"></span>
+          <button type="button" class="en-btn" id="btn-stop" hidden>Stop</button>
+          <button type="submit" class="en-btn en-btn-primary" id="btn-send">Send</button>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <div id="menu" class="menu" role="menu" hidden></div>
+  <div id="problems" class="problems" role="dialog" aria-label="Problems in the stage play" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <dialog id="image-dialog" class="image-dialog" aria-label="Attached image">
+    <img id="image-dialog-img" alt="Attached image" />
+  </dialog>
+
+  <dialog id="name-dialog" class="dialog narrow">
+    <form method="dialog" id="name-form">
+      <h2 id="name-title">Save script</h2>
+      <label class="field">Name <input type="text" class="en-input" id="name-input" maxlength="64" autocomplete="off" spellcheck="false" required /></label>
+      <p class="dim" id="name-hint"></p>
+      <p class="error" id="name-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="en-btn" id="btn-name-cancel">Cancel</button>
+        <button type="submit" class="en-btn en-btn-primary" id="btn-name-ok">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="unsaved-dialog" class="dialog">
+    <form method="dialog" id="unsaved-form">
+      <h2 id="unsaved-title">Unsaved changes</h2>
+      <p id="unsaved-text"></p>
+      <p class="dim" id="unsaved-detail"></p>
+      <div class="actions">
+        <button type="button" class="en-btn" id="btn-unsaved-cancel">Cancel</button>
+        <button type="button" class="en-btn en-btn-danger" id="btn-unsaved-discard">Discard unsaved changes</button>
+        <button type="button" class="en-btn en-btn-primary" id="btn-unsaved-save">Save script</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="config-dialog" class="dialog wide">
+    <form method="dialog" id="config-form">
+      <h2>Configure script agent</h2>
+      <p>Any instructions or skills that should always be used by the script agent. Every script agent reads this before it does any work.</p>
+      <p class="dim" id="config-profile"></p>
+      <div id="config-import" class="config-import en-banner" hidden>
+        <span class="grow">This profile has no script agent instructions yet. Import them from another profile:</span>
+        <span id="config-import-list" class="config-import-list"></span>
+      </div>
+      <textarea id="config-text" class="en-input config-text" spellcheck="true" aria-label="Script agent instructions"></textarea>
+      <p class="warn" id="config-warn" role="status" hidden></p>
+      <p class="dim" id="config-skills"></p>
+      <p class="error" id="config-error" role="alert"></p>
+      <div class="actions">
+        <span id="config-note" class="config-note"></span>
+        <button type="button" class="en-btn" id="btn-config-cancel">Cancel</button>
+        <button type="submit" class="en-btn en-btn-primary" id="btn-config-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="voice-dialog" class="dialog wide">
+    <form method="dialog" id="voice-form">
+      <h2 id="voice-title">Voice</h2>
+      <p class="dim" id="voice-sub"></p>
+      <div class="voice-search">
+        <div class="en-seg" role="group" aria-label="Where to look">
+          <button type="button" class="en-seg-opt" id="btn-voice-library" aria-pressed="true">Fish library</button>
+          <button type="button" class="en-seg-opt" id="btn-voice-mine" aria-pressed="false">My voices</button>
+        </div>
+        <input type="search" class="en-input grow" id="voice-q" autocomplete="off" spellcheck="false" aria-label="Search voices" />
+      </div>
+      <ul id="voice-results" class="voice-results" aria-label="Voices found"></ul>
+      <div class="voice-more">
+        <span id="voice-count" class="dim en-num"></span>
+        <button type="button" class="en-btn en-btn-sm" id="btn-voice-more" hidden>More</button>
+      </div>
+      <label class="field">Or paste a voice id or a fish.audio link
+        <span class="voice-paste">
+          <input type="text" class="en-input grow" id="voice-ref" autocomplete="off" spellcheck="false" placeholder="A voice id, or the link of a voice on fish.audio" />
+          <button type="button" class="en-btn" id="btn-voice-ref">Use</button>
+        </span>
+      </label>
+      <p class="error" id="voice-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="en-btn" id="btn-voice-cancel">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

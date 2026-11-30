@@ -1,0 +1,8 @@
+# The inputs of whisper.lock.txt. To regenerate (then remove the triton entry: it is only used on
+# NVIDIA GPUs, is never imported by the CPU-only install, and is large):
+#   uv pip compile whisper.in --generate-hashes --python-version 3.14 \
+#     --python-platform x86_64-unknown-linux-gnu --torch-backend cpu --no-header -o whisper.lock.txt
+openai-whisper==20250625
+torch==2.10.0
+numpy==2.3.5
+numba==0.63.1

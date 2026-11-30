@@ -1,0 +1,320 @@
+/* Treatment review: sidebar list, treatment/design cards with inline editors. The register badge,
+   the set-piece star and the problem marks are in theme.css with the other states. */
+/* ---------- badges ---------- */
+.rv-dim { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius-sm); font-size: var(--en-fs-xs); font-weight: 500; color: var(--en-text-muted); }
+
+/* ---------- sidebar ---------- */
+.rv-side-item {
+  display: flex;
+  align-items: center;
+  gap: var(--en-space-2);
+  min-height: var(--en-row-h);
+  padding: var(--en-space-1) var(--en-space-2);
+  border-radius: var(--en-radius-sm);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--en-dur);
+}
+.rv-side-item:hover { background: var(--en-hover); }
+.rv-side-item:focus-visible { outline: var(--en-focus-ring); outline-offset: -2px; }
+.rv-side-item.selected { background: var(--en-accent-soft); box-shadow: inset 2px 0 0 var(--en-accent); }
+.rv-side-num { width: 18px; flex: none; text-align: right; color: var(--en-text-faint); font-size: var(--en-fs-xs); font-variant-numeric: tabular-nums; }
+.rv-side-meta { display: flex; flex-direction: column; min-width: 0; flex: 1; gap: 1px; }
+.rv-side-title { display: flex; align-items: center; font-weight: 500; color: var(--en-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rv-side-treatment { margin-bottom: var(--en-space-2); padding: var(--en-space-2); }
+.rv-side-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: var(--en-control);
+  color: var(--en-text-muted);
+  font: 600 var(--en-fs-md) / 1 var(--en-font);
+}
+.rv-act-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.rv-collapse { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.rv-collapse:hover { color: var(--en-text); }
+/* The fold's arrow: a triangle that points right when closed and down when open. */
+.rv-fold { flex: none; width: 8px; height: 8px; background: var(--en-text-faint); clip-path: polygon(20% 0, 90% 50%, 20% 100%); transition: transform var(--en-dur); }
+.rv-collapse[aria-expanded='true'] .rv-fold { transform: rotate(90deg); }
+/* How many problems: a tag. Errors are white with the red disc, warnings cream with "!". */
+.rv-count {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius-sm);
+  font-size: var(--en-fs-xs);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.rv-count-error { border-color: var(--en-danger); color: var(--en-text); }
+.rv-count-warning { border-color: var(--en-primary-active); color: var(--en-warn); }
+.rv-side-problems { margin-bottom: var(--en-space-1); }
+
+/* ---------- problems ---------- */
+.rv-problems { list-style: none; margin: 0 0 var(--en-space-3); padding: 0; display: flex; flex-direction: column; gap: var(--en-space-1); }
+/* An error is white on maroon with a red edge; a warning is on the lifted surface with a cream
+   edge. The mark in front is a red disc or a cream ring, each with "!". */
+.rv-problem {
+  display: flex;
+  gap: var(--en-space-2);
+  align-items: flex-start;
+  padding: var(--en-space-2) var(--en-space-3);
+  border: 1px solid var(--en-danger);
+  border-radius: var(--en-radius);
+  background: var(--en-danger-soft);
+  color: var(--en-text);
+  font-size: var(--en-fs-sm);
+  line-height: var(--en-leading);
+  user-select: text;
+}
+.rv-problem.rv-prob-warning { border-color: var(--en-primary-active); background: var(--en-raised); }
+.rv-problems.compact { margin: 0 2px var(--en-space-2); gap: 0; }
+.rv-problems.compact .rv-problem { padding: 0; background: none; border: 0; }
+.rv-prob-btn {
+  display: flex;
+  gap: var(--en-space-2);
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--en-space-1) 6px;
+  border: 0;
+  border-radius: var(--en-radius-sm);
+  background: transparent;
+  color: var(--en-text-muted);
+  font-size: var(--en-fs-sm);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.rv-prob-btn:hover { background: var(--en-hover); color: var(--en-text); }
+.rv-prob-btn .rv-prob-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.rv-prob-where { font: var(--en-fs-xs) / 1 var(--en-mono); color: var(--en-text); margin-right: 6px; }
+.rv-sev {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border: 1.5px solid;
+  border-radius: 50%;
+  font: 700 10.5px / 1 var(--en-font);
+}
+.rv-sev-error { border-color: var(--en-danger); background: var(--en-danger); color: var(--en-ink); }
+.rv-sev-warning { border-color: var(--en-warn); color: var(--en-warn); }
+
+/* ---------- cards ---------- */
+.rv-viewer { display: flex; flex-direction: column; }
+.rv-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: var(--en-space-5) var(--en-space-5) 40px; container-type: inline-size; }
+.rv-card { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; }
+.rv-card-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--en-space-4); }
+.rv-card-kicker { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--en-text-faint); font-size: var(--en-fs-sm); }
+.rv-card-kicker .mono { font-family: var(--en-mono); font-size: var(--en-fs-xs); }
+/* The id of a scene's file. */
+.rv-id { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius-sm); font: var(--en-fs-xs) / 1 var(--en-mono); color: var(--en-text-muted); }
+.rv-grow { flex: 1; }
+.rv-card-title-row { display: flex; align-items: center; gap: var(--en-space-2); min-width: 0; }
+.rv-card-title-row h2 { margin: 0; font-size: var(--en-fs-xl); line-height: 1.3; letter-spacing: -0.01em; }
+.rv-title-field { flex: 1; min-width: 0; }
+.rv-title-field .rv-value, .rv-title-field .rv-input { font-size: var(--en-fs-xl); font-weight: 600; letter-spacing: -0.01em; }
+
+.rv-narration {
+  margin: 0 0 var(--en-space-4);
+  padding: var(--en-space-3) var(--en-space-4);
+  border: 1px solid var(--en-line);
+  border-radius: var(--en-radius);
+  background: var(--en-raised);
+  color: var(--en-text-muted);
+  font-size: var(--en-fs-md);
+  line-height: 1.7;
+  user-select: text;
+}
+/* A cue phrase in the narration: white and underlined; the one in use by the hovered row is the
+   selection. The words being spoken while listening are the selection too. */
+.rv-cue { color: var(--en-text); border-bottom: 1px solid var(--en-text-faint); cursor: help; }
+.rv-cue.hot, .spoken { background: var(--en-accent-soft); color: var(--en-text); border-bottom: 1px solid var(--en-accent); border-radius: 2px 2px 0 0; }
+
+.rv-section { padding: var(--en-space-4) 0 var(--en-space-2); border-top: 1px solid var(--en-line); }
+.rv-section-title { display: flex; align-items: center; gap: var(--en-space-2); margin: 0 0 var(--en-space-3); font-size: var(--en-fs-sm); font-weight: 600; color: var(--en-text-muted); }
+.rv-add {
+  margin-left: auto;
+  height: var(--en-control-h-sm);
+  padding: 0 var(--en-space-2);
+  border: 1px dashed var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: transparent;
+  color: var(--en-text-muted);
+  font-size: var(--en-fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--en-dur), border-color var(--en-dur), color var(--en-dur);
+}
+.rv-add:hover { background: var(--en-hover); border-color: var(--en-text-faint); color: var(--en-text); }
+.rv-empty { margin: 0 0 var(--en-space-2); color: var(--en-text-faint); font-size: var(--en-fs-sm); }
+.rv-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--en-space-4); }
+@container (max-width: 560px) {
+  .rv-grid2 { grid-template-columns: minmax(0, 1fr); }
+}
+.rv-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--en-space-2); align-items: start; margin-bottom: 6px; }
+@container (max-width: 520px) {
+  .rv-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+.rv-label { padding-top: 6px; color: var(--en-text-muted); font-size: var(--en-fs-sm); font-weight: 500; }
+.rv-row-body { min-width: 0; }
+.rv-static { display: inline-block; padding: 5px 0; color: var(--en-text-muted); }
+
+.rv-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--en-space-1);
+  position: relative;
+  padding: var(--en-space-2) var(--en-space-3);
+  margin-bottom: 6px;
+  border-radius: var(--en-radius);
+  background: var(--en-raised);
+  border: 1px solid var(--en-line);
+  transition: border-color var(--en-dur);
+}
+.rv-item.hot, .rv-item-line.hot { border-color: var(--en-accent); }
+.rv-item-tight { padding: 6px var(--en-space-2); }
+.rv-item-line { display: flex; align-items: flex-start; gap: 6px; min-width: 0; flex-wrap: wrap; border: 1px solid transparent; border-radius: var(--en-radius-sm); }
+.rv-item .rv-row { margin-bottom: 0; grid-template-columns: 70px minmax(0, 1fr); }
+.rv-item .rv-label { padding-top: 5px; }
+/* When in the scene something happens: a read-only display with figures that keep their width. */
+.rv-when { flex: none; min-width: 58px; padding: 4px 6px; border: 1px solid var(--en-line); border-radius: var(--en-radius-sm); background: var(--en-bg); color: var(--en-text); font-size: var(--en-fs-xs); font-variant-numeric: tabular-nums; text-align: center; }
+.rv-when.muted { color: var(--en-text-faint); }
+.rv-when.bad { border-color: var(--en-danger); }
+.rv-dur { position: absolute; right: var(--en-space-3); bottom: var(--en-space-2); font-size: var(--en-fs-xs); font-variant-numeric: tabular-nums; pointer-events: none; }
+.rv-w-cue { flex: 1 1 150px; min-width: 120px; }
+.rv-w-id { flex: 0 1 150px; min-width: 100px; }
+.rv-w-depth { flex: none; }
+.rv-w-cast, .rv-w-el { flex: 0 1 150px; min-width: 96px; }
+.rv-w-ease { flex: none; }
+.rv-w-role { flex: 0 1 120px; }
+.rv-grow-field { flex: 1 1 200px; min-width: 0; }
+.rv-act-num { flex: none; padding: 5px 0; color: var(--en-text-faint); font-size: var(--en-fs-sm); font-weight: 600; font-variant-numeric: tabular-nums; }
+.rv-act-scenes { display: flex; flex-wrap: wrap; gap: var(--en-space-1); }
+.rv-scene-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--en-space-1);
+  height: var(--en-control-h-sm);
+  padding: 0 var(--en-space-2) 0 var(--en-space-1);
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: var(--en-control);
+  color: var(--en-text);
+  font: var(--en-fs-xs) / 1 var(--en-mono);
+  cursor: pointer;
+  transition: background-color var(--en-dur), border-color var(--en-dur);
+}
+.rv-scene-chip:hover { background: var(--en-hover); border-color: var(--en-text-faint); }
+.rv-scene-chip .rv-star { margin-left: 0; }
+.rv-rules { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: var(--en-space-1); color: var(--en-text-faint); }
+.rv-rules li { display: flex; }
+/* A colour of the video's own palette, shown as it is in the project's style: only the frame
+   around it is the editor's. */
+.rv-swatch { flex: none; width: 22px; height: 22px; margin-top: 3px; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius-sm); }
+/* A design that is missing or invalid (an error), or edits not saved yet (a warning). The block
+   and its mark are in theme.css. */
+.rv-missing { margin: 0 0 var(--en-space-4); display: flex; flex-direction: column; align-items: flex-start; gap: var(--en-space-2); }
+.rv-missing p { margin: 0; }
+.rv-missing strong { font-weight: 600; }
+.rv-missing-actions { display: flex; gap: var(--en-space-2); flex-wrap: wrap; }
+
+/* self-check: a pass is a tick, a fail is the red disc and a red edge */
+.rv-pass { flex: none; }
+.rv-pass.fail { border-color: var(--en-danger); }
+.rv-pass:disabled { cursor: progress; }
+.rv-check.fail { border-color: var(--en-danger); }
+
+/* ---------- inline editors ---------- */
+.rv-field-wrap { min-width: 0; }
+.rv-value {
+  min-height: var(--en-control-h);
+  padding: 4px 7px;
+  border-radius: var(--en-radius);
+  border: 1px solid transparent;
+  color: var(--en-text);
+  cursor: text;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background-color var(--en-dur), border-color var(--en-dur);
+}
+.rv-value.multiline { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.rv-value.mono, .rv-input.mono { font-family: var(--en-mono); font-size: var(--en-fs-sm); }
+.rv-value.empty { color: var(--en-text-faint); }
+.rv-value:hover { background: var(--en-control); border-color: var(--en-line-strong); }
+.rv-value:focus-visible { outline: var(--en-focus-ring); outline-offset: -1px; border-color: var(--en-focus); }
+.rv-input {
+  width: 100%;
+  min-height: var(--en-control-h);
+  padding: 4px 7px;
+  border-radius: var(--en-radius);
+  border: 1px solid var(--en-focus);
+  background: var(--en-control);
+  color: var(--en-text);
+  outline: var(--en-focus-ring);
+  outline-offset: -1px;
+  line-height: 1.5;
+}
+textarea.rv-input { resize: vertical; display: block; }
+.rv-input:disabled { opacity: 0.45; }
+.rv-edit-hint { margin-top: 3px; font-size: var(--en-fs-xs); color: var(--en-text-faint); }
+.rv-changed { color: var(--en-warn); }
+.rv-select {
+  appearance: none;
+  height: var(--en-control-h);
+  max-width: 100%;
+  padding: 0 26px 0 var(--en-space-2);
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background-color: var(--en-control);
+  /* The arrow is two small triangles of the text colour, so it needs no image. */
+  background-image: linear-gradient(45deg, transparent 50%, var(--en-text-muted) 50%), linear-gradient(135deg, var(--en-text-muted) 50%, transparent 50%);
+  background-position: right 13px center, right 8px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--en-text);
+  cursor: pointer;
+  transition: border-color var(--en-dur);
+}
+.rv-select:hover:not(:disabled):not(:focus-visible) { border-color: var(--en-text-faint); }
+.rv-select:focus-visible { outline: var(--en-focus-ring); outline-offset: -1px; border-color: var(--en-focus); }
+.rv-select:disabled { opacity: 0.45; cursor: default; }
+.rv-num-box { display: inline-flex; align-items: center; position: relative; }
+.rv-input-num { width: 72px; border-color: var(--en-line-strong); outline: none; padding-right: 22px; text-align: right; font-variant-numeric: tabular-nums; }
+.rv-input-num:focus-visible { outline: var(--en-focus-ring); outline-offset: -1px; border-color: var(--en-focus); }
+.rv-num-suffix { position: absolute; right: 7px; color: var(--en-text-faint); font-size: var(--en-fs-xs); pointer-events: none; }
+/* A field with an error on file has a red edge; what is wrong stands under it. */
+.rv-field-wrap:has(> .rv-field-problems .rv-prob-error) > .rv-value { border-color: var(--en-danger); }
+.rv-field-problems { list-style: none; margin: var(--en-space-1) 0 2px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.rv-field-problems li { padding: 2px 7px; font-size: var(--en-fs-sm); line-height: 1.4; user-select: text; }
+.rv-field-problems .rv-prob-error { color: var(--en-text); }
+.rv-field-problems .rv-prob-warning { color: var(--en-warn); }
+.rv-remove {
+  flex: none;
+  width: var(--en-control-h-sm);
+  height: var(--en-control-h-sm);
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--en-radius-sm);
+  background: transparent;
+  color: var(--en-text-muted);
+  font-size: var(--en-fs-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+.rv-remove:hover:not(:disabled) { background: var(--en-danger-soft); color: var(--en-text); }
+.rv-remove:disabled { opacity: 0.45; cursor: default; }
+
+/* A text of the treatment that is not this video's to change (what an entry taken from the Channelverse looks like). */
+.rv-fixed { margin: 0; padding: 5px 0; color: var(--en-text-muted); overflow-wrap: anywhere; }

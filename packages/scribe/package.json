@@ -1,0 +1,19 @@
+{
+  "name": "scribe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Markdown script editor with a script-writing agent",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "SCRIBE_LOG_LEVEL=error node --test test/"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@ensemble/bridge": "0.1.0",
+    "@ensemble/lock": "0.1.0",
+    "@ensemble/settings": "0.1.0"
+  }
+}

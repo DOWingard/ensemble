@@ -1,0 +1,293 @@
+/* The window's own page. Buttons, inputs, tabs, rows, panels, dialogs and banners come from the
+   theme's `en-` classes; this sheet places them and draws what only the window has. */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  --nav-w: 216px;
+  background: var(--en-bg);
+  color: var(--en-text);
+  font: 400 var(--en-fs) / var(--en-leading) var(--en-font);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+}
+h1, h2, h3, p { margin: 0; }
+
+/* The hidden attribute wins over any display rule. */
+[hidden] { display: none !important; }
+
+.spacer { flex: 1; }
+.grow { flex: 1; min-width: 0; }
+.mono { font-family: var(--en-mono); font-size: var(--en-fs-sm); }
+.narrow { width: 80px; }
+
+::selection { background: var(--en-accent); color: var(--en-ink); }
+::-webkit-scrollbar { width: var(--en-scrollbar); height: var(--en-scrollbar); }
+::-webkit-scrollbar-thumb { background: var(--en-line-strong); background-clip: padding-box; border: 2px solid transparent; border-radius: var(--en-scrollbar); }
+::-webkit-scrollbar-thumb:hover { background-color: var(--en-text-faint); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+
+/* ---------------------------------------------------------------- tab bar */
+.tabbar {
+  height: var(--en-tabbar-h);
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  padding-right: 16px;
+  background: var(--en-bg);
+  border-bottom: 1px solid var(--en-line);
+  position: relative;
+  z-index: 30;
+}
+/* As wide as Home's navigation column, so the tabs start where the content does. */
+.brand { flex: none; width: var(--nav-w); padding-left: 20px; display: flex; align-items: center; }
+/* The logo with the name; drawn 24px tall, its own proportions give the width. */
+.brand-logo { display: block; height: 24px; width: auto; user-select: none; -webkit-user-drag: none; }
+.tabs { height: 100%; }
+.tab { padding: 0 14px; }
+/* The line under the open tab lies on the bar's own lower edge. */
+.tab[aria-selected='true']::after { left: 14px; right: 14px; bottom: -1px; }
+.version { align-self: center; color: var(--en-text-faint); font-size: var(--en-fs-sm); }
+
+/* Server state on a tab, by shape: an open ring before it starts, a ring that turns while it
+   starts, a filled dot when ready, a red disc with "!" when it has failed. */
+.dot { flex: none; display: inline-grid; place-items: center; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--en-text-faint); }
+.dot[data-state='ready'] { width: 6px; height: 6px; margin: 0 1px; border: 0; background: var(--en-text); }
+.dot[data-state='starting'], .dot[data-state='restarting'] { width: 10px; height: 10px; margin: 0 -1px; border-color: var(--en-line-strong); border-top-color: var(--en-text); animation: en-spin 0.9s linear infinite; }
+.dot[data-state='failed'] { width: 13px; height: 13px; margin: 0 -2.5px; border: 0; background: var(--en-danger); }
+.dot[data-state='failed']::before { content: '!'; color: var(--en-ink); font-size: 10px; font-weight: 800; line-height: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .dot[data-state='starting'], .dot[data-state='restarting'] { animation-duration: 3s; }
+}
+
+/* ---------------------------------------------------------------- pages */
+.page { flex: 1; min-height: 0; overflow: auto; }
+
+/* Home: a navigation column and the section it opens. */
+.home-page { display: grid; grid-template-columns: var(--nav-w) minmax(0, 1fr); overflow: hidden; }
+.home-nav { display: flex; flex-direction: column; gap: 2px; min-height: 0; padding: 12px 8px; border-right: 1px solid var(--en-line); }
+.home-link { font-weight: 500; color: var(--en-text-muted); }
+.home-link:hover, .home-link[aria-current='page'] { color: var(--en-text); }
+.home-nav-foot { justify-content: flex-start; padding: 0 12px; }
+.home-body { min-height: 0; overflow: auto; }
+.home { max-width: 1040px; margin: 0 auto; padding: 28px 40px 64px; }
+
+.page-head { margin-bottom: 24px; }
+.page-head h1 { font-size: var(--en-fs-xl); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+.lede { margin-top: 4px; color: var(--en-text-muted); max-width: 84ch; }
+
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.card-actions.end { justify-content: flex-end; }
+.link { flex: none; }
+
+/* ---------------------------------------------------------------- notices and status lines */
+.notices { display: grid; gap: 8px; margin-bottom: 20px; }
+.notices:empty { display: none; }
+.notice { overflow-wrap: anywhere; }
+.notice .link { margin-left: auto; padding-left: 12px; }
+.notice > .en-spinner { margin-top: 1px; }
+
+/* What a control answered: a red disc with "!" when it was refused, a tick when it was saved.
+   The words stay white or grey; red is never the colour of text. */
+.field-status { font-size: var(--en-fs-sm); color: var(--en-text-muted); min-height: 1.45em; user-select: text; overflow-wrap: anywhere; }
+.field-status[data-kind='error'] { color: var(--en-text); }
+.field-status[data-kind='error']:not(:empty)::before, .card-state[data-state='failed']::before { content: '!'; display: inline-grid; place-items: center; width: 14px; height: 14px; margin-right: 6px; border-radius: 50%; background: var(--en-danger); color: var(--en-ink); font-size: 10px; font-weight: 800; line-height: 1; vertical-align: 1px; }
+.field-status[data-kind='ok']:not(:empty)::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: currentColor; clip-path: polygon(8% 52%, 22% 38%, 40% 56%, 78% 14%, 92% 28%, 40% 86%); }
+
+/* ---------------------------------------------------------------- Home → Overview */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+.card { overflow: hidden; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; }
+.card-title { flex: 1; min-width: 120px; }
+.card-title h2 { font-size: var(--en-fs-md); font-weight: 600; }
+.card-state { margin-top: 2px; font-size: var(--en-fs-sm); color: var(--en-text-muted); min-height: 1.45em; user-select: text; overflow-wrap: anywhere; }
+.card-state[data-state='failed'] { color: var(--en-text); }
+.card-sub { padding: 10px 16px 6px; border-top: 1px solid var(--en-line); font-size: var(--en-fs-sm); font-weight: 600; color: var(--en-text-muted); }
+.project-list { list-style: none; margin: 0; padding: 0 4px 6px; }
+.project { gap: 12px; }
+.project-name { flex: 1; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-name .en-tag { margin-left: 8px; vertical-align: 1px; }
+.project-detail { flex: none; font-size: var(--en-fs-sm); color: var(--en-text-muted); }
+.project-empty { padding: 6px 12px 10px; color: var(--en-text-faint); }
+#overview-status { margin-top: 12px; }
+
+/* ---------------------------------------------------------------- a tab whose page is not up */
+.server-status { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 32px; text-align: center; }
+.server-status h2 { font-size: var(--en-fs-lg); font-weight: 600; }
+.server-status p { color: var(--en-text-muted); max-width: 640px; user-select: text; }
+.server-status .card-actions { margin-top: 6px; }
+.server-spinner { width: 24px; height: 24px; margin-bottom: 4px; }
+
+/* ---------------------------------------------------------------- sections, groups and rows
+   Settings, Style and the setup screen share one form: a titled section, and under it a panel
+   whose rows have the name and its explanation on the left and the control on the right. */
+.set-section { margin-top: 32px; }
+.set-section h2 { font-size: var(--en-fs-md); font-weight: 600; }
+.set-intro { margin-top: 4px; color: var(--en-text-muted); max-width: 84ch; }
+.set-hint { font-weight: 400; font-size: var(--en-fs-sm); color: var(--en-text-muted); }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 24px; }
+.set-group { margin-top: 12px; }
+.set-row { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 8px 24px; padding: 12px 16px; align-items: start; }
+.set-row + .set-row { border-top: 1px solid var(--en-line); }
+.set-label { display: flex; flex-direction: column; gap: 2px; font-weight: 500; }
+.set-label .en-tag { margin-left: 8px; vertical-align: 1px; }
+.set-control { display: flex; flex-direction: column; gap: 6px; min-width: 0; align-items: flex-start; }
+/* A single control: what it answered stands beside it. */
+.set-inline { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.set-inline .field-status { min-height: 0; }
+.folder-row .set-control { align-items: stretch; }
+.folder-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.folder-line .en-input { min-width: 240px; }
+
+.roles { width: 100%; border-collapse: collapse; }
+.roles th, .roles td { padding: 10px 16px; text-align: left; vertical-align: top; }
+.roles thead th { padding-top: 9px; padding-bottom: 9px; border-bottom: 1px solid var(--en-line); font-size: var(--en-fs-sm); font-weight: 600; color: var(--en-text-muted); }
+.roles tbody tr + tr { border-top: 1px solid var(--en-line); }
+.roles tbody th { font-weight: 400; }
+.roles td { white-space: nowrap; }
+.roles td.status-cell { white-space: normal; width: 26%; padding-top: 15px; }
+.role-name { font-weight: 500; }
+.role-name + .en-tag { margin-left: 8px; vertical-align: 1px; }
+.role-does { display: block; color: var(--en-text-muted); font-size: var(--en-fs-sm); }
+.role-model { display: flex; flex-direction: column; gap: 6px; }
+.role-model .en-input { min-width: 150px; }
+
+/* ---------------------------------------------------------------- dialogs of the window itself */
+.modal-backdrop { z-index: 10; }
+.modal { max-width: 600px; padding: 24px; }
+.modal p { margin-bottom: 12px; color: var(--en-text-muted); }
+.modal p strong { color: var(--en-text); font-weight: 600; }
+.role-summary { list-style: none; margin: 16px 0 0; padding: 0; border: 1px solid var(--en-line); border-radius: var(--en-radius); background: var(--en-bg); }
+.role-summary li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 6px 12px; }
+.role-summary li + li { border-top: 1px solid var(--en-line); }
+.role-summary .en-tag { margin-left: 8px; vertical-align: 1px; }
+.role-value { color: var(--en-text-muted); }
+
+/* The profiles dialog: the list of profiles, the field that adds one, and the question asked
+   before one is deleted, which takes the place of the dialog's buttons. */
+.profile-list { list-style: none; margin: 0 0 12px; padding: 4px; max-height: 240px; overflow: auto; border: 1px solid var(--en-line); border-radius: var(--en-radius); background: var(--en-bg); }
+.profile-item { gap: 12px; }
+.profile-name { flex: 1; min-width: 0; font-weight: 500; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-name .en-tag { margin-left: 8px; vertical-align: 1px; }
+.profile-detail { flex: none; font-size: var(--en-fs-sm); color: var(--en-text-muted); }
+.profile-new { display: flex; gap: 8px; }
+.modal #profiles-status { margin: 8px 0 0; }
+.modal #profiles-status:empty { display: none; }
+.profile-confirm { align-items: center; margin-top: 12px; }
+.profile-confirm .en-btn { flex: none; }
+.profile-actions { margin-top: 12px; }
+
+/* ---------------------------------------------------------------- setup screen (launch check) */
+.setup { position: fixed; inset: var(--en-tabbar-h) 0 0 0; z-index: 20; background: var(--en-bg); overflow: auto; padding: 40px 24px 64px; }
+.setup-panel { max-width: 760px; margin: 0 auto; }
+.setup-section { margin-top: 28px; }
+.setup-section h2 { margin-bottom: 10px; font-size: var(--en-fs-md); font-weight: 600; }
+.setup-section .card-actions { margin-top: 12px; }
+.setup-box { padding: 14px 16px; }
+.setup-box p + p, .setup-box p + div, .setup-box pre + div, .setup-box div + div { margin-top: 10px; }
+#setup-size { margin-top: 10px; }
+#setup-skip-row { align-items: center; }
+
+.dep-list { list-style: none; margin: 0; padding: 0; }
+.dep { display: flex; gap: 12px; padding: 10px 16px; align-items: flex-start; }
+.dep + .dep { border-top: 1px solid var(--en-line); }
+/* In place: a tick. Missing or in need of repair: a cream ring with "!". Being installed: a ring that turns. */
+.dep-mark { flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; color: var(--en-warn); font-size: 10.5px; font-weight: 800; line-height: 1; }
+.dep[data-state='ok'] .dep-mark, .dep[data-state='external'] .dep-mark { background: var(--en-text-muted); clip-path: polygon(8% 52%, 22% 38%, 40% 56%, 78% 14%, 92% 28%, 40% 86%); border-radius: 0; }
+.dep[data-state='missing'] .dep-mark, .dep[data-state='damaged'] .dep-mark, .dep[data-state='unverified'] .dep-mark, .dep[data-state='unavailable'] .dep-mark { border: 1.5px solid var(--en-warn); }
+.dep[data-state='busy'] .dep-mark { border: 2px solid var(--en-line-strong); border-top-color: var(--en-text); animation: en-spin 0.9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .dep[data-state='busy'] .dep-mark { animation-duration: 4s; } }
+.dep-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.dep-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.dep-name { font-weight: 500; }
+.dep-purpose, .dep-state { color: var(--en-text-muted); font-size: var(--en-fs-sm); }
+.dep[data-state='missing'] .dep-state, .dep[data-state='damaged'] .dep-state, .dep[data-state='unverified'] .dep-state, .dep[data-state='unavailable'] .dep-state { color: var(--en-text); }
+.dep-state { overflow-wrap: anywhere; }
+.dep-progress { margin: 3px 0; }
+/* Text that came out of a program, or is typed into one: the mono face. */
+.dep-hint { align-self: flex-start; font-family: var(--en-mono); font-size: var(--en-fs-sm); background: var(--en-control); border: 1px solid var(--en-line); border-radius: var(--en-radius-sm); padding: 3px 8px; user-select: all; }
+.dep-error, .dep-lines, .login-output { margin: 0; font-family: var(--en-mono); font-size: var(--en-fs-sm); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.dep-error { margin-top: 4px; padding: 6px 10px; border: 1px solid var(--en-danger); border-radius: var(--en-radius-sm); background: var(--en-danger-soft); color: var(--en-text); }
+.dep-lines { color: var(--en-text-muted); }
+.login-output { background: var(--en-bg); border: 1px solid var(--en-line); border-radius: var(--en-radius); padding: 10px 12px; max-height: 180px; overflow: auto; color: var(--en-text); }
+.login-line { display: flex; gap: 8px; margin-top: 10px; }
+#setup-login { margin-top: 12px; }
+#setup-login-links:empty { display: none; }
+#setup-login-links { margin-top: 10px; }
+
+/* ---------------------------------------------------------------- Home → Style */
+.style-state { min-width: 220px; color: var(--en-text); }
+.style-state.is-absent { color: var(--en-text-muted); }
+.style-where { margin-top: 10px; user-select: text; }
+/* The editor of one of the profile's files, open beneath the Files section. */
+.style-editor { margin-top: 12px; overflow: hidden; }
+.style-editor-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--en-line); }
+.style-editor-head .set-hint { margin-left: 10px; }
+.style-editor-note { padding: 10px 16px 0; }
+.style-editor > .field-status { padding: 8px 16px 0; min-height: 0; }
+.style-editor > .field-status:empty { display: none; }
+textarea.style-editor-text { display: block; width: calc(100% - 32px); min-height: 420px; margin: 12px 16px 16px; padding: 10px 12px; font-family: var(--en-mono); font-size: var(--en-fs-sm); line-height: 1.55; resize: vertical; tab-size: 2; }
+#style-estimate { margin-top: 10px; max-width: 84ch; }
+#style-estimate:empty { display: none; }
+#style-summary { margin-top: 8px; user-select: text; }
+#style-summary + .set-hint { margin-top: 4px; }
+.set-section > .notice, .set-section > .folder-line { margin-top: 12px; }
+.style-busy { align-items: center; }
+.style-busy .style-cancel { margin-left: auto; }
+/* The line about the Channelverse build: its text takes the room, its one action sits at the end. */
+.style-kernel { align-items: center; }
+.style-kernel-text { min-width: 0; }
+.style-problems { margin: 8px 0 0; padding-left: 20px; color: var(--en-text-muted); user-select: text; }
+
+/* The specification sheet: one panel, a section to a fold. */
+.sheet { margin-top: 16px; overflow: hidden; }
+.sheet-section + .sheet-section { border-top: 1px solid var(--en-line); }
+.sheet-section > summary { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; font-weight: 600; cursor: pointer; list-style: none; }
+.sheet-section > summary::-webkit-details-marker { display: none; }
+/* The fold's arrow: a triangle that points right when closed and down when open. */
+.sheet-section > summary::before { content: ''; flex: none; width: 8px; height: 8px; background: var(--en-text-faint); clip-path: polygon(20% 0, 90% 50%, 20% 100%); transition: transform var(--en-dur); }
+.sheet-section[open] > summary::before { transform: rotate(90deg); }
+.sheet-section > summary:hover { background: var(--en-hover); }
+.sheet-section > summary:focus-visible { outline: var(--en-focus-ring); outline-offset: -2px; }
+.sheet-section[open] > summary { border-bottom: 1px solid var(--en-line); }
+.sheet-section > .set-hint { display: block; padding: 12px 16px 4px; }
+.sheet-section > textarea { display: block; width: calc(100% - 32px); margin: 8px 16px 16px; }
+.sheet-title { flex: 1; }
+.sheet-count { font-weight: 400; font-size: var(--en-fs-sm); color: var(--en-text-muted); }
+.sheet-row { grid-template-columns: 320px minmax(0, 1fr); }
+.sheet-control { align-items: stretch; }
+.sheet-text, .sheet-long { width: 100%; }
+.sheet-long { resize: vertical; min-height: 64px; }
+.sheet-axis { display: flex; align-items: center; gap: 10px; }
+.sheet-pole { font-size: var(--en-fs-sm); color: var(--en-text-muted); }
+
+/* Choice questions (and the kinds of channel in the offer): one card per option, the native
+   radio or checkbox kept, its label and help beside it. */
+.sheet-choice-block { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.sheet-choices, .offer-types { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.sheet-choice { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; border: 1px solid var(--en-line); border-radius: var(--en-radius); background: var(--en-bg); cursor: pointer; }
+.sheet-choice:hover { background: var(--en-hover); }
+.sheet-choice:has(input:checked) { border-color: var(--en-line-strong); background: var(--en-raised); }
+.sheet-choice:has(input:focus-visible) { outline: var(--en-focus-ring); outline-offset: 1px; }
+.sheet-choice input { flex: none; margin: 3px 0 0; accent-color: var(--en-primary); }
+.sheet-choice-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sheet-choice-label { font-weight: 600; color: var(--en-text); }
+.sheet-choice-help { font-size: var(--en-fs-sm); color: var(--en-text-muted); }
+.sheet-gate { padding: 12px 16px; border-top: 1px solid var(--en-line); color: var(--en-text-muted); }
+.offer-types { margin: 14px 0; }
+#style-offer-status:empty { display: none; }
+.style-channel { display: block; margin-top: 6px; color: var(--en-text); user-select: text; }
+.style-channel-mismatch { display: block; margin-top: 4px; color: var(--en-warn); }
+.style-stills-stack { display: flex; gap: 6px; margin-top: 12px; }
+#sheet-status { padding: 8px 16px; border-top: 1px solid var(--en-line); }
+#sheet-status:empty { display: none; }
+
+/* Sample stills are pictures of the video style, not of this theme: they get a hairline frame
+   and nothing else. */
+.stills { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.still-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.still-pair figure { margin: 0; }
+.still-pair img { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius); background: var(--en-bg); }
+.still-pair figcaption { font-size: var(--en-fs-sm); color: var(--en-text-muted); margin-top: 4px; }
+.style-decide { margin-top: 16px; }

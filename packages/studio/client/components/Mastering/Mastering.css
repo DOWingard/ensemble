@@ -1,0 +1,65 @@
+/* The Mastering tab: the lanes with their strips fill the panel; the master strip and the effects
+   rack of the selected strip sit under them. The lanes reuse the timeline's look (the view carries
+   the .timeline class for its variables); only what differs is here. */
+.mst-view { height: 100%; min-height: 0; }
+.mst-scroll { flex: 1; }
+/* The rows are sized from the channel count; spare height stays under the add row. */
+.mst-grid { align-content: start; }
+.mst-play { font-size: var(--en-fs-sm); }
+
+/* Over the lanes when there is nothing on the timeline yet; the strips beside it still work. */
+.mst-untimed {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  margin: 0;
+  padding: var(--en-space-4);
+  background: var(--en-bg);
+  color: var(--en-text-muted);
+  font-size: var(--en-fs-sm);
+}
+
+/* What a strip adds under the lane header's buttons: its meter and its devices. */
+.mst-strip-extra { display: flex; flex-direction: column; gap: 3px; width: 100%; min-width: 0; }
+
+/* Two thin bars, −60 … 0 dBFS, with the held peak as a tick. */
+.mst-meter { display: flex; flex-direction: column; gap: 2px; width: 100%; min-width: 48px; }
+.mst-meter-ch { position: relative; height: 3px; overflow: hidden; border-radius: 1px; background: var(--en-line); }
+.mst-meter-bar { position: absolute; inset: 0; background: var(--en-text-muted); transform: scaleX(0); transform-origin: left center; }
+.mst-meter-hold { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--en-text); }
+.mst-master .mst-meter { width: 96px; flex: none; }
+
+/* A device as a chip: the dot switches it, the name shows the strip's rack. */
+.mst-chips { display: flex; flex-wrap: wrap; gap: 3px; min-width: 0; }
+.mst-chip { display: inline-flex; align-items: center; height: 18px; border: 1px solid var(--en-line); border-radius: var(--en-radius-sm); color: var(--en-text-faint); font-size: var(--en-fs-xs); }
+.mst-chip.is-on { color: var(--en-text-muted); border-color: var(--en-line-strong); }
+.mst-chip-dot { width: 16px; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.mst-chip-dot::before { content: ''; display: block; width: 6px; height: 6px; margin: auto; border-radius: 50%; border: 1px solid currentColor; }
+.mst-chip.is-on .mst-chip-dot::before { background: var(--en-accent); border-color: var(--en-accent); }
+.mst-chip-name { max-width: 96px; padding: 0 5px 0 0; border: 0; background: none; color: inherit; font: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.mst-chip-dot:focus-visible, .mst-chip-name:focus-visible { outline: var(--en-focus-ring); outline-offset: 0; }
+.mst-chip-dot:disabled { cursor: default; }
+
+.mst-dock { display: flex; flex-direction: column; flex: none; max-height: 55%; min-height: 0; border-top: 1px solid var(--en-line-strong); }
+.mst-master {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--en-space-2);
+  min-height: 36px;
+  padding: var(--en-space-1) var(--en-space-3);
+  border-bottom: 1px solid var(--en-line);
+  cursor: pointer;
+}
+.mst-master.is-selected { box-shadow: inset 2px 0 0 var(--en-accent); }
+.mst-master-name { font-size: var(--en-fs-sm); font-weight: 500; }
+.mst-readout { font-size: var(--en-fs-sm); font-variant-numeric: tabular-nums; color: var(--en-text-muted); white-space: nowrap; }
+.mst-measure { color: var(--en-text); }
+.mst-measure.is-failed { color: var(--en-danger); white-space: normal; }
+
+.mst-rackdock { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: auto; }
+.mst-rack { min-height: 0; }
+.mst-rack-head { display: inline-flex; align-items: center; }
+.mst-strip-select { height: var(--en-control-h-sm); font: inherit; font-size: var(--en-fs-sm); }
+.mst-note { margin: 0; padding: var(--en-space-1) var(--en-space-3); color: var(--en-text-faint); font-size: var(--en-fs-sm); }

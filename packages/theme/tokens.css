@@ -1,0 +1,345 @@
+/* Ensemble's own look, shared by the window, Rekord and Studio. Every background is one warm
+   black; text is white; and four colours carry meaning: cream is the primary action and what
+   needs attention, lavender is selection, focus and agent activity, red is recording, errors and
+   destructive actions, and maroon is the quiet ground that goes with red. Surfaces are flat:
+   no textures, no gradients standing in for a material, no bevels.
+
+   The first half of this file is the tokens; the second half is a small set of `en-` classes
+   built from them, for the parts all three programs draw (buttons, inputs, tabs, rows, panels,
+   dialogs, menus, banners, the marks of agent activity, warnings and errors).
+
+   This is the application's theme only. Nothing here may reach a video canvas, a scene preview, a
+   thumbnail or anything rendered: how the videos look is the user's style profile, a separate thing. */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('./fonts/inter-normal-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: block;
+  src: url('./fonts/jetbrainsmono-normal-latin.woff2') format('woff2');
+}
+
+:root {
+  /* ---- The palette. Components name the roles below, not these. ---- */
+  --en-black: #0D090A;
+  --en-white: #FFFFFF;
+  --en-cream: #F4E4CD;
+  --en-lavender: #CCC3EE;
+  --en-red: #D0533F;
+  --en-maroon: #350C08;
+
+  /* ---- Surfaces: the black, and four steps lifted from it. ---- */
+  --en-bg: var(--en-black);        /* every page, bar, lane, list and well */
+  --en-raised: #181415;            /* panels, cards, dialogs: what sits on the page */
+  --en-control: #201C1D;           /* inputs, secondary buttons, menus: what is operated */
+  --en-hover: #2B2628;             /* a row or control under the pointer */
+  --en-line: #2F2A2B;              /* hairlines between regions and rows */
+  --en-line-strong: #4E484A;       /* the edge of a control or a floating layer */
+
+  /* ---- Text. White on every dark surface; black on cream, lavender and red fills. ---- */
+  --en-text: var(--en-white);
+  --en-text-muted: #B6ADAF;        /* secondary text, labels, hints */
+  --en-text-faint: #958D8E;        /* placeholders, counts, disabled captions */
+  --en-ink: var(--en-black);       /* text and icons on a cream, lavender or red fill */
+
+  /* ---- What the colours mean. ---- */
+  /* Cream: the one filled button of a view, and strong emphasis. */
+  --en-primary: var(--en-cream);
+  --en-primary-hover: #F9F0E4;
+  --en-primary-active: #D8CAB6;
+  /* Lavender: what is selected, where the focus is, which tab is open. */
+  --en-accent: var(--en-lavender);
+  --en-accent-soft: #2C272E;       /* the fill of a selected row or a switched-on toggle */
+  --en-focus: var(--en-lavender);
+  /* Lavender again for agent activity, which also always carries the turning hourglass. */
+  --en-agent: var(--en-lavender);
+  /* Warnings have no hue of their own: cream, and always a "!". */
+  --en-warn: var(--en-cream);
+  /* Red: errors and destructive actions, on maroon where they need a ground. Red is a fill, an
+     edge or a mark, never the colour of text: it does not reach 4.5:1 on the lifted surfaces. */
+  --en-danger: var(--en-red);
+  --en-danger-hover: #D76B5A;
+  --en-danger-soft: var(--en-maroon);
+  --en-record: var(--en-red);
+  /* The line that marks the current time in a timeline. */
+  --en-playhead: var(--en-cream);
+
+  /* ---- Type: Inter for everything; the mono face only for code, commands, paths and logs. ---- */
+  --en-font: 'Inter', 'Noto Sans', system-ui, sans-serif;
+  --en-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --en-fs-xs: 11px;                /* tags, counts */
+  --en-fs-sm: 12px;                /* hints, captions, table heads */
+  --en-fs: 13px;                   /* body and controls */
+  --en-fs-md: 14px;                /* section titles */
+  --en-fs-lg: 16px;                /* dialog and panel titles */
+  --en-fs-xl: 20px;                /* page titles */
+  --en-leading: 1.45;
+
+  /* ---- Measures. ---- */
+  --en-radius-sm: 4px;             /* tags, menu items, rows */
+  --en-radius: 6px;                /* controls, panels */
+  --en-radius-lg: 10px;            /* dialogs */
+  --en-control-h-sm: 24px;         /* controls inside dense bars */
+  --en-control-h: 28px;            /* the height of a button, an input, a select */
+  --en-control-h-lg: 32px;         /* the main action of a dialog or a first-run screen */
+  --en-row-h: 32px;                /* a row of a list */
+  --en-bar-h: 36px;                /* a panel head or a toolbar */
+  --en-tabbar-h: 44px;             /* the window's tab bar */
+  --en-space-1: 4px;
+  --en-space-2: 8px;
+  --en-space-3: 12px;
+  --en-space-4: 16px;
+  --en-space-5: 24px;
+  --en-space-6: 32px;
+  --en-scrollbar: 10px;
+
+  /* ---- Layers and motion. ---- */
+  --en-focus-ring: 2px solid var(--en-focus);
+  --en-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);   /* under menus, tooltips and dialogs only */
+  --en-scrim: rgba(13, 9, 10, 0.72);             /* over the window while a dialog is up */
+  --en-dur: 120ms;
+
+  color-scheme: dark;
+}
+
+/* When the system asks for more contrast the lines become plain to see and the quieter text
+   steps up. */
+@media (prefers-contrast: more) {
+  :root {
+    --en-line: #696264;
+    --en-line-strong: #958D8E;
+    --en-text-muted: #D9D3D4;
+    --en-text-faint: #B6ADAF;
+    --en-accent-soft: #3D3742;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --en-dur: 0ms; }
+}
+
+/* ================================================================ shared parts */
+
+/* ---- Buttons. Secondary is the default; one primary per view. ---- */
+.en-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  height: var(--en-control-h);
+  padding: 0 12px;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: var(--en-control);
+  color: var(--en-text);
+  font: 500 var(--en-fs) / 1 var(--en-font);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--en-dur), border-color var(--en-dur), color var(--en-dur);
+}
+.en-btn:hover:not(:disabled) { background: var(--en-hover); border-color: var(--en-text-faint); }
+.en-btn:active:not(:disabled) { background: var(--en-raised); }
+.en-btn:focus-visible { outline: var(--en-focus-ring); outline-offset: 2px; }
+.en-btn:disabled { opacity: 0.45; cursor: default; }
+
+.en-btn-primary { background: var(--en-primary); border-color: var(--en-primary); color: var(--en-ink); font-weight: 600; }
+.en-btn-primary:hover:not(:disabled) { background: var(--en-primary-hover); border-color: var(--en-primary-hover); }
+.en-btn-primary:active:not(:disabled) { background: var(--en-primary-active); border-color: var(--en-primary-active); }
+
+.en-btn-ghost { background: transparent; border-color: transparent; color: var(--en-text-muted); }
+.en-btn-ghost:hover:not(:disabled) { background: var(--en-hover); border-color: transparent; color: var(--en-text); }
+.en-btn-ghost:active:not(:disabled) { background: var(--en-control); }
+
+/* Destructive: a red edge at rest, maroon under the pointer, red with black text when pressed. */
+.en-btn-danger { border-color: var(--en-danger); }
+.en-btn-danger:hover:not(:disabled) { background: var(--en-danger-soft); border-color: var(--en-danger-hover); }
+.en-btn-danger:active:not(:disabled) { background: var(--en-danger); border-color: var(--en-danger); color: var(--en-ink); }
+
+/* A toggle that is switched on (mute, snap, a tool): lavender on its soft fill. Armed for
+   recording, or recording: a red edge on maroon. */
+.en-btn[aria-pressed='true'], .en-btn.is-on { background: var(--en-accent-soft); border-color: var(--en-accent); color: var(--en-accent); }
+.en-btn.is-record { background: var(--en-danger-soft); border-color: var(--en-record); color: var(--en-text); }
+
+.en-btn-sm { height: var(--en-control-h-sm); padding: 0 8px; font-size: var(--en-fs-sm); }
+.en-btn-lg { height: var(--en-control-h-lg); padding: 0 16px; }
+/* A button that holds one icon or one letter: as wide as it is tall. */
+.en-btn-icon { padding: 0; aspect-ratio: 1; }
+
+/* A text action inside a sentence or a banner. */
+.en-link { appearance: none; padding: 0; border: 0; background: none; color: var(--en-text); font: inherit; text-decoration: underline; text-decoration-color: var(--en-text-faint); text-underline-offset: 2px; cursor: pointer; }
+.en-link:hover { text-decoration-color: currentColor; }
+.en-link:focus-visible { outline: var(--en-focus-ring); outline-offset: 2px; border-radius: 2px; }
+
+/* ---- Inputs, selects and text areas. ---- */
+.en-input {
+  appearance: none;
+  height: var(--en-control-h);
+  padding: 0 8px;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: var(--en-control);
+  color: var(--en-text);
+  font: 400 var(--en-fs) / 1.3 var(--en-font);
+  user-select: text;
+  transition: border-color var(--en-dur);
+}
+.en-input::placeholder { color: var(--en-text-faint); opacity: 1; }
+.en-input:hover:not(:disabled):not(:focus-visible) { border-color: var(--en-text-faint); }
+.en-input:focus-visible { outline: var(--en-focus-ring); outline-offset: -1px; border-color: var(--en-focus); }
+.en-input:disabled { opacity: 0.45; }
+textarea.en-input { height: auto; padding: 6px 8px; line-height: var(--en-leading); }
+/* The arrow of a select is two small triangles of the text colour, so it needs no image. */
+select.en-input {
+  padding-right: 26px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--en-text-muted) 50%), linear-gradient(135deg, var(--en-text-muted) 50%, transparent 50%);
+  background-position: right 13px center, right 8px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.en-label { font-size: var(--en-fs-sm); font-weight: 500; color: var(--en-text-muted); }
+
+/* ---- Tabs: a row of labels; the open one is white with a lavender line under it. ---- */
+.en-tabs { display: flex; align-items: stretch; gap: 2px; height: var(--en-bar-h); }
+.en-tab {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--en-text-muted);
+  font: 500 var(--en-fs) / 1 var(--en-font);
+  cursor: pointer;
+  transition: color var(--en-dur);
+}
+.en-tab:hover { color: var(--en-text); }
+.en-tab[aria-selected='true'], .en-tab[aria-current='page'] { color: var(--en-text); }
+.en-tab[aria-selected='true']::after, .en-tab[aria-current='page']::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; background: var(--en-accent); }
+.en-tab:focus-visible { outline: var(--en-focus-ring); outline-offset: -3px; border-radius: var(--en-radius); }
+
+/* ---- A choice between a few views or modes, set side by side. ---- */
+.en-seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius); background: var(--en-bg); }
+.en-seg-opt { appearance: none; height: 22px; padding: 0 10px; border: 0; border-radius: var(--en-radius-sm); background: transparent; color: var(--en-text-muted); font: 500 var(--en-fs-sm) / 1 var(--en-font); cursor: pointer; }
+.en-seg-opt:hover { color: var(--en-text); }
+.en-seg-opt[aria-selected='true'], .en-seg-opt[aria-pressed='true'], .en-seg-opt.is-on { background: var(--en-accent-soft); color: var(--en-text); }
+.en-seg-opt:focus-visible { outline: var(--en-focus-ring); outline-offset: 1px; }
+
+/* ---- Rows of a list or a navigation column. ---- */
+.en-row {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--en-row-h);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--en-radius-sm);
+  background: transparent;
+  color: var(--en-text);
+  font: 400 var(--en-fs) / 1.3 var(--en-font);
+  text-align: left;
+  cursor: pointer;
+}
+.en-row:hover { background: var(--en-hover); }
+.en-row[aria-selected='true'], .en-row[aria-current='page'], .en-row[aria-current='true'], .en-row.is-selected {
+  background: var(--en-accent-soft);
+  /* The edge says "selected" where the fill alone would be too faint to tell. */
+  box-shadow: inset 2px 0 0 var(--en-accent);
+}
+.en-row:focus-visible { outline: var(--en-focus-ring); outline-offset: -2px; }
+
+/* ---- Panels: a lifted surface with a hairline; an optional head. ---- */
+.en-panel { background: var(--en-raised); border: 1px solid var(--en-line); border-radius: var(--en-radius); }
+.en-panel-head { display: flex; align-items: center; gap: 8px; min-height: var(--en-bar-h); padding: 0 12px; border-bottom: 1px solid var(--en-line); font-size: var(--en-fs-sm); font-weight: 600; color: var(--en-text-muted); }
+
+/* ---- Dialogs. ---- */
+.en-scrim { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--en-scrim); }
+.en-dialog { width: 100%; max-width: 560px; max-height: 100%; overflow: auto; padding: 20px; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius-lg); background: var(--en-raised); box-shadow: var(--en-shadow); color: var(--en-text); }
+.en-dialog-title { margin: 0 0 12px; font-size: var(--en-fs-lg); font-weight: 600; line-height: 1.3; }
+.en-dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
+/* ---- Menus and tooltips: the only parts that float, so the only ones with a shadow. ---- */
+.en-menu { min-width: 168px; padding: 4px; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius); background: var(--en-control); box-shadow: var(--en-shadow); }
+.en-menu-item { appearance: none; display: flex; align-items: center; gap: 8px; width: 100%; height: var(--en-control-h); padding: 0 8px; border: 0; border-radius: var(--en-radius-sm); background: transparent; color: var(--en-text); font: 400 var(--en-fs) / 1 var(--en-font); text-align: left; cursor: pointer; }
+.en-menu-item:hover:not(:disabled), .en-menu-item:focus-visible { background: var(--en-hover); outline: none; }
+.en-menu-item:disabled { color: var(--en-text-faint); cursor: default; }
+.en-menu-sep { height: 1px; margin: 4px 0; border: 0; background: var(--en-line); }
+.en-tooltip { padding: 4px 8px; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius-sm); background: var(--en-hover); box-shadow: var(--en-shadow); color: var(--en-text); font-size: var(--en-fs-sm); }
+
+/* ---- Tags: a word beside a name. ---- */
+.en-tag { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius-sm); color: var(--en-text-muted); font-size: var(--en-fs-xs); font-weight: 500; line-height: 1; white-space: nowrap; }
+/* Emphasis: cream. */
+.en-tag-strong { border-color: var(--en-primary-active); color: var(--en-primary); }
+/* Selected, or the agent's: lavender on its soft fill. */
+.en-tag-accent { border-color: var(--en-accent); background: var(--en-accent-soft); color: var(--en-accent); }
+
+/* ---- Numbers that change in place (timecodes, counters, sizes) keep their width. ---- */
+.en-num { font-variant-numeric: tabular-nums; }
+.en-mono { font-family: var(--en-mono); font-size: var(--en-fs-sm); }
+
+/* ---- Banners: a message the page shows by itself. The level is `data-level`; each level has
+   its own mark as well as its own colour. ---- */
+.en-banner { display: flex; align-items: flex-start; gap: 8px; padding: 8px 12px; border: 1px solid var(--en-line-strong); border-radius: var(--en-radius); background: var(--en-raised); color: var(--en-text); user-select: text; }
+.en-banner[data-level='warn'] { border-color: var(--en-primary-active); }
+.en-banner[data-level='error'], .en-banner[data-level='recording'] { border-color: var(--en-danger); background: var(--en-danger-soft); }
+/* The mark at the start of a banner or a status line: a ring with "i", a cream ring with "!",
+   a red disc with a black "!". Ring against disc, so the two never differ by colour alone. */
+.en-mark { flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-top: 1px; border: 1.5px solid var(--en-text-muted); border-radius: 50%; color: var(--en-text-muted); font-size: 10.5px; font-weight: 700; line-height: 1; user-select: none; }
+[data-level='warn'] > .en-mark, .en-mark[data-level='warn'] { border-color: var(--en-warn); color: var(--en-warn); }
+[data-level='error'] > .en-mark, .en-mark[data-level='error'] { border-color: var(--en-danger); background: var(--en-danger); color: var(--en-ink); }
+
+/* ---- States that are never told by colour alone. ---- */
+/* Agent activity: lavender, with a small hourglass that turns; with reduced motion it turns once
+   in a while instead of continuously. */
+@keyframes en-hourglass {
+  0%, 70% { transform: rotate(0deg); }
+  100% { transform: rotate(180deg); }
+}
+.en-agent { color: var(--en-agent); }
+.en-agent::before {
+  content: '';
+  display: inline-block;
+  width: 0.62em;
+  height: 0.86em;
+  margin-right: 0.45em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  /* An hourglass: two triangles meeting at the waist. */
+  clip-path: polygon(0 0, 100% 0, 100% 12%, 58% 50%, 100% 88%, 100% 100%, 0 100%, 0 88%, 42% 50%, 0 12%);
+  animation: en-hourglass 1.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .en-agent::before { animation-duration: 6s; }
+}
+
+/* A warning inside a line of text: a cream "!" in front. */
+.en-warn-mark::before { content: '!'; font-weight: 800; margin-right: 0.4em; color: var(--en-warn); }
+/* An error inside a line of text: a red disc with a black "!" in front; the text stays white. */
+.en-error-mark::before { content: '!'; display: inline-grid; place-items: center; width: 1.15em; height: 1.15em; margin-right: 0.45em; border-radius: 50%; background: var(--en-danger); color: var(--en-ink); font-size: 0.82em; font-weight: 800; line-height: 1; vertical-align: 0.06em; }
+/* Done, saved, in place: a tick in the colour of the text. There is no "ok" colour. */
+.en-ok-mark::before { content: ''; display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.4em; vertical-align: -0.05em; background: currentColor; clip-path: polygon(8% 52%, 22% 38%, 40% 56%, 78% 14%, 92% 28%, 40% 86%); }
+
+/* Something is being waited for (not an agent): a ring that turns. */
+@keyframes en-spin { to { transform: rotate(360deg); } }
+.en-spinner { flex: none; display: inline-block; width: 16px; height: 16px; border: 2px solid var(--en-line-strong); border-top-color: var(--en-text); border-radius: 50%; animation: en-spin 0.9s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .en-spinner { animation-duration: 3s; }
+}
+
+/* A measured wait: a thin white bar on a hairline track. */
+.en-progress { appearance: none; display: block; width: 100%; height: 4px; border: 0; border-radius: 2px; background: var(--en-line); overflow: hidden; }
+.en-progress::-webkit-progress-bar { background: var(--en-line); }
+.en-progress::-webkit-progress-value { background: var(--en-text); }

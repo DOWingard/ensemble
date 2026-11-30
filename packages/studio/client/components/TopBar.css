@@ -1,0 +1,128 @@
+/* The top bar: a black bar with a hairline under it, 28px controls and 8px gaps. */
+.topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--en-space-3);
+  padding: 0 var(--en-space-3);
+  background: var(--en-bg);
+  min-width: 0;
+  position: relative;
+  z-index: 50;
+}
+.topbar-left, .topbar-right { display: flex; align-items: center; gap: var(--en-space-2); min-width: 0; }
+.topbar-right { justify-content: flex-end; }
+.topbar-divider { width: 1px; height: 20px; background: var(--en-line); }
+/* The program's name; the window's tab already carries the mark. */
+.brand { margin-right: var(--en-space-1); font-size: var(--en-fs-md); font-weight: 600; color: var(--en-text); }
+
+.menubar { display: flex; align-items: center; gap: 2px; }
+.menu { position: relative; }
+.menu-trigger { padding: 0 var(--en-space-2); }
+.menu-trigger.open { background: var(--en-hover); color: var(--en-text); }
+.menu-pop { position: absolute; top: calc(100% + 4px); left: 0; min-width: 232px; display: flex; flex-direction: column; }
+/* A switched-on item carries a tick in front of its name. */
+.menu-check { flex: none; width: 10px; height: 10px; }
+.menu-item[aria-checked='true'] .menu-check { background: currentColor; clip-path: polygon(8% 52%, 22% 38%, 40% 56%, 78% 14%, 92% 28%, 40% 86%); }
+.menu-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu-shortcut { flex: none; margin-left: var(--en-space-4); font-size: var(--en-fs-sm); color: var(--en-text-faint); }
+
+/* Pointer and video selection: a pair of tools, one of them chosen. */
+.tool-btn { display: inline-grid; place-items: center; padding: 0 var(--en-space-2); }
+.tool-btn:disabled, .tab-switch .en-seg-opt:disabled { opacity: 0.45; cursor: default; }
+.tool-btn:disabled:hover, .tab-switch .en-seg-opt:disabled:hover { color: var(--en-text-muted); }
+
+.topbar-title { display: flex; align-items: baseline; gap: var(--en-space-2); min-width: 0; max-width: 46vw; }
+.topbar-name { font-weight: 600; font-size: var(--en-fs-md); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-meta { color: var(--en-text-faint); font-size: var(--en-fs-sm); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.status-chips { display: flex; align-items: center; gap: var(--en-space-2); min-width: 0; overflow: hidden; }
+/* The connection to the server, by shape as on the window's tabs: a filled dot when live, a ring
+   that turns while reconnecting, the red disc with "!" when it is down. */
+.conn { display: inline-flex; align-items: center; gap: 6px; padding: 0 var(--en-space-1); font-size: var(--en-fs-sm); font-weight: 500; color: var(--en-text-muted); white-space: nowrap; }
+.conn-closed { color: var(--en-text); }
+.conn-dot { flex: none; display: inline-grid; place-items: center; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: var(--en-text); }
+.conn-connecting .conn-dot { width: 10px; height: 10px; margin: 0; background: none; border: 1.5px solid var(--en-line-strong); border-top-color: var(--en-text); animation: en-spin 0.9s linear infinite; }
+.conn-closed .conn-dot { width: 13px; height: 13px; margin: 0; background: var(--en-danger); }
+.conn-closed .conn-dot::before { content: '!'; color: var(--en-ink); font-size: 10px; font-weight: 800; line-height: 1; }
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: none; }
+}
+.menu-pop, .approve-pop { animation: menu-in 90ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-pop, .approve-pop { animation: none; }
+  .conn-connecting .conn-dot { animation-duration: 3s; }
+}
+@media (max-width: 1100px) {
+  .topbar-meta { display: none; }
+}
+
+/* Treatment review: approve button and its inline confirmation. */
+.approve { position: relative; display: flex; align-items: center; gap: var(--en-space-2); flex: none; }
+.approve-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 300px;
+  padding: var(--en-space-3);
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: var(--en-raised);
+  box-shadow: var(--en-shadow);
+}
+.approve-pop p { margin: 0 0 var(--en-space-3); color: var(--en-text-muted); }
+.approve-pop-actions { display: flex; justify-content: flex-end; gap: var(--en-space-2); }
+
+/* Build past the review gate: the agent's tag with a thin measure of how far it is. */
+.build-pill { max-width: 320px; gap: 6px; }
+.build-pill-text { overflow: hidden; text-overflow: ellipsis; }
+.build-pill-bar { flex: none; width: 46px; height: 4px; border-radius: 2px; background: var(--en-line); overflow: hidden; }
+.build-pill-bar span { display: block; height: 100%; background: var(--en-agent); }
+
+/* The profile has no video style of its own yet: a warning (cream edge, a cream ring with "!")
+   whose last words are the way out. */
+.style-gate {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--en-control-h-sm);
+  padding: 0 var(--en-space-2);
+  border: 1px solid var(--en-primary-active);
+  border-radius: var(--en-radius);
+  background: var(--en-raised);
+  color: var(--en-text);
+  font-size: var(--en-fs-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--en-dur);
+}
+.style-gate::before {
+  content: '!';
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--en-warn);
+  border-radius: 50%;
+  color: var(--en-warn);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1;
+}
+.style-gate:hover { background: var(--en-hover); }
+.style-gate-action { text-decoration: underline; text-decoration-color: var(--en-text-faint); text-underline-offset: 2px; }
+.style-gate:hover .style-gate-action { text-decoration-color: currentColor; }
+
+/* ----- the tab switch ----- */
+.tab-switch .en-seg-opt { display: inline-flex; align-items: center; }
+.tab-badge { margin-left: 6px; display: inline-grid; place-items: center; }
+/* The menubar, the tools and the style notice: one group the welcome dialog can put out of reach
+   without moving anything in the bar. */
+.topbar-rest { display: contents; }
+/* No project open on the Studio tab: only the tab switch stays usable. */
+.app.is-welcome .topbar-rest > *, .app.is-welcome .topbar-title, .app.is-welcome .topbar-right { opacity: 0.4; }
+/* Shows or folds the chat column beside the audio channels on Mastering. */
+.chat-toggle[aria-pressed='true'] { background: var(--en-hover); color: var(--en-text); }

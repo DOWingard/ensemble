@@ -1,0 +1,45 @@
+/* Sound requests: the icons of the sound reference chips, the checks of a rendered sound in a chat
+   tool row, and the sound stage's hint, line and chip. The theme's custom properties only. */
+
+/* A short waveform: three bars. */
+.ref-ic-sound {
+  width: 11px;
+  height: 10px;
+  border: none;
+  border-radius: 0;
+  background:
+    linear-gradient(currentColor, currentColor) 0 50% / 2px 50% no-repeat,
+    linear-gradient(currentColor, currentColor) 50% 50% / 2px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 50% / 2px 35% no-repeat;
+}
+/* A lane with a marker: a line and a tick. */
+.ref-ic-channel {
+  width: 12px;
+  height: 10px;
+  border: none;
+  border-radius: 0;
+  background:
+    linear-gradient(currentColor, currentColor) 0 50% / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) 50% 0 / 1.5px 100% no-repeat;
+}
+
+.chat-tool-icon.k-sound { color: var(--en-agent); }
+
+.snd-checks { border-collapse: collapse; width: 100%; font-size: var(--en-fs-xs); font-family: var(--en-mono); color: var(--en-text-muted); }
+.snd-checks td { padding: 1px var(--en-space-1); vertical-align: top; border-bottom: 1px solid var(--en-line); }
+.snd-checks tr:last-child td { border-bottom: none; }
+.snd-check-mark { width: 1.5em; text-align: center; color: var(--en-text-faint); }
+.snd-check-id { white-space: nowrap; color: var(--en-text); }
+.snd-check-value { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.snd-check-hint { color: var(--en-text-faint); overflow-wrap: anywhere; font-family: var(--en-font); }
+.snd-checks tr.is-fail .snd-check-mark,
+.snd-checks tr.is-fail .snd-check-id { color: var(--en-danger); }
+.snd-checks tr.is-warn .snd-check-mark { color: var(--en-warn); }
+
+/* The sound stage: the engine hint under Fill audio FX, the line under the build steps, the chip of
+   a run in the top bar. */
+.ov-sound-hint { display: flex; flex-wrap: wrap; align-items: center; gap: var(--en-space-2); margin: calc(-1 * var(--en-space-1)) 0 0; color: var(--en-text-muted); font-size: var(--en-fs-sm); }
+.ov-sound-hint-error { color: var(--en-danger); }
+.bd-sound { color: var(--en-text-muted); font-size: var(--en-fs-sm); font-variant-numeric: tabular-nums; }
+.tb-sound-chip { cursor: pointer; font: inherit; }
+.tb-sound-chip:disabled { cursor: default; opacity: 0.7; }

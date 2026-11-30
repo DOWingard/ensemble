@@ -1,0 +1,12 @@
+/* Images waiting in a chat input. Used by the composer and the comment card, so it stands on its own. */
+.chat-attach { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chat-attach-item {
+  position: relative; width: 56px; height: 56px; flex: none; overflow: hidden;
+  border: 1px solid var(--en-line-strong); border-radius: var(--en-radius-sm); background: var(--en-bg);
+}
+.chat-attach-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.chat-attach-x {
+  position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 16px; height: 16px; padding: 0;
+  border: 1px solid var(--en-line-strong); border-radius: 50%; background: var(--en-raised); color: var(--en-text-muted);
+}
+.chat-attach-x:hover { color: var(--en-text); border-color: var(--en-text-faint); }

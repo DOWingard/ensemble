@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'" />
+    <title>Ensemble</title>
+    <link rel="stylesheet" href="theme/tokens.css" />
+    <link rel="stylesheet" href="shell.css" />
+  </head>
+  <body>
+    <header class="tabbar">
+      <span class="brand"><img class="brand-logo" src="wordmark.svg" alt="Ensemble" width="110" height="24" /></span>
+      <div class="tabs en-tabs" role="tablist" aria-label="Ensemble">
+        <button class="tab en-tab" role="tab" data-tab="home" aria-selected="true" title="Home (Ctrl+1)">Home</button>
+        <button class="tab en-tab" role="tab" data-tab="scribe" aria-selected="false" title="Scribe (Ctrl+2)">Scribe<span class="dot" data-server="scribe"></span></button>
+        <button class="tab en-tab" role="tab" data-tab="rekord" aria-selected="false" title="Rekord (Ctrl+3)">Rekord<span class="dot" data-server="rekord"></span></button>
+        <button class="tab en-tab" role="tab" data-tab="studio" aria-selected="false" title="Studio (Ctrl+4)">Studio<span class="dot" data-server="studio"></span></button>
+      </div>
+      <span class="spacer"></span>
+      <span class="version en-num" id="version"></span>
+    </header>
+
+    <main id="page-home" class="page home-page" role="tabpanel">
+      <nav class="home-nav" aria-label="Home">
+        <button class="home-link en-row" data-section="overview" aria-current="page">Overview</button>
+        <button class="home-link en-row" data-section="style">Style</button>
+        <button class="home-link en-row" data-section="settings">Settings</button>
+        <span class="spacer"></span>
+        <button class="en-btn en-btn-ghost en-btn-sm home-nav-foot" id="open-logs">Open the log folder</button>
+      </nav>
+
+      <div class="home-body" id="section-overview">
+        <div class="home">
+          <header class="page-head">
+            <h1>Overview</h1>
+            <p class="lede">Write the script in Scribe, record and arrange the voiceover in Rekord, then build its video in Studio.</p>
+          </header>
+          <div id="notices" class="notices" aria-live="polite"></div>
+          <section class="cards" aria-label="Programs and recent projects">
+            <article class="card en-panel" data-server-card="scribe">
+              <header class="card-head">
+                <div class="card-title">
+                  <h2>Scribe</h2>
+                  <p class="card-state"></p>
+                </div>
+                <div class="card-actions"><button class="en-btn en-btn-primary" data-open="scribe">Open Scribe</button></div>
+              </header>
+              <h3 class="card-sub">Scripts</h3>
+              <ul class="project-list" id="projects-scribe"></ul>
+            </article>
+            <article class="card en-panel" data-server-card="rekord">
+              <header class="card-head">
+                <div class="card-title">
+                  <h2>Rekord</h2>
+                  <p class="card-state"></p>
+                </div>
+                <div class="card-actions"><button class="en-btn" data-show="audio">Open audio exports</button><button class="en-btn en-btn-primary" data-open="rekord">Open Rekord</button></div>
+              </header>
+              <h3 class="card-sub">Rekord projects</h3>
+              <ul class="project-list" id="projects-rekord"></ul>
+            </article>
+            <article class="card en-panel" data-server-card="studio">
+              <header class="card-head">
+                <div class="card-title">
+                  <h2>Studio</h2>
+                  <p class="card-state"></p>
+                </div>
+                <div class="card-actions"><button class="en-btn" data-show="video">Open video exports</button><button class="en-btn en-btn-primary" data-open="studio">Open Studio</button></div>
+              </header>
+              <h3 class="card-sub">Studio projects</h3>
+              <ul class="project-list" id="projects-studio"></ul>
+            </article>
+          </section>
+          <p class="field-status" id="overview-status" role="status"></p>
+        </div>
+      </div>
+
+      <div class="home-body" id="section-style" hidden>
+        <div class="home" id="style-root"></div>
+      </div>
+
+      <div class="home-body" id="section-settings" hidden>
+        <div class="home" id="settings-root"></div>
+      </div>
+    </main>
+
+    <!-- Shown in the Scribe, Rekord or Studio tab while its page is not there to cover it. -->
+    <main id="page-server" class="page" role="tabpanel" hidden>
+      <div class="server-status">
+        <div class="en-spinner server-spinner" id="server-spinner" aria-hidden="true"></div>
+        <h2 id="server-title"></h2>
+        <p id="server-detail"></p>
+        <div class="card-actions">
+          <button class="en-btn en-btn-primary" id="server-retry" hidden>Try again</button>
+          <button class="en-btn" id="server-logs" hidden>Open the log folder</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- The launch check: libraries, Claude Code, sign-in. Covers the window until it passes. -->
+    <div class="setup" id="setup" hidden>
+      <div class="setup-panel" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+        <header class="page-head">
+          <h1 id="setup-title">Getting Ensemble ready</h1>
+          <p class="lede" id="setup-lede"></p>
+        </header>
+
+        <section class="setup-section" id="setup-libraries">
+          <h2>Libraries</h2>
+          <ul class="dep-list en-panel" id="setup-items"></ul>
+          <p class="set-hint" id="setup-size"></p>
+          <div class="card-actions">
+            <button class="en-btn en-btn-primary en-btn-lg" id="setup-install">Install</button>
+            <button class="en-btn en-btn-lg" id="setup-recheck">Check again</button>
+          </div>
+        </section>
+
+        <section class="setup-section" id="setup-claude">
+          <h2>Claude Code</h2>
+          <div class="setup-box en-panel">
+            <p id="setup-claude-state"></p>
+            <p class="field-status" data-kind="error" id="setup-claude-note" hidden></p>
+            <pre class="dep-lines" id="setup-claude-install-lines" hidden></pre>
+            <div id="setup-signin" hidden>
+              <p class="set-hint">Studio’s agents run through Claude Code on this computer, with your own account. Sign-in happens between Claude Code and your browser; Ensemble never sees or stores your credentials.</p>
+              <div class="card-actions" id="setup-signin-buttons">
+                <button class="en-btn en-btn-primary" data-login="claudeai">Sign in with a Claude subscription</button>
+                <button class="en-btn" data-login="console">Use Anthropic Console billing</button>
+                <button class="en-btn" data-login="sso">Single sign-on</button>
+              </div>
+              <div id="setup-login" hidden>
+                <pre class="login-output" id="setup-login-output" aria-live="polite"></pre>
+                <div class="card-actions" id="setup-login-links"></div>
+                <form class="login-line" id="setup-login-form">
+                  <input class="en-input mono grow" id="setup-login-input" type="text" autocomplete="off" spellcheck="false" placeholder="Paste the code here if the page gives you one" aria-label="Code from the sign-in page" />
+                  <button class="en-btn" type="submit">Send</button>
+                  <button class="en-btn en-btn-ghost" type="button" id="setup-login-cancel">Cancel sign-in</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions end" id="setup-skip-row">
+            <span class="set-hint grow">Rekord works without Claude Code. Studio cannot build a video until it is installed and signed in.</span>
+            <button class="en-btn" id="setup-skip">Not now</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Offered once, when setup is done and the profile has no video style. Its first question is
+         the kind of channel, which the sheet then opens with. -->
+    <div class="modal-backdrop en-scrim" id="style-offer" hidden>
+      <div class="modal en-dialog" role="dialog" aria-modal="true" aria-labelledby="style-offer-title">
+        <h2 class="en-dialog-title" id="style-offer-title">What kind of channel is this?</h2>
+        <p>Each profile is set up for one kind of channel. The kind decides which animation stacks scenes are built on and what the style sheet asks.</p>
+        <div class="offer-types" role="radiogroup" aria-label="Kind of channel">
+          <label class="sheet-choice" for="style-offer-type-explainer">
+            <input type="radio" name="style-offer-type" id="style-offer-type-explainer" value="explainer" />
+            <span class="sheet-choice-text"><span class="sheet-choice-label">Explainer</span><span class="sheet-choice-help">Videos that explain with visualisations: charts, diagrams, numbers, derivations, in 2D and 3D, on the math stack.</span></span>
+          </label>
+          <label class="sheet-choice" for="style-offer-type-storytelling">
+            <input type="radio" name="style-offer-type" id="style-offer-type-storytelling" value="storytelling" />
+            <span class="sheet-choice-text"><span class="sheet-choice-label">Storytelling</span><span class="sheet-choice-help">Videos told through scenes: characters, places and a camera in a world, on the story stack, whose look you set below. A scene can cut to the math stack when it must show an exact chart or number.</span></span>
+          </label>
+          <label class="sheet-choice" for="style-offer-type-hybrid">
+            <input type="radio" name="style-offer-type" id="style-offer-type-hybrid" value="hybrid" />
+            <span class="sheet-choice-text"><span class="sheet-choice-label">Hybrid</span><span class="sheet-choice-help">Both, chosen per scene; your guidance tells the director which.</span></span>
+          </label>
+        </div>
+        <p>Next you describe the look by answering a sheet of questions, as many or as few as you like; Ensemble turns the answers into a style and shows you sample stills before anything is used. Until then Studio opens on a plain base style and does not build. Recording in Rekord works either way. You can do this later under Home → Style.</p>
+        <p class="field-status" id="style-offer-status" role="status" data-kind="error"></p>
+        <div class="en-dialog-actions">
+          <button class="en-btn en-btn-lg" id="style-offer-skip">Not now</button>
+          <button class="en-btn en-btn-primary en-btn-lg" id="style-offer-start" disabled title="Choose a kind of channel first">Set up the style</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- The profiles there are: add one, or pick one in the list to delete it. Opened from Home → Style. -->
+    <div class="modal-backdrop en-scrim" id="profiles-dialog" hidden>
+      <div class="modal en-dialog" role="dialog" aria-modal="true" aria-labelledby="profiles-title">
+        <h2 class="en-dialog-title" id="profiles-title">Profiles</h2>
+        <p>Each profile is one look, with its own specification sheet, style and rules. Which one is in use is chosen under Profile on the Style page.</p>
+        <ul class="profile-list" id="profiles-list" aria-label="Current profiles"></ul>
+        <form class="profile-new" id="profiles-form">
+          <input class="en-input grow" id="profiles-name" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Name of a new profile" aria-label="Name of a new profile" />
+          <button class="en-btn en-btn-primary" type="submit" id="profiles-create">Create profile</button>
+        </form>
+        <p class="field-status" id="profiles-status" role="status"></p>
+        <div class="profile-confirm en-banner" data-level="warn" id="profiles-confirm" role="alert" hidden>
+          <span class="notice-mark en-mark">!</span>
+          <span class="grow" id="profiles-confirm-text"></span>
+          <button class="en-btn" type="button" id="profiles-no">No</button>
+          <button class="en-btn en-btn-danger" type="button" id="profiles-yes">Yes</button>
+        </div>
+        <div class="en-dialog-actions profile-actions" id="profiles-actions">
+          <button class="en-btn en-btn-danger" type="button" id="profiles-delete" disabled>Delete profile</button>
+          <span class="spacer"></span>
+          <button class="en-btn" type="button" id="profiles-close">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shown once, after the first launch: where every agent role starts. -->
+    <div class="modal-backdrop en-scrim" id="first-run" hidden>
+      <div class="modal en-dialog" role="dialog" aria-modal="true" aria-labelledby="first-run-title">
+        <h2 class="en-dialog-title" id="first-run-title">Agent roles start at Sonnet, medium effort</h2>
+        <p>Scribe’s script agent and the agents Studio builds a video with each have their own model and effort. Every role starts at <strong>Sonnet / medium</strong>, the lower-cost choice.</p>
+        <p>The <strong>director</strong> and the <strong>designers</strong> decide most of how a video turns out. Raising those two is the change most likely to improve results, and the one that costs the most.</p>
+        <ul class="role-summary" id="first-run-roles"></ul>
+        <div class="en-dialog-actions">
+          <button class="en-btn en-btn-lg" id="first-run-change">Change…</button>
+          <button class="en-btn en-btn-primary en-btn-lg" id="first-run-continue">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="shell.js"></script>
+  </body>
+</html>

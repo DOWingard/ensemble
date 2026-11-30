@@ -1,0 +1,50 @@
+/* Keyword autocomplete list: a menu. Portalled to the body (or the fullscreen element), so it uses
+   only the theme's tokens. A keyword is a command to the agent, so its name is set in the mono face. */
+.kw-menu {
+  position: fixed;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--en-space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--en-line-strong);
+  border-radius: var(--en-radius);
+  background: var(--en-control);
+  box-shadow: var(--en-shadow);
+  color: var(--en-text);
+  font: var(--en-fs) / 1.4 var(--en-font);
+  animation: kw-in 0.09s ease-out;
+}
+@keyframes kw-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw-menu { animation: none; }
+}
+
+.kw-row {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: var(--en-space-2);
+  min-height: var(--en-control-h);
+  padding: 5px var(--en-space-2);
+  border-radius: var(--en-radius-sm);
+  cursor: pointer;
+  min-width: 0;
+}
+.kw-row.is-active { background: var(--en-hover); }
+.kw-name { flex: none; font: 500 var(--en-fs-sm) / 1.4 var(--en-mono); color: var(--en-text); }
+.kw-slash { color: var(--en-text-faint); }
+.kw-desc { flex: 1; min-width: 0; color: var(--en-text-faint); font-size: var(--en-fs-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The highlighted row shows its whole description (keyboard users get no hover title). */
+.kw-row.is-active .kw-desc {
+  color: var(--en-text-muted);
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}

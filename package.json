@@ -1,0 +1,37 @@
+{
+  "name": "ensemble",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI Scripted Video Studio",
+  "license": "MIT",
+  "author": "Derek Wingard",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DOWingard/ensemble.git"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "electron packages/shell",
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "setup": "npm run setup -w @ensemble/deps --",
+    "package": "node scripts/package.mjs",
+    "smoke": "node packages/shell/test/smoke/run.mjs",
+    "smoke:clean": "node packages/shell/test/clean/run.mjs",
+    "check:strings": "node scripts/check-strings.mjs",
+    "postinstall": "node packages/deps/scripts/fonts.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0"
+  },
+  "allowScripts": {
+    "ffmpeg-static@5.3.0": true
+  }
+}

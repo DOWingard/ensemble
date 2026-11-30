@@ -1,0 +1,76 @@
+/* Channel headers: one beside each lane, as tall as the lane (the timeline sets --lane-h), in a
+   list the timeline moves up and down with the lanes. A header holds, top to bottom: the name and
+   the level meter; Arm, Mute and FX; the volume fader with its read-out. It has to fit the lowest
+   lane (84 px), so its rows are tight. Under the last header is the row that adds a channel. */
+
+#track-headers { will-change: transform; }
+
+.track-h {
+  height: var(--lane-h, 100px);
+  padding: 4px 8px 4px 10px;
+  border-bottom: 1px solid var(--en-line);
+  border-left: 2px solid var(--en-line-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  overflow: hidden;
+}
+.track-h:nth-child(even) { background: var(--en-raised); }
+/* The channel a take is recorded into: maroon ground, red edge. */
+.track-h.armed { background: var(--en-danger-soft); border-left-color: var(--en-record); }
+.track-h.new { animation: flash 1.2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .track-h.new { animation: none; }
+}
+
+/* Name and level meter. */
+.track-h .trow { display: flex; align-items: center; gap: 8px; height: 18px; min-width: 0; }
+.track-h .tname { flex: 1; min-width: 0; font-weight: 500; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track-h.muted .tname { color: var(--en-text-muted); }
+.track-h .tname-edit { flex: 1; min-width: 0; height: 18px; padding: 0 4px; border-radius: var(--en-radius-sm); font-weight: 500; font-size: var(--en-fs); }
+/* Two thin bars, left over right; drawn by the page every frame. */
+.track-h .tmeter { flex: none; width: 56px; height: 8px; display: block; }
+
+/* Arm, Mute, FX. */
+.track-h .tbtns { display: flex; gap: 6px; height: 22px; }
+.track-h .tbtns button { height: 22px; padding: 0 8px; font-size: var(--en-fs-sm); }
+.track-h .mute { min-width: 28px; }
+.track-h .arm.on, .track-h .arm.on:hover:not(:disabled) { background: var(--en-danger-soft); border-color: var(--en-record); color: var(--en-text); }
+/* Switched on: lavender on its soft fill. Mute says so in words too (aria-pressed). */
+.track-h .mute.on, .track-h .mute.on:hover:not(:disabled),
+.track-h .fx.on, .track-h .fx.on:hover:not(:disabled) { background: var(--en-accent-soft); border-color: var(--en-accent); color: var(--en-accent); }
+
+/* Volume: full right is 0 dB, full left is silence. */
+.track-h .tfader { display: flex; align-items: center; gap: 6px; height: 18px; min-width: 0; }
+.track-h .fader { flex: 1; min-width: 0; height: 16px; margin: 0; accent-color: var(--en-accent); cursor: pointer; }
+.track-h .fader:focus-visible { outline: var(--en-focus-ring); outline-offset: 1px; border-radius: var(--en-radius-sm); }
+.track-h .tdb { flex: none; width: 52px; text-align: right; color: var(--en-text-muted); font-size: var(--en-fs-xs); line-height: 18px; white-space: nowrap; cursor: text; }
+.track-h .tdb-edit { flex: none; width: 52px; height: 18px; padding: 0 4px; border-radius: var(--en-radius-sm); text-align: right; font-size: var(--en-fs-xs); }
+/* A typed level that is not a level: the field stays and shakes once. */
+.track-h .tdb-edit.shake { animation: shake 0.25s linear; border-color: var(--en-danger); }
+@keyframes shake {
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track-h .tdb-edit.shake { animation: none; }
+}
+
+/* The row that adds a channel, as tall as the words under the last lane. */
+.track-add {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  height: var(--add-h, 36px);
+  padding: 0 10px;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--en-text-muted);
+  font-size: var(--en-fs-sm);
+  font-weight: 500;
+}
+.track-add:hover:not(:disabled) { background: var(--en-hover); border-color: transparent; color: var(--en-text); }
+.track-add:focus-visible { outline-offset: -2px; }

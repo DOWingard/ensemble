@@ -1,0 +1,23 @@
+{
+  "name": "@ensemble/fx",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Audio effects shared by Rekord and Studio: devices, chain, channel strip, rack, offline runner, loudness",
+  "type": "module",
+  "exports": {
+    ".": {"types": "./src/index.d.ts", "default": "./src/index.js"},
+    "./web": {"types": "./src/web.d.ts", "default": "./src/web.js"},
+    "./rack": {"types": "./src/rack.d.ts", "default": "./src/rack.js"},
+    "./fx.css": "./src/fx.css"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

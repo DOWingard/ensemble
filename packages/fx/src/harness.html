@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>fx harness</title>
+  <link rel="stylesheet" href="fx.css" />
+  <link rel="stylesheet" href="/ensemble.css" />
+  <style>
+    body { background: var(--en-bg); color: var(--en-text); font: 400 var(--en-fs) / var(--en-leading) var(--en-font); margin: 16px; }
+    .bar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+    #err:empty { display: none; }
+    pre { font: var(--en-fs-xs) / 1.45 var(--en-mono); color: var(--en-text-muted); white-space: pre-wrap; max-width: 900px; }
+  </style>
+</head>
+<body>
+  <!-- Development page: mounts one device (?fx=<id>) with a test signal so the UI,
+       meters and processor can be checked in isolation. ?autoplay=1 starts audio.
+       "Run self-test" runs the package's in-page checks on an offline context. -->
+  <div class="bar">
+    <select id="src">
+      <option value="vocal">vocal-like (formant pulses)</option>
+      <option value="pink">pink noise</option>
+      <option value="drums">noise bursts (transients)</option>
+      <option value="sine">sine 1 kHz</option>
+      <option value="sweep">sine sweep 20 Hz-20 kHz</option>
+    </select>
+    <button id="play">Play</button>
+    <button id="stop">Stop</button>
+    <label><input type="checkbox" id="bypass" /> bypass</label>
+    <button id="selftest">Run self-test</button>
+    <span id="err" class="en-error-mark"></span>
+  </div>
+  <pre id="selftest-out"></pre>
+  <div id="host"></div>
+  <pre id="params"></pre>
+  <script type="module">
+    import { createFxNode, deviceFrame } from './host.js';
+    const q = new URLSearchParams(location.search);
+    const id = q.get('fx');
+    const err = (m) => { document.getElementById('err').textContent = m; console.error(m); };
+    window.addEventListener('error', (e) => err(String(e.message)));
+    window.addEventListener('unhandledrejection', (e) => err(String(e.reason?.stack || e.reason)));
+
+    document.getElementById('selftest').onclick = async () => {
+      const out = document.getElementById('selftest-out');
+      out.textContent = 'running…';
+      const { selfTest } = await import('./selftest.js');
+      out.textContent = JSON.stringify(await selfTest(), null, 1);
+    };
+
+    if (id) {
+      const mod = (await import(`./${id}/index.js`)).default;
+      const ctx = new AudioContext({ sampleRate: 48000 });
+      let params = mod.defaultParams();
+      const node = await createFxNode(ctx, mod, params);
+      node.port.postMessage({ type: 'meters', enabled: true });
+      const show = () => (document.getElementById('params').textContent = JSON.stringify(params, null, 1));
+      const frame = deviceFrame(mod, {});
+      document.getElementById('host').append(frame.el);
+      const ui = mod.mountUI(frame.body, {
+        params,
+        sampleRate: ctx.sampleRate,
+        setParams: (partial) => {
+          params = { ...params, ...partial };
+          node.port.postMessage({ type: 'params', params });
+          show();
+        },
+      });
+      node.port.onmessage = (e) => e.data?.type === 'meter' && ui.onMeter(e.data);
+      show();
+      window.__fx = { ctx, node, ui, mod, get params() { return params; } };
+
+      const out = ctx.createGain();
+      out.connect(ctx.destination);
+      const pre = ctx.createGain();
+      pre.connect(node).connect(out);
+      document.getElementById('bypass').onchange = (e) => {
+        pre.disconnect();
+        e.target.checked ? pre.connect(out) : pre.connect(node);
+      };
+
+      function makeSource(kind) {
+        const sr = ctx.sampleRate, len = sr * 4;
+        const buf = ctx.createBuffer(2, len, sr);
+        const L = buf.getChannelData(0), R = buf.getChannelData(1);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, ph = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          let v = 0;
+          if (kind === 'pink' || kind === 'drums') {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
+            b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
+            v = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
+            if (kind === 'drums') v *= 4 * Math.exp(-((t % 0.5) * 18));
+          } else if (kind === 'sine') v = 0.5 * Math.sin(2 * Math.PI * 1000 * t);
+          else if (kind === 'sweep') { ph += (2 * Math.PI * 20 * Math.pow(1000, t / 4)) / sr; v = 0.4 * Math.sin(ph); }
+          else {
+            // glottal-pulse train through crude formants, with a syllable envelope
+            const f0 = 140 + 30 * Math.sin(2 * Math.PI * 0.7 * t);
+            ph += f0 / sr; const p = ph % 1;
+            const pulse = p < 0.4 ? Math.sin(Math.PI * p / 0.4) ** 2 : 0;
+            const env = Math.max(0, Math.sin(Math.PI * ((t * 2.5) % 1))) ** 0.6;
+            v = env * pulse * 0.6 * (Math.sin(2 * Math.PI * 700 * p / f0 * 140) * 0.5 + Math.sin(2 * Math.PI * 1200 * t) * 0.15 + 0.5);
+          }
+          L[i] = v; R[i] = v;
+        }
+        const s = ctx.createBufferSource();
+        s.buffer = buf; s.loop = true;
+        return s;
+      }
+      let src = null;
+      const play = () => { stop(); ctx.resume(); src = makeSource(document.getElementById('src').value); src.connect(pre); src.start(); };
+      const stop = () => { if (src) { src.stop(); src.disconnect(); src = null; } };
+      document.getElementById('play').onclick = play;
+      document.getElementById('stop').onclick = stop;
+      document.getElementById('src').onchange = () => src && play();
+      if (q.get('src')) document.getElementById('src').value = q.get('src');
+      if (q.get('autoplay')) play();
+    }
+  </script>
+</body>
+</html>
