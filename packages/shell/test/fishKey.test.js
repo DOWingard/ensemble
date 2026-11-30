@@ -174,7 +174,10 @@ test('test: an answer that does not come in time is a timeout', async () => {
       }),
   });
   w.fish.set(KEY);
-  const r = await w.fish.test();
+  // AbortSignal.timeout's timer does not hold the event loop open; without a timer that does,
+  // Node 22's test runner sees an empty loop and cancels the test before the abort fires.
+  const keepAlive = setTimeout(() => {}, 5000);
+  const r = await w.fish.test().finally(() => clearTimeout(keepAlive));
   assert.equal(r.ok, false);
   assert.match(/** @type {any} */ (r).reason, /did not answer within 0 s/);
   assert.equal(w.logs.at(-1).extra.timedOut, true);
